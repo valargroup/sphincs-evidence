@@ -1,0 +1,30 @@
+{
+  "fully_shielded_transactions_omitted_during_transport": 1367766,
+  "raw_block_bytes_saved_during_transport": 224428902096,
+  "cutoff_height": 3615768,
+  "cutoff_hash": "0000000000cc551ca853dc8117dfc2d1ccfbe7c861f3ca8d2edd15c47d54f1cc",
+  "cutoff_utc": "2026-11-27T02:13:20+00:00",
+  "blocks": 3615769,
+  "raw_bytes": 279583488211,
+  "transactions": 19079277,
+  "transparent_inputs": 164118526,
+  "inputs_resolved": 164118526,
+  "inputs_replayed": 164118526,
+  "inputs_with_no_signature": 16,
+  "inputs_unreplayed": 0,
+  "full_study": true,
+  "outlier_categories": {
+    "public_key": {
+      "other identified entity": 2,
+      "miner or mining pool": 9,
+      "unknown": 13,
+      "exchange": 1
+    },
+    "inferred_wallet": {
+      "miner or mining pool": 5,
+      "unknown": 20
+    }
+  },
+  "trailing_window_start_utc": "2025-11-27T02:13:20+00:00",
+  "mature_first_confirmed_signature_at_or_before_utc": "2025-11-27T02:13:20+00:00"
+}

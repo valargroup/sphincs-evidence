@@ -1,0 +1,30 @@
+[
+  {
+    "height": 566352,
+    "txid": "8f4b4a6eb2930076c6b986f59f8bbc8b1112a2b9bca164245ee63884493b453b",
+    "input": 0,
+    "threshold": 2,
+    "keys_in_script": 3,
+    "spending_inputs_in_transaction": 2,
+    "previous_output": [
+      "t3cafJhTt6rhtzPQpUwreGXzzCYNQnaFSux"
+    ],
+    "previous_output_type": "scripthash",
+    "previous_output_value_zec": 0.12,
+    "previous_transaction": "eba7a47f44d60f06fbf9aa2b2b6ff269bf5a2025053398c6152878d7a45ab81f"
+  },
+  {
+    "height": 3611811,
+    "txid": "a684bbeffe6df051bc958c913edc758810c25f167c6aebc8611161e7364fa506",
+    "input": 999,
+    "threshold": 2,
+    "keys_in_script": 3,
+    "spending_inputs_in_transaction": 1001,
+    "previous_output": [
+      "t3cFfPt1Bcvgez9ZbMBFWeZsskxTkPzGCow"
+    ],
+    "previous_output_type": "scripthash",
+    "previous_output_value_zec": 0.04166666,
+    "previous_transaction": "fac1dff58b1bacdc8706cc4acda98581a2ccbe2a46c54fc6384152879a3cb42a"
+  }
+]

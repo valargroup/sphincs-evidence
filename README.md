@@ -2,12 +2,20 @@
 
 Measurements behind the parameter and hash choices of the post-quantum transparent signature scheme (a SPHINCS+ derivative for Zcash transparent spends). Each directory holds one experiment: what was measured, the raw output, and the code that produced it.
 
-| Experiment | Question | Measured on |
-|---|---|---|
-| [blake2s-vs-sha256](blake2s-vs-sha256/) | Is BLAKE2s faster than the optimized Thumb-2 SHA-256 for signing on a Ledger, and for verifying? | Ledger Nano S Plus, QEMU (Cortex-M33), x86-64 droplet, Apple M4 Max |
+| Experiment | Question | Measured on | Raw data |
+|---|---|---|---|
+| [slh-dsa-parameter-sets](slh-dsa-parameter-sets/) | Signing time and size of the NIST SHA2-128s/128f/192s/192f sets | Apple M4 Max | Complete |
+| [ledger-15x10-signing](ledger-15x10-signing/) | How long does the proposed 160-bit 15×10 pruned signer take on a hardware wallet? | Ledger Nano S Plus | Complete |
+| [ledger-width-18x9](ledger-width-18x9/) | What do 192-bit values cost over 160-bit, at a matched 18×9 layout? | Ledger Nano S Plus | Complete |
+| [ledger-hash-alternatives](ledger-hash-alternatives/) | BLAKE2b, BLAKE3 and SHAKE256 against SHA-2 on the device | Ledger Nano S Plus | Complete; SHAKE256 is one signature per set |
+| [blake2s-vs-sha256](blake2s-vs-sha256/) | Is BLAKE2s faster than the optimized Thumb-2 SHA-256 for signing, and for verifying? | Ledger Nano S Plus, QEMU, x86-64, Apple M4 Max | Complete; per-signature ratio is projected |
+| [sp1-aggregation](sp1-aggregation/) | At what batch size does a proof of many signatures save on-chain bytes? | SP1 prover | Complete; prover rates are assumptions |
+| [key-lifetime-usage](key-lifetime-usage/) | How many times do Zcash transparent keys sign? | Zcash mainnet scan | Complete; large scan databases pinned by hash, not committed |
+| [fors-reuse-model](fors-reuse-model/) | FORS security after a key signs 2^24 or 2^28 messages | Model | Partial: the 99% floors (136.07, 133.10 bits) are copied from Slack, their script was not found |
 
 ## Conventions
 
 - Raw output is committed as the tools printed it. Tables in a README are copied from those files, never typed in.
 - Each experiment names the exact commits of every source it used, and how to rerun it.
-- A number that was projected or emulated rather than timed on the target says so where it appears.
+- A number that was projected, modeled or emulated rather than timed on the target says so where it appears.
+- Where raw data could not be found, the README says so and lists where it looked.

@@ -1,0 +1,17 @@
+[package]
+name = "zcash-transparent-signature-study"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+hex = "0.4"
+rayon = "1"
+rusqlite = "0.40.2"
+secp256k1 = "0.33"
+sha2 = "0.10"
+zcash_script = { package = "zakura-zcash-script", version = "=0.0.1" }
+zakura-chain = { path = "../zakura/crates/zakura-chain" }
+
+[dev-dependencies]
+ripemd = "0.1"

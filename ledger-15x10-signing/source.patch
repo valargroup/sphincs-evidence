@@ -1,0 +1,138 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 99b72b7..a69e863 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -30,7 +30,7 @@ thumb2-f = ["slh-dsa/thumb2-f"]
+ curve = ["secp256k1"]
+ flags = "0"
+ path = ["44'/1'"]
+-name = "PQ B160 Combo"
++name = "PQ B160 Pruned"
+ nanosplus = { icon = "icons/crab_14x14.gif" }
+ nanox = { icon = "icons/crab_14x14.gif" }
+ stax = { icon = "icons/crab_32x32.gif" }
+diff --git a/host/auth_cache.py b/host/auth_cache.py
+index 404fd19..84bde79 100644
+--- a/host/auth_cache.py
++++ b/host/auth_cache.py
+@@ -9,7 +9,7 @@ from time import perf_counter
+ 
+ import m_balanced as m
+ 
+-LAYOUT = m.LAYOUTS["design-b160-18x9"]
++LAYOUT = m.LAYOUTS["design-b160"]
+ WIDTH = m.NODE_BYTES
+ 
+ 
+@@ -48,7 +48,7 @@ def sign(app, pk, top, db, msg, *, capture=None, foreign=None, signature_out=Non
+     m.send_path(app, m.path_for(top, top_index))
+     drain(WIDTH)
+     height = sum(LAYOUT.heights)
+-    bits = LAYOUT.fors_trees * LAYOUT.fors_height + LAYOUT.grind_bits + height
++    bits = LAYOUT.address_bit_offset + height
+     digest = m.message_digest(bytes(sig), pk, msg, LAYOUT) >> (m.DIGEST_BYTES * 8 - bits)
+     index = digest & ((1 << height) - 1)
+     drain((1 + LAYOUT.fors_trees * (1 + LAYOUT.fors_height)) * WIDTH)
+diff --git a/host/m_balanced.py b/host/m_balanced.py
+index d62e44b..d8dfe97 100644
+--- a/host/m_balanced.py
++++ b/host/m_balanced.py
+@@ -40,6 +40,12 @@ class Layout:
+     cached_hmac: bool = False
+     seed_profile_id: int | None = None
+ 
++    @property
++    def address_bit_offset(self):
++        if (self.fors_trees, self.fors_height) == (15, 10):
++            return 158  # The eight bits after the FORS indices are reserved.
++        return self.fors_trees * self.fors_height + self.grind_bits
++
+     @property
+     def retained_heights(self):
+         return self.heights if self.retained is None else self.retained
+@@ -105,7 +111,7 @@ LAYOUTS = {
+ }
+ LAYOUTS["design-b160-18x9"] = replace(LAYOUTS["design-b160"], profile_id=19, fors_trees=18, fors_height=9)
+ BASELINE = "192f"
+-DEVICE_APP = "PQ B160 Combo"
++DEVICE_APP = "PQ B160 Pruned"
+ MESSAGE = b"keystone pq signature benchmark message."[:32]
+ FORS_DOMAIN = b"M-Balanced/FORS+C/v1"
+ WOTS_DOMAIN = b"M-Balanced/WOTS+C/v1"
+@@ -230,11 +236,12 @@ def verify(public_key, signature, iteration, layout, top_index):
+     heights = layout.heights
+     height = sum(heights)
+     fors_height = layout.fors_height
+-    digest_bits = layout.fors_trees * fors_height + layout.grind_bits + height
++    digest_bits = layout.address_bit_offset + height
++    grind_end = layout.fors_trees * fors_height + layout.grind_bits
++    grind_value = (digest >> (DIGEST_BYTES * 8 - grind_end)) & ((1 << layout.grind_bits) - 1)
+     digest >>= DIGEST_BYTES * 8 - digest_bits
+     index = digest & ((1 << height) - 1)
+-    grind_mask = (1 << layout.grind_bits) - 1
+-    if (digest >> height) & grind_mask or index >> (height - heights[0]) != top_index:
++    if grind_value or index >> (height - heights[0]) != top_index:
+         return False
+ 
+     at = NODE_BYTES
+diff --git a/src/main.rs b/src/main.rs
+index dcdda4a..e98dd7f 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -93,7 +93,7 @@ fn home() -> NbglHomeAndSettings {
+         NbglGlyph::from_include(include_gif!("glyphs/home_nano_nbgl.png", NBGL));
+ 
+     NbglHomeAndSettings::new().glyph(&GLYPH).infos(
+-        "PQ B160 Combo",
++        "PQ B160 Pruned",
+         env!("CARGO_PKG_VERSION"),
+         "Valar Group",
+     )
+diff --git a/vendor/slh-dsa/src/lower_cache.rs b/vendor/slh-dsa/src/lower_cache.rs
+index 6b54a6d..674818e 100644
+--- a/vendor/slh-dsa/src/lower_cache.rs
++++ b/vendor/slh-dsa/src/lower_cache.rs
+@@ -8,7 +8,7 @@ const PATH_BYTES: usize = HEIGHT * N;
+ impl Key<MixedSha2> {
+     fn cache_tag(&self, secret: &[u8; 32], layer: u8, tree: u32, root: &Node) -> Hmac<Sha256> {
+         let mut mac = Hmac::<Sha256>::new_from_slice(secret).unwrap();
+-        mac.update(b"PQ-B160/mixed-SHA2/18x9/w8/sum229/root/v1");
++        mac.update(b"PQ-B160/mixed-SHA2/15x10/w8/sum229/root/v1");
+         mac.update(&self.public_key());
+         mac.update(&[layer]);
+         mac.update(&tree.to_be_bytes());
+@@ -22,7 +22,7 @@ impl Stream {
+         // At this point the signed child has been converted to its public leaf locally.
+         if !self.path_accepted
+             || layer > 1
+-            || !matches!(key.layout, Layout::FastB18x9)
++            || !matches!(key.layout, Layout::FastB)
+             || self.piece != key.layout.fors_trees() + 2 + 2 * usize::from(layer)
+         {
+             return None;
+diff --git a/vendor/slh-dsa/src/m_balanced.rs b/vendor/slh-dsa/src/m_balanced.rs
+index ca2842e..26ad31c 100644
+--- a/vendor/slh-dsa/src/m_balanced.rs
++++ b/vendor/slh-dsa/src/m_balanced.rs
+@@ -334,6 +334,12 @@ impl<P: ForsParams<N = Width>> Key<P> {
+     fn search_with_hashes(&self, mut make_randomizer: impl FnMut([u8;4])->Node, mut hash: impl FnMut(&Node)->[u8;31]) -> Option<Stream> {
+         let fors_bits = self.layout.fors_trees() * self.layout.fors_height() as usize;
+         let grind_bits = self.layout.grind_bits();
++        // The 15x10 format reserves eight bits before the address regardless of grinding policy.
++        let address_offset = if (self.layout.fors_trees(), self.layout.fors_height()) == (15, 10) {
++            158
++        } else {
++            fors_bits + grind_bits
++        };
+         let height = self.layout.height() as usize;
+         let pruned_index_mask = self.layout.pruned_index_mask();
+         for counter in 0..=u32::MAX {
+@@ -342,7 +348,7 @@ impl<P: ForsParams<N = Width>> Key<P> {
+             if bits(&digest, fors_bits, grind_bits) != 0 {
+                 continue;
+             }
+-            let address = bits(&digest, fors_bits + grind_bits, height);
++            let address = bits(&digest, address_offset, height);
+             if address & pruned_index_mask != 0 {
+                 continue;
+             }

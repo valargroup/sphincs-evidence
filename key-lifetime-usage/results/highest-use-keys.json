@@ -1,0 +1,112 @@
+{
+  "keys": [
+    {
+      "public_key": "0352d50656796dd79e3e3385c29636d849b8705c9c6d9b86a1717adc38e4a567c7",
+      "distinct_signatures": 4171794,
+      "previous_output_types": {
+        "t3": 4171794
+      },
+      "previous_output_addresses": 48,
+      "top_previous_output_addresses": [
+        [
+          "t3XyYW8yBFRuMnfvm5KLGFbEVz25kckZXym",
+          1680009
+        ],
+        [
+          "t3dvVE3SQEi7kqNzwrfNePxZ1d4hUyztBA1",
+          1680008
+        ],
+        [
+          "t3cFfPt1Bcvgez9ZbMBFWeZsskxTkPzGCow",
+          810000
+        ],
+        [
+          "t3SprTUPVKdmVdeEFNSwxoroZxZccmqZFBv",
+          603
+        ],
+        [
+          "t3SDGmsxjuwNcfBZCv63qp9CxSA181HNwGn",
+          529
+        ]
+      ],
+      "funding_streams": [
+        {
+          "address": "t3XyYW8yBFRuMnfvm5KLGFbEVz25kckZXym",
+          "program": "Major Grants",
+          "signatures": 1680009
+        },
+        {
+          "address": "t3dvVE3SQEi7kqNzwrfNePxZ1d4hUyztBA1",
+          "program": "Zcash Foundation",
+          "signatures": 1680008
+        },
+        {
+          "address": "t3cFfPt1Bcvgez9ZbMBFWeZsskxTkPzGCow",
+          "program": "Financial Privacy Fund / Zcash Community Grants",
+          "signatures": 810000
+        }
+      ],
+      "signatures_at_the_three_funding_addresses": 4170017
+    },
+    {
+      "public_key": "02f39d0b69c3b8e06030ef9dc295cf8c848f51e398fe85414e33509afdc7f01fb3",
+      "distinct_signatures": 4161808,
+      "previous_output_types": {
+        "t3": 4161808
+      },
+      "previous_output_addresses": 48,
+      "top_previous_output_addresses": [
+        [
+          "t3XyYW8yBFRuMnfvm5KLGFbEVz25kckZXym",
+          1680011
+        ],
+        [
+          "t3dvVE3SQEi7kqNzwrfNePxZ1d4hUyztBA1",
+          1680010
+        ],
+        [
+          "t3cFfPt1Bcvgez9ZbMBFWeZsskxTkPzGCow",
+          800000
+        ],
+        [
+          "t3SprTUPVKdmVdeEFNSwxoroZxZccmqZFBv",
+          603
+        ],
+        [
+          "t3SDGmsxjuwNcfBZCv63qp9CxSA181HNwGn",
+          529
+        ]
+      ],
+      "funding_streams": [
+        {
+          "address": "t3XyYW8yBFRuMnfvm5KLGFbEVz25kckZXym",
+          "program": "Major Grants",
+          "signatures": 1680011
+        },
+        {
+          "address": "t3dvVE3SQEi7kqNzwrfNePxZ1d4hUyztBA1",
+          "program": "Zcash Foundation",
+          "signatures": 1680010
+        },
+        {
+          "address": "t3cFfPt1Bcvgez9ZbMBFWeZsskxTkPzGCow",
+          "program": "Financial Privacy Fund / Zcash Community Grants",
+          "signatures": 800000
+        }
+      ],
+      "signatures_at_the_three_funding_addresses": 4160021
+    }
+  ],
+  "inputs_signed_by_both": 4137787,
+  "first_shared_input": {
+    "height": 566352,
+    "txid": "8f4b4a6eb2930076c6b986f59f8bbc8b1112a2b9bca164245ee63884493b453b",
+    "input": 0
+  },
+  "last_shared_input": {
+    "height": 3611811,
+    "txid": "a684bbeffe6df051bc958c913edc758810c25f167c6aebc8611161e7364fa506",
+    "input": 999
+  },
+  "funding_stream_source": "https://zips.z.cash/zip-0214"
+}

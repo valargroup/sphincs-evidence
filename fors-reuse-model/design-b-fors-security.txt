@@ -1,0 +1,17 @@
+Source: https://zcashzcaloors.slack.com/archives/C0CCHTDDM27/p1795834998191409
+Design B, FORS security table and the FORS parameters it uses, copied from the post.
+The post's lifetimes read "228228" and "224224" in the Slack export: superscripts lost in pasting, i.e. 2^28 and 2^24.
+
+FORS trees transmitted        15
+FORS tree height              10
+FORS grinding bits            8
+Effective FORS index bits     Mobile 29        Ledger 25
+Pruning                       Mobile none      Ledger [3,1,0,0]
+Combined randomizer grinding  Mobile 8 bits    Ledger 12 bits
+
+Security metric                    Mobile        Ledger
+Intended lifetime                  2^28          2^24
+Mean FORS instance reuse           0.5           0.5
+Nominal security at lifetime       133.78 bits   137.78 bits
+P99 lower security bound           133.10 bits   136.07 bits
+Nominal security at 4x lifetime    120.60 bits   110-111 bits*

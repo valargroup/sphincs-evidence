@@ -1,0 +1,3 @@
+b160: 30 signatures of 8536 bytes, median 16.8125 s, p90 (27th of 30) 28.1640 s, under 20 s 23/30, Outline attachment matches: True
+b192: 30 signatures of 11200 bytes, median 20.3776 s, p90 (27th of 30) 26.8794 s, under 20 s 13/30, Outline attachment matches: True
+signature increase 160 -> 192 bits: 8536 -> 11200 = 2664 bytes (23.8% of the 192-bit size)

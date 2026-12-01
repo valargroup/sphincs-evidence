@@ -1,0 +1,21 @@
+== batches.jsonl: aggregate proof vs raw signatures
+base,count,signature_bytes_per_sig,raw_witness_bytes,batch_witness_bytes,bytes_saved,raw_minus_batch,prove_s,verify_ms
+8,2,11200,22406,1272606,-1250200,-1250200,101.8,47.4
+4,2,14272,28550,1272606,-1244056,-1244056,177.6,72.0
+4,90,14272,1284750,1272606,12144,12144,2503.1,39.0
+4,89,14272,1270475,1272606,-2131,-2131,2363.3,44.0
+8,90,11200,1008270,1272606,-264336,-264336,2432.2,37.3
+8,114,11200,1277142,1272606,4536,4536,3064.5,39.2
+8,113,11200,1265939,1272606,-6667,-6667,3141.0,29.8
+== crossover: smallest measured count with bytes_saved > 0, and its measured neighbour below
+base 4: saves at 90; at 89 saved -2131
+base 8: saves at 114; at 113 saved -6667
+== counts.jsonl: compressions per verification (distinct values over vectors)
+base 4: (SHA-256, SHA-512) = [(603, 276)]
+base 8: (SHA-256, SHA-512) = [(743, 252)]
+== pairs.jsonl: single-signature core proofs, pilot excluded
+base 4: n=5 median prove_s=36.88
+base 8: n=5 median prove_s=36.46
+== direct-90.csv: native verification of 90 signatures, ms
+base 4: n=15 median=10.6
+base 8: n=15 median=11.9

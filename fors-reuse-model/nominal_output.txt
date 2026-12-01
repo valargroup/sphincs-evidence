@@ -1,0 +1,2 @@
+pruned Ledger      2^24 signatures over 2^25 positions, mean load 0.50: 137.78 bits
+unpruned software  2^28 signatures over 2^29 positions, mean load 0.50: 133.78 bits

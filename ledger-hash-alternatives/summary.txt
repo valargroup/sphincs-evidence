@@ -1,0 +1,8 @@
+BLAKE comparison, Nano S Plus, median of rounds:
+  Fast-B-8-5-6-6-SHA256: rounds 3, 10840 bytes, setup 19.0742 s, sign 24.4060 s, all verified True
+  Fast-B-8-5-6-6-BLAKE2b: rounds 3, 10840 bytes, setup 29.5787 s, sign 32.4481 s, all verified True
+  Fast-B-8-5-6-6-BLAKE3: rounds 3, 10840 bytes, setup 20.3498 s, sign 23.1990 s, all verified True
+SLH-DSA 128f, Nano S Plus, one signature each:
+  nanosplus-20261109-001318-run1.csv: SLH-SHA2-128f n=1 keygen 0.685 s, sign 16.656 s
+  nanosplus-20261109-001352-run1.csv: SLH-SHAKE-128f n=1 keygen 3.168 s, sign 74.569 s
+  nanosplus-20261109-001352-run1.csv: SLH-SHA2-192s n=1 keygen 64.926 s, sign 651.916 s

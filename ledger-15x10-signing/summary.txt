@@ -1,0 +1,8 @@
+signatures: 30, messages 130..159
+signature bytes (device signature hashes match references of size): [8236]
+median sign_s: 20.6199
+p90 sign_s (nearest rank, 27th of 30): 27.9321
+signatures with sign_s <= 20: 12 of 30
+min / max sign_s: 16.1813 / 65.8290
+lower-cache hits: 0 of 60
+Outline attachment identical to timings.csv sign_s column: True

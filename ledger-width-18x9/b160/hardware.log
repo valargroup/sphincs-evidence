@@ -1,0 +1,42 @@
+verified search batch 1
+verified search batch 2
+verified search batch 3
+verified search batch 4
+verified search batch 5
+verified tree engine 1, message 130
+verified tree engine 1, message 142
+verified tree engine 1, message 151
+verified tree engine 2, message 130
+verified tree engine 2, message 142
+verified tree engine 2, message 151
+verified 130: 13.159s
+verified 131: 18.105s
+verified 132: 28.164s
+verified 133: 19.560s
+verified 134: 33.765s
+verified 135: 13.313s
+verified 136: 17.617s
+verified 137: 14.245s
+verified 138: 14.229s
+verified 139: 20.345s
+verified 140: 17.848s
+verified 141: 18.403s
+verified 142: 12.568s
+verified 143: 26.361s
+verified 144: 14.034s
+verified 145: 13.180s
+verified 146: 29.316s
+verified 147: 16.102s
+verified 148: 16.249s
+verified 149: 17.375s
+verified 150: 26.577s
+verified 151: 12.921s
+verified 152: 15.073s
+verified 153: 12.989s
+verified 154: 17.316s
+verified 155: 30.967s
+verified 156: 16.392s
+verified 157: 16.886s
+verified 158: 14.556s
+verified 159: 16.739s
+Median 16.812467, nearest-rank p90 28.163999
