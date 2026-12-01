@@ -1,0 +1,18 @@
+[package]
+name = "native-bench"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# SPHINCS_ART points at a sphincs.art checkout (branch roman/mac/codex/bench-thumb2-sha256).
+sha256 = { path = "../../src/sphincs.art/crates/sha256" }
+blake2s = { path = "../../src/sphincs.art/crates/blake2s" }
+sha2 = "=0.11.1"
+blake2 = "0.10.6"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+debug = 1

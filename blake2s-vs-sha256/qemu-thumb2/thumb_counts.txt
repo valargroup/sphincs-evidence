@@ -1,0 +1,75 @@
+O3 empty loop                         len   0: insns       4.0  mem      2.0
+O3 asm sha256_compress_asm            len   0: insns    2498.0  mem    366.0
+O3 in-repo sha256::compress           len   0: insns    2918.0  mem    726.0
+O3 sha2 0.11 compress256 (soft)       len   0: insns    2416.0  mem    576.0
+O3 asm b2s_compress_asm               len   0: insns    1721.0  mem    580.0
+O3 in-repo blake2s::compress          len   0: insns    2609.0  mem   1181.0
+O3 asm SHA-256 (adapter 2-block)      len  64: insns    5209.0  mem    868.0
+O3 asm SHA-256 (adapter 2-block)      len  83: insns    5236.0  mem    875.0
+O3 asm SHA-256 (adapter 2-block)      len  91: insns    5209.0  mem    873.0
+O3 in-repo sha256::hash               len  64: insns    6168.0  mem   1676.0
+O3 in-repo sha256::hash               len  83: insns    6256.0  mem   1710.0
+O3 in-repo sha256::hash               len  91: insns    6261.0  mem   1712.0
+O3 sha2 0.11 Sha256::digest           len  64: insns    4985.0  mem   1278.0
+O3 sha2 0.11 Sha256::digest           len  83: insns    5026.0  mem   1305.0
+O3 sha2 0.11 Sha256::digest           len  91: insns    5031.0  mem   1307.0
+O3 asm BLAKE2s (b2s_compress_asm)     len  64: insns    1963.0  mem    730.0
+O3 asm BLAKE2s (b2s_compress_asm)     len  83: insns    3827.0  mem   1364.0
+O3 asm BLAKE2s (b2s_compress_asm)     len  91: insns    3838.0  mem   1368.0
+O3 in-repo blake2s::hash              len  64: insns    2925.0  mem   1406.0
+O3 in-repo blake2s::hash              len  83: insns    5682.0  mem   2634.0
+O3 in-repo blake2s::hash              len  91: insns    5687.0  mem   2636.0
+O3 blake2 0.10 Blake2s256::digest     len  64: insns    1673.0  mem    752.0
+O3 blake2 0.10 Blake2s256::digest     len  83: insns    3207.0  mem   1402.0
+O3 blake2 0.10 Blake2s256::digest     len  91: insns    3212.0  mem   1404.0
+O3 sha2 0.11 compress512 (soft, 128-B block) len   0: insns    9477.0  mem   2292.0
+Os empty loop                         len   0: insns       4.0  mem      2.0
+Os asm sha256_compress_asm            len   0: insns    2498.0  mem    366.0
+Os in-repo sha256::compress           len   0: insns    3599.0  mem    534.0
+Os sha2 0.11 compress256 (soft)       len   0: insns    2505.0  mem    618.0
+Os asm b2s_compress_asm               len   0: insns    1720.0  mem    580.0
+Os in-repo blake2s::compress          len   0: insns    2678.0  mem   1188.0
+Os asm SHA-256 (adapter 2-block)      len  64: insns    5347.0  mem    938.0
+Os asm SHA-256 (adapter 2-block)      len  83: insns    5375.0  mem    943.0
+Os asm SHA-256 (adapter 2-block)      len  91: insns    5386.0  mem    945.0
+Os in-repo sha256::hash               len  64: insns    7660.0  mem   1342.0
+Os in-repo sha256::hash               len  83: insns    7749.0  mem   1376.0
+Os in-repo sha256::hash               len  91: insns    7754.0  mem   1378.0
+Os sha2 0.11 Sha256::digest           len  64: insns    5300.0  mem   1432.0
+Os sha2 0.11 Sha256::digest           len  83: insns    5356.0  mem   1462.0
+Os sha2 0.11 Sha256::digest           len  91: insns    5361.0  mem   1464.0
+Os asm BLAKE2s (b2s_compress_asm)     len  64: insns    2104.0  mem    800.0
+Os asm BLAKE2s (b2s_compress_asm)     len  83: insns    3969.0  mem   1434.0
+Os asm BLAKE2s (b2s_compress_asm)     len  91: insns    3980.0  mem   1438.0
+Os in-repo blake2s::hash              len  64: insns    2994.0  mem   1414.0
+Os in-repo blake2s::hash              len  83: insns    5822.0  mem   2649.0
+Os in-repo blake2s::hash              len  91: insns    5827.0  mem   2651.0
+Os blake2 0.10 Blake2s256::digest     len  64: insns    1677.0  mem    786.0
+Os blake2 0.10 Blake2s256::digest     len  83: insns    3204.0  mem   1414.0
+Os blake2 0.10 Blake2s256::digest     len  91: insns    3209.0  mem   1416.0
+Os sha2 0.11 compress512 (soft, 128-B block) len   0: insns    9585.0  mem   2387.0
+Oz empty loop                         len   0: insns       6.0  mem      2.0
+Oz asm sha256_compress_asm            len   0: insns    2502.0  mem    366.0
+Oz in-repo sha256::compress           len   0: insns    3560.0  mem    598.0
+Oz sha2 0.11 compress256 (soft)       len   0: insns    2688.0  mem    667.0
+Oz asm b2s_compress_asm               len   0: insns    1724.0  mem    580.0
+Oz in-repo blake2s::compress          len   0: insns    4117.0  mem   2628.0
+Oz asm SHA-256 (adapter 2-block)      len  64: insns    6331.0  mem   1581.0
+Oz asm SHA-256 (adapter 2-block)      len  83: insns    6368.0  mem   1596.0
+Oz asm SHA-256 (adapter 2-block)      len  91: insns    6379.0  mem   1600.0
+Oz in-repo sha256::hash               len  64: insns    7888.0  mem   1557.0
+Oz in-repo sha256::hash               len  83: insns    7977.0  mem   1591.0
+Oz in-repo sha256::hash               len  91: insns    7982.0  mem   1593.0
+Oz sha2 0.11 Sha256::digest           len  64: insns    6652.0  mem   1912.0
+Oz sha2 0.11 Sha256::digest           len  83: insns    6676.0  mem   1919.0
+Oz sha2 0.11 Sha256::digest           len  91: insns    6681.0  mem   1921.0
+Oz asm BLAKE2s (b2s_compress_asm)     len  64: insns    3044.0  mem   1443.0
+Oz asm BLAKE2s (b2s_compress_asm)     len  83: insns    4938.0  mem   2102.0
+Oz asm BLAKE2s (b2s_compress_asm)     len  91: insns    4949.0  mem   2106.0
+Oz in-repo blake2s::hash              len  64: insns    4812.0  mem   2971.0
+Oz in-repo blake2s::hash              len  83: insns    9076.0  mem   5646.0
+Oz in-repo blake2s::hash              len  91: insns    9081.0  mem   5648.0
+Oz blake2 0.10 Blake2s256::digest     len  64: insns    2307.0  mem   1099.0
+Oz blake2 0.10 Blake2s256::digest     len  83: insns    4041.0  mem   1801.0
+Oz blake2 0.10 Blake2s256::digest     len  91: insns    4020.0  mem   1797.0
+Oz sha2 0.11 compress512 (soft, 128-B block) len   0: insns    9868.0  mem   2486.0

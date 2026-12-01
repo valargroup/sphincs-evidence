@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-01T13:49:58",
+  "device": "Ledger Nano S Plus",
+  "app_version": "1.0.0",
+  "repo_commit": "",
+  "usb_roundtrip_ms": 3.9955624379217625,
+  "hashes": {
+    "blake2s": {
+      "compression_us": 29.70597386592999,
+      "oneblock_th_us": 29.47583858622238,
+      "chain_step_us": 29.45944294333458,
+      "keygen_s": 43.07640868751332,
+      "keygen_compressions": 1425408,
+      "signatures": [
+        {
+          "message": "vector",
+          "s": 5.7810652705375105,
+          "compressions": 189076
+        },
+        {
+          "message": "vector",
+          "s": 5.595168229658157,
+          "compressions": 183843
+        },
+        {
+          "message": "1df1ad96a412b8aa4d6f0afbd8da63da3f7e7190f8ed2c3b4757b59de991bb4f",
+          "s": 5.864039020612836,
+          "compressions": 194190
+        },
+        {
+          "message": "03f23a4ff8de271530998ef2549df92f7e04ae7bd4cc20342c9c90c1187399cd",
+          "s": 5.297610395587981,
+          "compressions": 175061
+        },
+        {
+          "message": "99261f10ea4f85756d6f02976594528677dc67a6bb4b68964b9fb5d3a1219463",
+          "s": 5.632684395648539,
+          "compressions": 184950
+        }
+      ],
+      "sign_s_mean": 5.634113462409005,
+      "sign_s_min": 5.297610395587981,
+      "sign_s_max": 5.864039020612836
+    }
+  }
+}

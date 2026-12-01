@@ -1,0 +1,21 @@
+verify in-repo sha256: 194/194
+verify sha2 0.11: 194/194
+verify in-repo blake2s: 194/194
+verify blake2 0.10 Blake2s256: 194/194
+verify compress chain in-repo == sha2: true
+sha2 backend: default (runtime detect)
+compress: in-repo sha256  307.7 ns | sha2 0.11 compress256  307.3 ns | in-repo blake2s  205.2 ns | blake2 0.10 n/a (no public compress)
+hash len  64: in-repo sha256   603.0 ns | sha2 0.11   622.5 ns | in-repo blake2s   209.9 ns | blake2 0.10   131.7 ns
+hash len  83: in-repo sha256   606.5 ns | sha2 0.11   622.4 ns | in-repo blake2s   419.3 ns | blake2 0.10   269.3 ns
+hash len  91: in-repo sha256   603.5 ns | sha2 0.11   615.0 ns | in-repo blake2s   416.8 ns | blake2 0.10   268.8 ns
+verify in-repo sha256: 194/194
+verify sha2 0.11: 194/194
+verify in-repo blake2s: 194/194
+verify blake2 0.10 Blake2s256: 194/194
+verify compress chain in-repo == sha2: true
+sha2 backend: soft (forced)
+compress: in-repo sha256  306.5 ns | sha2 0.11 compress256  306.2 ns | in-repo blake2s  221.3 ns | blake2 0.10 n/a (no public compress)
+hash len  64: in-repo sha256   603.6 ns | sha2 0.11   608.3 ns | in-repo blake2s   230.7 ns | blake2 0.10   132.0 ns
+hash len  83: in-repo sha256   601.2 ns | sha2 0.11   603.8 ns | in-repo blake2s   449.5 ns | blake2 0.10   268.4 ns
+hash len  91: in-repo sha256   599.7 ns | sha2 0.11   609.2 ns | in-repo blake2s   452.8 ns | blake2 0.10   270.8 ns
+NATIVE_DONE

@@ -1,0 +1,302 @@
+{
+ "O3|empty loop|0": {
+  "insn": 4.002,
+  "mem": 2.0
+ },
+ "O3|asm sha256_compress_asm|0": {
+  "insn": 2498.005,
+  "mem": 366.0
+ },
+ "O3|in-repo sha256::compress|0": {
+  "insn": 2918.003,
+  "mem": 726.0
+ },
+ "O3|sha2 0.11 compress256 (soft)|0": {
+  "insn": 2416.002,
+  "mem": 576.0
+ },
+ "O3|asm b2s_compress_asm|0": {
+  "insn": 1721.004,
+  "mem": 580.0
+ },
+ "O3|in-repo blake2s::compress|0": {
+  "insn": 2609.005,
+  "mem": 1181.0
+ },
+ "O3|asm SHA-256 (adapter 2-block)|64": {
+  "insn": 5209.002,
+  "mem": 868.0
+ },
+ "O3|asm SHA-256 (adapter 2-block)|83": {
+  "insn": 5236.002,
+  "mem": 875.0
+ },
+ "O3|asm SHA-256 (adapter 2-block)|91": {
+  "insn": 5209.002,
+  "mem": 873.0
+ },
+ "O3|in-repo sha256::hash|64": {
+  "insn": 6168.002,
+  "mem": 1676.0
+ },
+ "O3|in-repo sha256::hash|83": {
+  "insn": 6256.002,
+  "mem": 1710.0
+ },
+ "O3|in-repo sha256::hash|91": {
+  "insn": 6261.002,
+  "mem": 1712.0
+ },
+ "O3|sha2 0.11 Sha256::digest|64": {
+  "insn": 4985.002,
+  "mem": 1278.0
+ },
+ "O3|sha2 0.11 Sha256::digest|83": {
+  "insn": 5026.002,
+  "mem": 1305.0
+ },
+ "O3|sha2 0.11 Sha256::digest|91": {
+  "insn": 5031.002,
+  "mem": 1307.0
+ },
+ "O3|asm BLAKE2s (b2s_compress_asm)|64": {
+  "insn": 1963.002,
+  "mem": 730.0
+ },
+ "O3|asm BLAKE2s (b2s_compress_asm)|83": {
+  "insn": 3827.002,
+  "mem": 1364.0
+ },
+ "O3|asm BLAKE2s (b2s_compress_asm)|91": {
+  "insn": 3838.002,
+  "mem": 1368.0
+ },
+ "O3|in-repo blake2s::hash|64": {
+  "insn": 2925.002,
+  "mem": 1406.0
+ },
+ "O3|in-repo blake2s::hash|83": {
+  "insn": 5682.002,
+  "mem": 2634.0
+ },
+ "O3|in-repo blake2s::hash|91": {
+  "insn": 5687.002,
+  "mem": 2636.0
+ },
+ "O3|blake2 0.10 Blake2s256::digest|64": {
+  "insn": 1673.002,
+  "mem": 752.0
+ },
+ "O3|blake2 0.10 Blake2s256::digest|83": {
+  "insn": 3207.002,
+  "mem": 1402.0
+ },
+ "O3|blake2 0.10 Blake2s256::digest|91": {
+  "insn": 3212.002,
+  "mem": 1404.0
+ },
+ "O3|sha2 0.11 compress512 (soft, 128-B block)|0": {
+  "insn": 9477.003,
+  "mem": 2292.0
+ },
+ "Os|empty loop|0": {
+  "insn": 4.002,
+  "mem": 2.0
+ },
+ "Os|asm sha256_compress_asm|0": {
+  "insn": 2498.004,
+  "mem": 366.0
+ },
+ "Os|in-repo sha256::compress|0": {
+  "insn": 3599.002,
+  "mem": 534.0
+ },
+ "Os|sha2 0.11 compress256 (soft)|0": {
+  "insn": 2505.002,
+  "mem": 618.0
+ },
+ "Os|asm b2s_compress_asm|0": {
+  "insn": 1720.003,
+  "mem": 580.0
+ },
+ "Os|in-repo blake2s::compress|0": {
+  "insn": 2678.004,
+  "mem": 1188.0
+ },
+ "Os|asm SHA-256 (adapter 2-block)|64": {
+  "insn": 5347.001,
+  "mem": 938.0
+ },
+ "Os|asm SHA-256 (adapter 2-block)|83": {
+  "insn": 5375.0,
+  "mem": 943.0
+ },
+ "Os|asm SHA-256 (adapter 2-block)|91": {
+  "insn": 5386.0,
+  "mem": 945.0
+ },
+ "Os|in-repo sha256::hash|64": {
+  "insn": 7660.001,
+  "mem": 1342.0
+ },
+ "Os|in-repo sha256::hash|83": {
+  "insn": 7749.0,
+  "mem": 1376.0
+ },
+ "Os|in-repo sha256::hash|91": {
+  "insn": 7754.0,
+  "mem": 1378.0
+ },
+ "Os|sha2 0.11 Sha256::digest|64": {
+  "insn": 5300.001,
+  "mem": 1432.0
+ },
+ "Os|sha2 0.11 Sha256::digest|83": {
+  "insn": 5356.0,
+  "mem": 1462.0
+ },
+ "Os|sha2 0.11 Sha256::digest|91": {
+  "insn": 5361.0,
+  "mem": 1464.0
+ },
+ "Os|asm BLAKE2s (b2s_compress_asm)|64": {
+  "insn": 2104.001,
+  "mem": 800.0
+ },
+ "Os|asm BLAKE2s (b2s_compress_asm)|83": {
+  "insn": 3969.0,
+  "mem": 1434.0
+ },
+ "Os|asm BLAKE2s (b2s_compress_asm)|91": {
+  "insn": 3980.0,
+  "mem": 1438.0
+ },
+ "Os|in-repo blake2s::hash|64": {
+  "insn": 2994.001,
+  "mem": 1414.0
+ },
+ "Os|in-repo blake2s::hash|83": {
+  "insn": 5822.0,
+  "mem": 2649.0
+ },
+ "Os|in-repo blake2s::hash|91": {
+  "insn": 5827.0,
+  "mem": 2651.0
+ },
+ "Os|blake2 0.10 Blake2s256::digest|64": {
+  "insn": 1677.001,
+  "mem": 786.0
+ },
+ "Os|blake2 0.10 Blake2s256::digest|83": {
+  "insn": 3204.0,
+  "mem": 1414.0
+ },
+ "Os|blake2 0.10 Blake2s256::digest|91": {
+  "insn": 3209.0,
+  "mem": 1416.0
+ },
+ "Os|sha2 0.11 compress512 (soft, 128-B block)|0": {
+  "insn": 9585.002,
+  "mem": 2387.0
+ },
+ "Oz|empty loop|0": {
+  "insn": 6.0,
+  "mem": 2.0
+ },
+ "Oz|asm sha256_compress_asm|0": {
+  "insn": 2502.0,
+  "mem": 366.0
+ },
+ "Oz|in-repo sha256::compress|0": {
+  "insn": 3560.0,
+  "mem": 598.0
+ },
+ "Oz|sha2 0.11 compress256 (soft)|0": {
+  "insn": 2688.0,
+  "mem": 667.0
+ },
+ "Oz|asm b2s_compress_asm|0": {
+  "insn": 1724.0,
+  "mem": 580.0
+ },
+ "Oz|in-repo blake2s::compress|0": {
+  "insn": 4117.0,
+  "mem": 2628.0
+ },
+ "Oz|asm SHA-256 (adapter 2-block)|64": {
+  "insn": 6331.0,
+  "mem": 1581.0
+ },
+ "Oz|asm SHA-256 (adapter 2-block)|83": {
+  "insn": 6368.0,
+  "mem": 1596.0
+ },
+ "Oz|asm SHA-256 (adapter 2-block)|91": {
+  "insn": 6379.0,
+  "mem": 1600.0
+ },
+ "Oz|in-repo sha256::hash|64": {
+  "insn": 7888.0,
+  "mem": 1557.0
+ },
+ "Oz|in-repo sha256::hash|83": {
+  "insn": 7977.0,
+  "mem": 1591.0
+ },
+ "Oz|in-repo sha256::hash|91": {
+  "insn": 7982.0,
+  "mem": 1593.0
+ },
+ "Oz|sha2 0.11 Sha256::digest|64": {
+  "insn": 6652.0,
+  "mem": 1912.0
+ },
+ "Oz|sha2 0.11 Sha256::digest|83": {
+  "insn": 6676.0,
+  "mem": 1919.0
+ },
+ "Oz|sha2 0.11 Sha256::digest|91": {
+  "insn": 6681.0,
+  "mem": 1921.0
+ },
+ "Oz|asm BLAKE2s (b2s_compress_asm)|64": {
+  "insn": 3044.0,
+  "mem": 1443.0
+ },
+ "Oz|asm BLAKE2s (b2s_compress_asm)|83": {
+  "insn": 4938.0,
+  "mem": 2102.0
+ },
+ "Oz|asm BLAKE2s (b2s_compress_asm)|91": {
+  "insn": 4949.0,
+  "mem": 2106.0
+ },
+ "Oz|in-repo blake2s::hash|64": {
+  "insn": 4812.0,
+  "mem": 2971.0
+ },
+ "Oz|in-repo blake2s::hash|83": {
+  "insn": 9076.0,
+  "mem": 5646.0
+ },
+ "Oz|in-repo blake2s::hash|91": {
+  "insn": 9081.0,
+  "mem": 5648.0
+ },
+ "Oz|blake2 0.10 Blake2s256::digest|64": {
+  "insn": 2307.0,
+  "mem": 1099.0
+ },
+ "Oz|blake2 0.10 Blake2s256::digest|83": {
+  "insn": 4041.0,
+  "mem": 1801.0
+ },
+ "Oz|blake2 0.10 Blake2s256::digest|91": {
+  "insn": 4020.0,
+  "mem": 1797.0
+ },
+ "Oz|sha2 0.11 compress512 (soft, 128-B block)|0": {
+  "insn": 9868.0,
+  "mem": 2486.0
+ }
+}

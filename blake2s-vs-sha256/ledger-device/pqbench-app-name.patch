@@ -1,0 +1,13 @@
+--- host/pqbench.py
++++ host/pqbench.py
+@@ -43,8 +43,8 @@
+     def __init__(self):
+         self.dev = Ledger()
+         name, version = self.dev.running_app()
+-        if name != "PQ Bench":
+-            raise SystemExit(f"open PQ Bench on the device first (running: {name}); scripts/load.sh opens it")
++        if name != "PQ Bench H":
++            raise SystemExit(f"open PQ Bench H on the device first (running: {name}); scripts/load.sh opens it")
+         self.version = version
+         self.rtt = statistics.median(self.timed(INS_NOP)[1] for _ in range(50))
+ 

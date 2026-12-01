@@ -1,0 +1,25 @@
+  --> Cargo.toml:18:1
+   |
+18 | sphincs = { path = "crates/sphincs" }
+   | ^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `sphincs`
+warning: unused workspace dependency `sphincs`
+  --> Cargo.toml:18:1
+   |
+18 | sphincs = { path = "crates/sphincs" }
+   | ^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `sphincs`
+{"family":192,"hash":"SHA2","variant":"forest","h":24,"shape":"layered","b":10,"run":1,"message_bytes":32,"signature_bytes":13860,"keygen_ns":196630128,"sign_ns":[136426666, 118030508, 105933811, 114950086, 104585587],"verify_ns":290774,"verify_iterations":2000,"keygen_counts":{"sha256":786432,"sha512":20481,"keccak":0},"sign_counts":[{"sha256":382596,"sha512":151844,"keccak":0},{"sha256":382596,"sha512":85224,"keccak":0},{"sha256":382596,"sha512":50333,"keccak":0},{"sha256":382596,"sha512":79642,"keccak":0},{"sha256":382596,"sha512":44696,"keccak":0}],"verify_counts":{"sha256":876,"sha512":247,"keccak":0},"cache_levels":0}
+{"family":192,"hash":"SHA2","variant":"forest","h":24,"shape":"layered","b":10,"run":2,"message_bytes":32,"signature_bytes":13860,"keygen_ns":195921685,"sign_ns":[122440239, 112237274, 119452328, 114782597, 108529865],"verify_ns":292231,"verify_iterations":2000,"keygen_counts":{"sha256":786432,"sha512":20481,"keccak":0},"sign_counts":[{"sha256":382596,"sha512":101050,"keccak":0},{"sha256":382596,"sha512":71169,"keccak":0},{"sha256":382596,"sha512":88671,"keccak":0},{"sha256":382596,"sha512":77945,"keccak":0},{"sha256":382596,"sha512":56104,"keccak":0}],"verify_counts":{"sha256":876,"sha512":247,"keccak":0},"cache_levels":0}
+{"family":192,"hash":"SHA2","variant":"forest","h":24,"shape":"layered","b":10,"run":3,"message_bytes":32,"signature_bytes":13860,"keygen_ns":195239440,"sign_ns":[112247538, 102061175, 125941748, 111402599, 104429609],"verify_ns":295901,"verify_iterations":2000,"keygen_counts":{"sha256":786432,"sha512":20481,"keccak":0},"sign_counts":[{"sha256":382596,"sha512":70524,"keccak":0},{"sha256":382596,"sha512":38350,"keccak":0},{"sha256":382596,"sha512":113017,"keccak":0},{"sha256":382596,"sha512":69458,"keccak":0},{"sha256":382596,"sha512":41127,"keccak":0}],"verify_counts":{"sha256":876,"sha512":247,"keccak":0},"cache_levels":0}
+{"family":128,"hash":"BLAKE2s","variant":"forest","h":24,"shape":"layered","b":10,"run":1,"message_bytes":32,"signature_bytes":6300,"keygen_ns":57596594,"sign_ns":[35050920, 34503700, 37482699, 35559205, 52839432],"verify_ns":108546,"verify_iterations":2000,"keygen_compressions":247810,"sign_compressions":[153523, 151897, 162622, 153008, 231592],"verify_compressions":461,"cache_levels":0}
+{"family":128,"hash":"BLAKE2s","variant":"forest","h":24,"shape":"layered","b":10,"run":2,"message_bytes":32,"signature_bytes":6300,"keygen_ns":57752223,"sign_ns":[43411236, 34665339, 35191691, 36225686, 38596316],"verify_ns":109034,"verify_iterations":2000,"keygen_compressions":247810,"sign_compressions":[188471, 148649, 150636, 155287, 164857],"verify_compressions":461,"cache_levels":0}
+{"family":128,"hash":"BLAKE2s","variant":"forest","h":24,"shape":"layered","b":10,"run":3,"message_bytes":32,"signature_bytes":6300,"keygen_ns":58430269,"sign_ns":[32963607, 38362800, 38788657, 32857225, 42424872],"verify_ns":110283,"verify_iterations":2000,"keygen_compressions":247810,"sign_compressions":[142678, 167009, 170690, 142596, 183344],"verify_compressions":461,"cache_levels":0}
+{"family":128,"hash":"SHA-256","variant":"forest","h":24,"shape":"layered","b":10,"run":1,"message_bytes":32,"signature_bytes":6300,"keygen_ns":78204881,"sign_ns":[45771260, 43455087, 54742469, 57966861, 66110381],"verify_ns":145920,"verify_iterations":2000,"keygen_compressions":247810,"sign_compressions":[148228, 140959, 178086, 189860, 214177],"verify_compressions":461,"cache_levels":0}
+{"family":128,"hash":"SHA-256","variant":"forest","h":24,"shape":"layered","b":10,"run":2,"message_bytes":32,"signature_bytes":6300,"keygen_ns":76864903,"sign_ns":[61314065, 45994491, 42658113, 41916195, 50292168],"verify_ns":145741,"verify_iterations":2000,"keygen_compressions":247810,"sign_compressions":[201319, 147193, 135095, 136148, 165968],"verify_compressions":461,"cache_levels":0}
+{"family":128,"hash":"SHA-256","variant":"forest","h":24,"shape":"layered","b":10,"run":3,"message_bytes":32,"signature_bytes":6300,"keygen_ns":76958807,"sign_ns":[45965886, 45143215, 45466279, 44861724, 43247855],"verify_ns":145156,"verify_iterations":2000,"keygen_compressions":247810,"sign_compressions":[147972, 145453, 144594, 147576, 140123],"verify_compressions":461,"cache_levels":0}
+SPHINCS_DONE

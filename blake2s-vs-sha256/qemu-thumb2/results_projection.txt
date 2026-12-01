@@ -1,0 +1,48 @@
+
+### opt-level 3
+| comparison | SHA cmp | B2s cmp | ratio | SHA h64 | B2s h64 | ratio | SHA h83 | B2s h83 | ratio | SHA h91 | B2s h91 | ratio |
+| asm vs asm | 2498 | 1721 | 0.69 | 5209 | 1963 | 0.38 | 5236 | 3827 | 0.73 | 5209 | 3838 | 0.74 |
+| in-repo vs in-repo | 2918 | 2609 | 0.89 | 6168 | 2925 | 0.47 | 6256 | 5682 | 0.91 | 6261 | 5687 | 0.91 |
+| asm SHA vs in-repo BLAKE2s | 2498 | 2609 | 1.04 | 5209 | 2925 | 0.56 | 5236 | 5682 | 1.09 | 5209 | 5687 | 1.09 |
+| RustCrypto vs RustCrypto | 2416 | n/a | n/a | 4985 | 1673 | 0.34 | 5026 | 3207 | 0.64 | 5031 | 3212 | 0.64 |
+| asm SHA vs RustCrypto blake2 | 2498 | n/a | n/a | 5209 | 1673 | 0.32 | 5236 | 3207 | 0.61 | 5209 | 3212 | 0.62 |
+sha2 0.11 compress512: 9477 insns
+level192 SHA2 layered h24 forest projection (M insns): sign = n256/2 small hashes x per-83B-hash + n512 x compress512
+  asm        small-hash part only: SHA  1001.6 B2s   732.1 (0.73) | sign total SHA  1721.4 B2s  1451.8 (0.84) | verify total SHA 4.63 B2s 4.02 (0.87)
+  in-repo    small-hash part only: SHA  1196.8 B2s  1087.0 (0.91) | sign total SHA  1916.5 B2s  1806.7 (0.94) | verify total SHA 5.08 B2s 4.83 (0.95)
+  RustCrypto small-hash part only: SHA   961.5 B2s   613.5 (0.64) | sign total SHA  1681.2 B2s  1333.2 (0.79) | verify total SHA 4.54 B2s 3.75 (0.82)
+128-bit layered h24 forest projection (M insns, same compression counts for both):
+  asm        sign SHA   403.8 B2s   278.2 | verify SHA 1.15 B2s 0.79 | keygen SHA 619 B2s 426 | ratio 0.69
+  in-repo    sign SHA   471.7 B2s   421.8 | verify SHA 1.35 B2s 1.20 | keygen SHA 723 B2s 647 | ratio 0.89
+
+### opt-level s
+| comparison | SHA cmp | B2s cmp | ratio | SHA h64 | B2s h64 | ratio | SHA h83 | B2s h83 | ratio | SHA h91 | B2s h91 | ratio |
+| asm vs asm | 2498 | 1720 | 0.69 | 5347 | 2104 | 0.39 | 5375 | 3969 | 0.74 | 5386 | 3980 | 0.74 |
+| in-repo vs in-repo | 3599 | 2678 | 0.74 | 7660 | 2994 | 0.39 | 7749 | 5822 | 0.75 | 7754 | 5827 | 0.75 |
+| asm SHA vs in-repo BLAKE2s | 2498 | 2678 | 1.07 | 5347 | 2994 | 0.56 | 5375 | 5822 | 1.08 | 5386 | 5827 | 1.08 |
+| RustCrypto vs RustCrypto | 2505 | n/a | n/a | 5300 | 1677 | 0.32 | 5356 | 3204 | 0.60 | 5361 | 3209 | 0.60 |
+| asm SHA vs RustCrypto blake2 | 2498 | n/a | n/a | 5347 | 1677 | 0.31 | 5375 | 3204 | 0.60 | 5386 | 3209 | 0.60 |
+sha2 0.11 compress512: 9585 insns
+level192 SHA2 layered h24 forest projection (M insns): sign = n256/2 small hashes x per-83B-hash + n512 x compress512
+  asm        small-hash part only: SHA  1028.2 B2s   759.3 (0.74) | sign total SHA  1756.2 B2s  1487.2 (0.85) | verify total SHA 4.72 B2s 4.11 (0.87)
+  in-repo    small-hash part only: SHA  1482.4 B2s  1113.7 (0.75) | sign total SHA  2210.3 B2s  1841.7 (0.83) | verify total SHA 5.76 B2s 4.92 (0.85)
+  RustCrypto small-hash part only: SHA  1024.6 B2s   612.9 (0.60) | sign total SHA  1752.5 B2s  1340.8 (0.77) | verify total SHA 4.71 B2s 3.77 (0.80)
+128-bit layered h24 forest projection (M insns, same compression counts for both):
+  asm        sign SHA   403.8 B2s   278.0 | verify SHA 1.15 B2s 0.79 | keygen SHA 619 B2s 426 | ratio 0.69
+  in-repo    sign SHA   581.8 B2s   432.9 | verify SHA 1.66 B2s 1.23 | keygen SHA 892 B2s 664 | ratio 0.74
+
+### opt-level z
+| comparison | SHA cmp | B2s cmp | ratio | SHA h64 | B2s h64 | ratio | SHA h83 | B2s h83 | ratio | SHA h91 | B2s h91 | ratio |
+| asm vs asm | 2502 | 1724 | 0.69 | 6331 | 3044 | 0.48 | 6368 | 4938 | 0.78 | 6379 | 4949 | 0.78 |
+| in-repo vs in-repo | 3560 | 4117 | 1.16 | 7888 | 4812 | 0.61 | 7977 | 9076 | 1.14 | 7982 | 9081 | 1.14 |
+| asm SHA vs in-repo BLAKE2s | 2502 | 4117 | 1.65 | 6331 | 4812 | 0.76 | 6368 | 9076 | 1.43 | 6379 | 9081 | 1.42 |
+| RustCrypto vs RustCrypto | 2688 | n/a | n/a | 6652 | 2307 | 0.35 | 6676 | 4041 | 0.61 | 6681 | 4020 | 0.60 |
+| asm SHA vs RustCrypto blake2 | 2502 | n/a | n/a | 6331 | 2307 | 0.36 | 6368 | 4041 | 0.63 | 6379 | 4020 | 0.63 |
+sha2 0.11 compress512: 9868 insns
+level192 SHA2 layered h24 forest projection (M insns): sign = n256/2 small hashes x per-83B-hash + n512 x compress512
+  asm        small-hash part only: SHA  1218.2 B2s   944.6 (0.78) | sign total SHA  1967.6 B2s  1694.0 (0.86) | verify total SHA 5.23 B2s 4.60 (0.88)
+  in-repo    small-hash part only: SHA  1526.0 B2s  1736.2 (1.14) | sign total SHA  2275.4 B2s  2485.6 (1.09) | verify total SHA 5.93 B2s 6.41 (1.08)
+  RustCrypto small-hash part only: SHA  1277.1 B2s   773.0 (0.61) | sign total SHA  2026.5 B2s  1522.5 (0.75) | verify total SHA 5.36 B2s 4.21 (0.78)
+128-bit layered h24 forest projection (M insns, same compression counts for both):
+  asm        sign SHA   404.5 B2s   278.7 | verify SHA 1.15 B2s 0.79 | keygen SHA 620 B2s 427 | ratio 0.69
+  in-repo    sign SHA   575.5 B2s   665.5 | verify SHA 1.64 B2s 1.90 | keygen SHA 882 B2s 1020 | ratio 1.16
