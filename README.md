@@ -11,6 +11,7 @@ Measurements behind the parameter and hash choices of the post-quantum transpare
 | [blake2s-vs-sha256](blake2s-vs-sha256/) | Is BLAKE2s faster than the optimized Thumb-2 SHA-256 for signing, and for verifying? | Ledger Nano S Plus, QEMU, x86-64, Apple M4 Max | Complete; per-signature ratio is projected |
 | [sp1-aggregation](sp1-aggregation/) | At what batch size does a proof of many signatures save on-chain bytes? | SP1 prover | Complete; prover rates are assumptions |
 | [key-lifetime-usage](key-lifetime-usage/) | How many times do Zcash transparent keys sign? | Zcash mainnet scan | Complete; large scan databases pinned by hash, not committed |
+| [fors-sizing](fors-sizing/) | Why 16 FORS trees of height 9, and which layouts meet the setup, signing and security limits? | Model fitted to Ledger Nano S Plus runs | Partial: the 18 calibration medians are not traced to their individual runs |
 | [fors-reuse-model](fors-reuse-model/) | FORS security after a key signs 2^24 or 2^28 messages | Model | Partial: the 99% floors (136.07, 133.10 bits) are copied from Slack, their script was not found |
 
 ## Conventions

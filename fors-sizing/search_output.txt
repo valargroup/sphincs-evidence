@@ -1,0 +1,27 @@
+Funnel
+  layouts enumerated               531300
+  set up in under 40 s             460460
+  reach 132 bits with <= 12 grind  276542
+  sign within 20 s at p90          38703
+
+Smallest survivor at each width
+  9492 B  width  4  layers 10,7,7        FORS 19x10 g 6  132.7 bits  setup 32.6 s  p90 19.9 s
+  8136 B  width  8  layers 9,6,7,7       FORS 16x9 g 8  132.4 bits  setup 21.6 s  p90 19.4 s
+  7276 B  width 16  layers 9,5,6,6       FORS 16x10 g 8  132.5 bits  setup 30.2 s  p90 19.9 s
+
+Smallest width-8 sizes (one line per size)
+  8136 B  width  8  layers 9,6,7,7       FORS 16x9 g 8  132.4 bits  setup 21.6 s  p90 19.4 s
+  8196 B  width  8  layers 9,6,6,6       FORS 15x10 g 9  132.7 bits  setup 21.6 s  p90 18.7 s
+  8316 B  width  8  layers 9,6,6,7       FORS 17x9 g 7  132.7 bits  setup 21.6 s  p90 16.7 s
+
+Chosen hypertree 9,6,7,7 at width 8
+  20 s - 0.66 s fixed - 13.5 s lower layers = 5.8 s for FORS and grinding at p90
+  FORS shapes that reach 132 bits with <= 12 grinding bits, smallest first:
+   2880 B FORS  12x11 g10   24576 leaves  FORS+grind 16.4 s  p90 30.6 s  over
+   3080 B FORS  14x10 g 7   14336 leaves  FORS+grind  8.4 s  p90 22.5 s  over
+   3120 B FORS  13x11 g 1   26624 leaves  FORS+grind 14.9 s  p90 29.1 s  over
+   3200 B FORS  16x9 g 8    8192 leaves  FORS+grind  5.3 s  p90 19.4 s  fits
+   3300 B FORS  15x10 g 0   15360 leaves  FORS+grind  8.6 s  p90 22.8 s  over
+   3360 B FORS  14x11 g 0   28672 leaves  FORS+grind 16.1 s  p90 30.2 s  over
+   3400 B FORS  17x9 g 2    8704 leaves  FORS+grind  4.9 s  p90 19.0 s  fits
+   3420 B FORS  19x8 g 9    4864 leaves  FORS+grind  4.1 s  p90 18.2 s  fits
