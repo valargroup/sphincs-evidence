@@ -1,0 +1,349 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 99b72b7..39bb387 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -30,7 +30,7 @@ thumb2-f = ["slh-dsa/thumb2-f"]
+ curve = ["secp256k1"]
+ flags = "0"
+ path = ["44'/1'"]
+-name = "PQ B160 Combo"
++name = "PQ B160 9677Pair"
+ nanosplus = { icon = "icons/crab_14x14.gif" }
+ nanox = { icon = "icons/crab_14x14.gif" }
+ stax = { icon = "icons/crab_32x32.gif" }
+diff --git a/host/auth_cache.py b/host/auth_cache.py
+index 404fd19..610eb62 100644
+--- a/host/auth_cache.py
++++ b/host/auth_cache.py
+@@ -21,11 +21,12 @@ def database(path):
+ 
+ 
+ def levels_for(pk, layer, tree, leaves):
+-    if len(leaves) != 64 * WIDTH:
++    tree_height = LAYOUT.heights[-1 - layer]
++    if len(leaves) != (1 << tree_height) * WIDTH:
+         raise ValueError("incomplete device leaf export")
+     _, parent = m.tree_hashes(LAYOUT, pk[:WIDTH])
+     levels = [[leaves[i:i + WIDTH] for i in range(0, len(leaves), WIDTH)]]
+-    for height in range(1, 7):
++    for height in range(1, tree_height + 1):
+         children = levels[-1]
+         levels.append([parent(m.address(layer, tree, 2, 0, height, i // 2),
+                               children[i] + children[i + 1]) for i in range(0, len(children), 2)])
+@@ -54,7 +55,9 @@ def sign(app, pk, top, db, msg, *, capture=None, foreign=None, signature_out=Non
+     drain((1 + LAYOUT.fors_trees * (1 + LAYOUT.fors_height)) * WIDTH)
+     for layer in (0, 1):
+         drain(len(sig) + 4 + LAYOUT.wots_chains * WIDTH)
+-        tree, leaf = divmod(index, 64)
++        tree_height = LAYOUT.heights[-1 - layer]
++        leaf_count = 1 << tree_height
++        tree, leaf = divmod(index, leaf_count)
+         index = tree
+         begin = perf_counter()
+         key = (pk, LAYOUT.profile_id, layer, tree)
+@@ -73,10 +76,10 @@ def sign(app, pk, top, db, msg, *, capture=None, foreign=None, signature_out=Non
+                 raise ValueError("device accepted a path from the wrong tree")
+         if entry is None:
+             proof, fill_ns = app.send(0x29, p1=layer)
+-            path, tag = proof[:6 * WIDTH], proof[6 * WIDTH:]
++            path, tag = proof[:tree_height * WIDTH], proof[tree_height * WIDTH:]
+             if len(tag) != 32:
+                 raise ValueError("incomplete cache certificate")
+-            leaves = b"".join(app.send(0x2b, p1=page)[0] for page in range(6))
++            leaves = b"".join(app.send(0x2b, p1=page)[0] for page in range((leaf_count + 11) // 12))
+             levels = levels_for(pk, layer, tree, leaves)
+             if m.path_for(levels, leaf) != path:
+                 raise ValueError("exported leaves do not reproduce the device path")
+diff --git a/host/m_balanced.py b/host/m_balanced.py
+index d62e44b..0e9074c 100644
+--- a/host/m_balanced.py
++++ b/host/m_balanced.py
+@@ -103,9 +103,9 @@ LAYOUTS = {
+     "fast-b-blake2b": replace(FAST_B, profile_id=13, sha256_only=False, blake="blake2b"),
+     "fast-b-blake3": replace(FAST_B, profile_id=14, sha256_only=False, blake="blake3"),
+ }
+-LAYOUTS["design-b160-18x9"] = replace(LAYOUTS["design-b160"], profile_id=19, fors_trees=18, fors_height=9)
++LAYOUTS["design-b160-18x9"] = replace(LAYOUTS["design-b160"], profile_id=19, retained=None, fors_trees=18, fors_height=9)
+ BASELINE = "192f"
+-DEVICE_APP = "PQ B160 Combo"
++DEVICE_APP = "PQ B160 9677Pair"
+ MESSAGE = b"keystone pq signature benchmark message."[:32]
+ FORS_DOMAIN = b"M-Balanced/FORS+C/v1"
+ WOTS_DOMAIN = b"M-Balanced/WOTS+C/v1"
+@@ -400,7 +400,11 @@ def wait_for_app(names, timeout):
+     deadline = time.monotonic() + timeout
+     while time.monotonic() < deadline:
+         try:
+-            data, status = HidTransport().exchange(bytes.fromhex("b0010000"))
++            probe = HidTransport()
++            try:
++                data, status = probe.exchange(bytes.fromhex("b0010000"))
++            finally:
++                probe.transport.close()
+             if status == 0x9000 and len(data) >= 2:
+                 name = data[2:2 + data[1]].decode("ascii")
+                 if name in names:
+diff --git a/src/main.rs b/src/main.rs
+index dcdda4a..c359b4b 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -63,7 +63,7 @@ impl TryFrom<ApduHeader> for Instruction {
+         match (value.ins, value.p1, value.p2) {
+             (0x29, layer @ 0..=1, 0) => Ok(Instruction::Fill(layer)),
+             (0x2a, layer @ 0..=1, 0) => Ok(Instruction::CachedPath(layer)),
+-            (0x2b, page @ 0..=5, 0) => Ok(Instruction::LeafPage(page)),
++            (0x2b, page @ 0..=10, 0) => Ok(Instruction::LeafPage(page)),
+             (0x03, 0, 0) => Ok(Instruction::Nop),
+             (0x21, 0, 0) => Ok(Instruction::Next),
+             (0x24, profile, backend @ 0..=2) if backend == 0 || (backend == 1 && cfg!(feature = "thumb2-f")) || cfg!(all(feature = "thumb2-f", feature = "fixed-sha512")) => benchmark_suite(profile)
+@@ -93,7 +93,7 @@ fn home() -> NbglHomeAndSettings {
+         NbglGlyph::from_include(include_gif!("glyphs/home_nano_nbgl.png", NBGL));
+ 
+     NbglHomeAndSettings::new().glyph(&GLYPH).infos(
+-        "PQ B160 Combo",
++        "PQ B160 9677Pair",
+         env!("CARGO_PKG_VERSION"),
+         "Valar Group",
+     )
+@@ -177,9 +177,9 @@ fn handle_apdu<'a>(
+             Ok(response)
+         }
+         Instruction::Fill(layer) => {
+-            let entry = signer.fill_cache(layer).ok_or(AppSW::BadCachePath)?;
++            let (entry, length) = signer.fill_cache(layer).ok_or(AppSW::BadCachePath)?;
+             let mut response = command.into_response();
+-            response.append(&entry)?;
++            response.append(&entry[..length])?;
+             Ok(response)
+         }
+         Instruction::CachedPath(layer) => {
+diff --git a/src/sign.rs b/src/sign.rs
+index 64caf64..d1fe4ef 100644
+--- a/src/sign.rs
++++ b/src/sign.rs
+@@ -36,7 +36,8 @@ enum Session {
+ pub struct Signer {
+     session: Session,
+     cache_secret: [u8; 32],
+-    public_leaves: [u8; 64 * N],
++    public_leaves: [u8; 128 * N],
++    public_leaves_len: usize,
+     piece: [u8; PIECE_CAPACITY],
+     piece_len: usize,
+     sent: usize,
+@@ -47,7 +48,8 @@ impl Signer {
+         Signer {
+             session: Session::Idle,
+             cache_secret: [0; 32],
+-            public_leaves: [0; 64 * N],
++            public_leaves: [0; 128 * N],
++            public_leaves_len: 0,
+             piece: [0; PIECE_CAPACITY],
+             piece_len: 0,
+             sent: 0,
+@@ -161,13 +163,15 @@ impl Signer {
+         Some(index)
+     }
+ 
+-    pub fn fill_cache(&mut self, layer: u8) -> Option<[u8; 6 * N + 32]> {
++    pub fn fill_cache(&mut self, layer: u8) -> Option<([u8; 7 * N + 32], usize)> {
+         if self.sent != self.piece_len {
+             return None;
+         }
+         match &mut self.session {
+             Session::MixedSha2(key, Some(stream)) => {
+-                stream.fill_cache(key, &self.cache_secret, layer, &mut self.public_leaves)
++                let (entry, length, leaf_bytes) = stream.fill_cache(key, &self.cache_secret, layer, &mut self.public_leaves)?;
++                self.public_leaves_len = leaf_bytes;
++                Some((entry, length))
+             }
+             _ => None,
+         }
+@@ -182,7 +186,7 @@ impl Signer {
+         }
+     }
+     pub fn public_leaf_page(&self, page: u8) -> Option<&[u8]> {
+-        self.public_leaves.chunks(12 * N).nth(usize::from(page))
++        self.public_leaves[..self.public_leaves_len].chunks(12 * N).nth(usize::from(page))
+     }
+ 
+     pub fn balanced_path(&mut self, path: &[u8], more: bool) -> bool {
+diff --git a/vendor/slh-dsa/src/lower_cache.rs b/vendor/slh-dsa/src/lower_cache.rs
+index 6b54a6d..a9a60e3 100644
+--- a/vendor/slh-dsa/src/lower_cache.rs
++++ b/vendor/slh-dsa/src/lower_cache.rs
+@@ -1,16 +1,15 @@
+-//! Authenticated companion cache for the two unpruned, height-six bottom trees.
++//! Authenticated companion cache for the two unpruned bottom trees.
+ use super::*;
+ 
+-const HEIGHT: usize = 6;
+-const LEAVES: usize = 1 << HEIGHT;
+-const PATH_BYTES: usize = HEIGHT * N;
++const MAX_HEIGHT: usize = 7;
++const MAX_LEAVES: usize = 1 << MAX_HEIGHT;
+ 
+ impl Key<MixedSha2> {
+     fn cache_tag(&self, secret: &[u8; 32], layer: u8, tree: u32, root: &Node) -> Hmac<Sha256> {
+         let mut mac = Hmac::<Sha256>::new_from_slice(secret).unwrap();
+-        mac.update(b"PQ-B160/mixed-SHA2/18x9/w8/sum229/root/v1");
++        mac.update(b"PQ-B160/mixed-SHA2/16x9/9677/w8/sum229/root/v1");
+         mac.update(&self.public_key());
+-        mac.update(&[layer]);
++        mac.update(&[self.layout as u8, layer]);
+         mac.update(&tree.to_be_bytes());
+         mac.update(root);
+         mac
+@@ -22,14 +21,17 @@ impl Stream {
+         // At this point the signed child has been converted to its public leaf locally.
+         if !self.path_accepted
+             || layer > 1
+-            || !matches!(key.layout, Layout::FastB18x9)
++            || !matches!(key.layout, Layout::FastB | Layout::FastB18x9)
+             || self.piece != key.layout.fors_trees() + 2 + 2 * usize::from(layer)
+         {
+             return None;
+         }
+-        let index = self.address >> (u32::from(layer) * HEIGHT as u32);
+-        let tree = index >> HEIGHT;
+-        let leaf = index & (LEAVES as u32 - 1);
++        let heights = key.layout.heights();
++        let shift: u32 = heights[..usize::from(layer)].iter().copied().map(u32::from).sum();
++        let height = heights[usize::from(layer)];
++        let index = self.address >> shift;
++        let tree = index >> height;
++        let leaf = index & ((1 << height) - 1);
+         let mut address = tree_address(u32::from(layer), tree);
+         address.key_pair_adrs.set(leaf);
+         Some((tree, leaf, address))
+@@ -41,22 +43,26 @@ impl Stream {
+         key: &Key<MixedSha2>,
+         secret: &[u8; 32],
+         layer: u8,
+-        leaves: &mut [u8; 64 * N],
+-    ) -> Option<[u8; 6 * N + 32]> {
++        leaves: &mut [u8; MAX_LEAVES * N],
++    ) -> Option<([u8; MAX_HEIGHT * N + 32], usize, usize)> {
+         let (tree, leaf, address) = self.cache_position(key, layer)?;
+-        let mut nodes: [Node; LEAVES] = core::array::from_fn(|i| {
++        let height = usize::from(key.layout.heights()[usize::from(layer)]);
++        let count = 1 << height;
++        let path_bytes = height * N;
++        let mut nodes: [Node; MAX_LEAVES] = core::array::from_fn(|_| Node::default());
++        for i in 0..count {
+             let node = if i as u32 == leaf {
+                 self.message.clone()
+             } else {
+                 key.xmss_node(&address, 0, i as u32)
+             };
+             leaves[i * N..(i + 1) * N].copy_from_slice(&node);
+-            node
+-        });
+-        let mut entry = [0; PATH_BYTES + 32];
+-        for h in 0..HEIGHT {
++            nodes[i] = node;
++        }
++        let mut entry = [0; MAX_HEIGHT * N + 32];
++        for h in 0..height {
+             entry[h * N..(h + 1) * N].copy_from_slice(&nodes[(leaf as usize >> h) ^ 1]);
+-            for i in 0..(LEAVES >> (h + 1)) {
++            for i in 0..(count >> (h + 1)) {
+                 nodes[i] = key.parent(
+                     &address,
+                     (h + 1) as u32,
+@@ -66,14 +72,14 @@ impl Stream {
+                 );
+             }
+         }
+-        entry[PATH_BYTES..].copy_from_slice(
++        entry[path_bytes..path_bytes + 32].copy_from_slice(
+             &key.cache_tag(secret, layer, tree, &nodes[0])
+                 .finalize()
+                 .into_bytes(),
+         );
+         self.message = nodes[0].clone();
+         self.piece += 1;
+-        Some(entry)
++        Some((entry, path_bytes + 32, count * N))
+     }
+ 
+     /// Advances to the parent signing layer only after verifying the addressed root.
+@@ -85,10 +91,11 @@ impl Stream {
+         entry: &[u8],
+     ) -> Option<()> {
+         let (tree, leaf, address) = self.cache_position(key, layer)?;
+-        if entry.len() != PATH_BYTES + 32 {
++        let path_bytes = usize::from(key.layout.heights()[usize::from(layer)]) * N;
++        if entry.len() != path_bytes + 32 {
+             return None;
+         }
+-        let (path, tag) = entry.split_at(PATH_BYTES);
++        let (path, tag) = entry.split_at(path_bytes);
+         let mut node = self.message.clone();
+         for (h, bytes) in path.chunks_exact(N).enumerate() {
+             node = key.join(
+diff --git a/vendor/slh-dsa/src/m_balanced.rs b/vendor/slh-dsa/src/m_balanced.rs
+index ca2842e..9657dce 100644
+--- a/vendor/slh-dsa/src/m_balanced.rs
++++ b/vendor/slh-dsa/src/m_balanced.rs
+@@ -151,12 +151,8 @@ impl Layout {
+             Self::C => &[7, 7, 8, 6],
+             Self::D => &[5, 5, 6, 6, 7],
+             Self::LedgerBalanced8 => &[6, 6, 6, 8],
+-            Self::FastB
+-            | Self::FastB5
+-            | Self::FastB4
+-            | Self::FastBBlake2b
+-            | Self::FastBBlake3
+-            | Self::FastB18x9 => &[6, 6, 6, 11],
++            Self::FastB5 | Self::FastB4 | Self::FastBBlake2b | Self::FastBBlake3 => &[6, 6, 6, 11],
++            Self::FastB | Self::FastB18x9 => &[7, 7, 6, 9],
+             Self::Balanced8
+             | Self::Balanced4
+             | Self::Balanced4ZeroLower
+@@ -166,7 +162,7 @@ impl Layout {
+ 
+     fn retained_heights(&self) -> &'static [u8] {
+         match self {
+-            Self::FastB | Self::FastBBlake2b | Self::FastBBlake3 | Self::FastB18x9 => &[6, 6, 5, 8],
++            Self::FastBBlake2b | Self::FastBBlake3 => &[6, 6, 5, 8],
+             Self::FastB5 => &[5, 6, 6, 8],
+             Self::FastB4 => &[4, 6, 6, 8],
+             _ => self.heights(),
+@@ -209,7 +205,7 @@ impl Layout {
+ 
+     fn fors_trees(&self) -> usize {
+         match self {
+-            Self::FastB18x9 => 18,
++            Self::FastB | Self::FastB18x9 => 16,
+             layout if layout.is_fast_b() => 15,
+             Self::D
+             | Self::LedgerBalanced8
+@@ -223,7 +219,7 @@ impl Layout {
+ 
+     fn fors_height(&self) -> u32 {
+         match self {
+-            Self::FastB18x9
++            Self::FastB | Self::FastB18x9
+             | Self::Balanced8
+             | Self::Balanced4
+             | Self::Balanced4ZeroLower
+@@ -253,6 +249,7 @@ impl Layout {
+     fn grind_bits(&self) -> usize {
+         match self {
+             Self::D => 11,
++            Self::FastB => 6,
+             layout if layout.is_fast_b() => 8,
+             _ => 10,
+         }
+@@ -679,6 +676,10 @@ impl Stream {
+                     let roots = Array::<Node, U15>::from_fn(|i| self.roots[i].clone());
+                     key.hash.t(&roots_address, &roots)
+                 }
++                16 => {
++                    let roots = Array::<Node, typenum::U16>::from_fn(|i| self.roots[i].clone());
++                    key.hash.t(&roots_address, &roots)
++                }
+                 18 => {
+                     let roots = Array::<Node, U18>::from_fn(|i| self.roots[i].clone());
+                     key.hash.t(&roots_address, &roots)

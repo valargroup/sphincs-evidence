@@ -6,10 +6,10 @@ How does leanSPHINCS compare with the proposed layout when both use 160-bit (20-
 
 | Profile | Signature | Key setup | Signing + USB read, median | Signing + USB read, p90 | Source |
 |---|--:|--:|--:|--:|---|
-| leanSPHINCS, WOTS forest, 7 coordinates | 8,388 B | 34.3 s | 18.46 s | 20.81 s | `sha256/` |
-| Same hypertree, FORS 23 trees of height 9 | 9,908 B | 33.9 s | 16.17 s | 18.97 s | `sha256-fors/` |
+| leanSPHINCS, WOTS forest, 7 coordinates | 8,388 B | 34.3 s | 18.46 s | 20.57 s | `sha256/` |
+| Same hypertree, FORS 23 trees of height 9 | 9,908 B | 33.9 s | 16.17 s | 18.89 s | `sha256-fors/` |
 
-30 signatures per profile (messages 130 to 159), computed by `summarize.py` into `summary.txt`. The p90 uses Python's `statistics.quantiles(n=10)`. Every signature was checked on the host against an independently computed key and signature (`host/lean192-check`), and the device's signature matched it byte for byte.
+30 signatures per profile (messages 130 to 159), computed by `summarize.py` into `summary.txt`. The p90 is nearest-rank (the 27th of 30 sorted times), the same method as the proposal's own 19.68 s. Every signature was checked on the host against an independently computed key and signature (`host/lean192-check`), and the device's signature matched it byte for byte.
 
 Common to both runs:
 

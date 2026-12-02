@@ -6,6 +6,7 @@ Measurements behind the parameter and hash choices of the post-quantum transpare
 |---|---|---|---|
 | [slh-dsa-parameter-sets](slh-dsa-parameter-sets/) | Signing time and size of the NIST SHA2-128s/128f/192s/192f sets | Apple M4 Max | Complete |
 | [ledger-15x10-signing](ledger-15x10-signing/) | How long does the proposed 160-bit 15×10 pruned signer take on a hardware wallet? | Ledger Nano S Plus | Complete |
+| [ledger-16x9-signing](ledger-16x9-signing/) | Key setup and signing time of the proposed 16×9 layout on a hardware wallet, with its signatures | Ledger Nano S Plus | Complete |
 | [ledger-width-18x9](ledger-width-18x9/) | What do 192-bit values cost over 160-bit, at a matched 18×9 layout? | Ledger Nano S Plus | Complete |
 | [ledger-hash-alternatives](ledger-hash-alternatives/) | BLAKE2b, BLAKE3 and SHAKE256 against SHA-2 on the device | Ledger Nano S Plus | Complete; SHAKE256 is one signature per set |
 | [blake2s-vs-sha256](blake2s-vs-sha256/) | Is BLAKE2s faster than the optimized Thumb-2 SHA-256 for signing, and for verifying? | Ledger Nano S Plus, QEMU, x86-64, Apple M4 Max | Complete; per-signature ratio is projected |

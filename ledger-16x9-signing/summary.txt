@@ -1,0 +1,11 @@
+signatures=30 setup=21.14 s mean=19.08 s median=19.10 s nearest-rank p90=19.68 s
+vectors/130.sig: 8136 bytes, matches the logged SHA-256
+vectors/131.sig: 8136 bytes, matches the logged SHA-256
+vectors/132.sig: 8136 bytes, matches the logged SHA-256
+vectors/133.sig: 8136 bytes, matches the logged SHA-256
+vectors/134.sig: 8136 bytes, matches the logged SHA-256
+vectors/135.sig: 8136 bytes, matches the logged SHA-256
+vectors/136.sig: 8136 bytes, matches the logged SHA-256
+vectors/137.sig: 8136 bytes, matches the logged SHA-256
+vectors/138.sig: 8136 bytes, matches the logged SHA-256
+vectors/139.sig: 8136 bytes, matches the logged SHA-256
