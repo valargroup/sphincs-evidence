@@ -10,7 +10,7 @@ Measurements behind the parameter and hash choices of the post-quantum transpare
 | [ledger-hash-alternatives](ledger-hash-alternatives/) | BLAKE2b, BLAKE3 and SHAKE256 against SHA-2 on the device | Ledger Nano S Plus | Complete; SHAKE256 is one signature per set |
 | [blake2s-vs-sha256](blake2s-vs-sha256/) | Is BLAKE2s faster than the optimized Thumb-2 SHA-256 for signing, and for verifying? | Ledger Nano S Plus, QEMU, x86-64, Apple M4 Max | Complete; per-signature ratio is projected |
 | [sp1-aggregation](sp1-aggregation/) | At what batch size does a proof of many signatures save on-chain bytes? | SP1 prover | Complete; prover rates are assumptions |
-| [ledger-slh-dsa-192f](ledger-slh-dsa-192f/) | How long does a standard SLH-DSA-SHA2-192f signature take on a hardware wallet? | Ledger Nano S Plus | Partial: one signature per run, 11-09 build inferred; no SHA2-128s device run |
+| [ledger-slh-dsa-sha2](ledger-slh-dsa-sha2/) | How long do standard SLH-DSA-SHA2-128s and 192f signatures take on a hardware wallet? | Ledger Nano S Plus | Partial: one signature per run for 128s, 192f build of the first run inferred |
 | [ledger-lean160](ledger-lean160/) | How does leanSPHINCS compare with the proposal at the same 160-bit width? | Ledger Nano S Plus | Complete; leanSPHINCS's own lifetime model, not the ZIP's |
 | [ledger-sphincs-g](ledger-sphincs-g/) | How fast is SPHINCS-G's online signing, and what does a slot refill cost? | Ledger Nano S Plus | Partial: 26 of 30 pairs, no proof step, key generation extrapolated |
 | [key-lifetime-usage](key-lifetime-usage/) | How many times do Zcash transparent keys sign? | Zcash mainnet scan | Complete; large scan databases pinned by hash, not committed |
