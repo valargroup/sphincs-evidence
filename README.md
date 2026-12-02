@@ -16,6 +16,7 @@ Measurements behind the parameter and hash choices of the post-quantum transpare
 | [key-lifetime-usage](key-lifetime-usage/) | How many times do Zcash transparent keys sign? | Zcash mainnet scan | Complete; large scan databases pinned by hash, not committed |
 | [ethereum-key-usage](ethereum-key-usage/) | How many times do Ethereum sending keys sign? | Ethereum mainnet, AWS public dataset | Complete; full top-sender ranking pinned by hash, not committed |
 | [fors-sizing](fors-sizing/) | Why 16 FORS trees of height 9, and which layouts meet the setup, signing and security limits? | Model fitted to Ledger Nano S Plus runs | Partial: the 18 calibration medians are not traced to their individual runs |
+| [two-profiles](two-profiles/) | Which layout holds 160 bits for a pruned regular-wallet signer and an unpruned custody signer under 8,500 bytes and 25 s signing? | Model only (FORS model and anchored Ledger timing) | Partial: no device run; pruning is not implemented in the firmware |
 | [fors-reuse-model](fors-reuse-model/) | FORS security after a key signs 2^24 or 2^28 messages | Model | Partial: the 99% floors (136.07, 133.10 bits) are copied from Slack, their script was not found |
 | [attacker-models](attacker-models/) | How likely is one key to be forged in a year, at 160-bit hashes and each profile's lifetime? | Computed from stated budgets and the FORS reuse model | Complete |
 
