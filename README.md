@@ -14,6 +14,7 @@ Measurements behind the parameter and hash choices of the post-quantum transpare
 | [ledger-lean160](ledger-lean160/) | How does leanSPHINCS compare with the proposal at the same 160-bit width? | Ledger Nano S Plus | Complete; leanSPHINCS's own lifetime model, not the ZIP's |
 | [ledger-sphincs-g](ledger-sphincs-g/) | How fast is SPHINCS-G's online signing, and what does a slot refill cost? | Ledger Nano S Plus | Partial: 26 of 30 pairs, no proof step, key generation extrapolated |
 | [key-lifetime-usage](key-lifetime-usage/) | How many times do Zcash transparent keys sign? | Zcash mainnet scan | Complete; large scan databases pinned by hash, not committed |
+| [ethereum-key-usage](ethereum-key-usage/) | How many times do Ethereum sending keys sign? | Ethereum mainnet, AWS public dataset | Complete; full top-sender ranking pinned by hash, not committed |
 | [fors-sizing](fors-sizing/) | Why 16 FORS trees of height 9, and which layouts meet the setup, signing and security limits? | Model fitted to Ledger Nano S Plus runs | Partial: the 18 calibration medians are not traced to their individual runs |
 | [fors-reuse-model](fors-reuse-model/) | FORS security after a key signs 2^24 or 2^28 messages | Model | Partial: the 99% floors (136.07, 133.10 bits) are copied from Slack, their script was not found |
 

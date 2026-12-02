@@ -1,0 +1,16 @@
+{
+ "blocks_rows": 26531541,
+ "blocks_distinct": 26531541,
+ "block_min": 1,
+ "block_max": 26531541,
+ "transactions_in_block_headers": 3880964817,
+ "transactions_read_nonce_column": 3880964817,
+ "transactions_read_window": 768886767,
+ "max_nonce": 45658996,
+ "type4_transactions": 9122052,
+ "nonce_histogram_rises": 20443,
+ "window_senders_with_nonce_gaps": 773035,
+ "window_missing_nonces": 2633632,
+ "end_date": "2026-11-30",
+ "window_start": "2025-12-01"
+}
