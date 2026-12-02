@@ -1,0 +1,249 @@
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/Cargo.toml ledger-lean-u26-160/vendor/uniform/crates/sphincs/Cargo.toml
+--- sphincs-ledger-lean192/crates/sphincs/Cargo.toml	2026-11-29 12:35:31
++++ ledger-lean-u26-160/vendor/uniform/crates/sphincs/Cargo.toml	2026-12-01 01:53:53
+@@ -16,6 +16,7 @@
+ forest-precompute = []
+ # Keep diagnostic thread-local accounting out of normal signing and key generation.
+ hash-counts = ["std"]
++ledger-thumb2-sha256 = []
+ 
+ [dependencies]
+ keccak.workspace = true
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/bounded.rs ledger-lean-u26-160/vendor/uniform/crates/sphincs/src/bounded.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/bounded.rs	2026-11-29 12:36:20
++++ ledger-lean-u26-160/vendor/uniform/crates/sphincs/src/bounded.rs	2026-12-01 01:53:53
+@@ -8,7 +8,7 @@
+     target: usize,
+     most_significant_first: bool,
+ ) -> Option<[u8; V]> {
+-    assert!(N.is_multiple_of(8) && V == 4 * N);
++    assert!(V == 4 * N);
+     // Every two-bit digit contributes its low bit plus twice its high bit. Most candidates fail;
+     // inspect those packed bits before constructing the expanded signature positions.
+     let sum: u32 = digest
+@@ -21,7 +21,9 @@
+                 + 2 * (word & 0xaaaa_aaaa_aaaa_aaaa).count_ones()
+         })
+         .sum();
+-    if sum != target as u32 {
++    let tail_sum: u32 = digest.as_chunks::<8>().1.iter().map(|b|
++        (b & 0x55).count_ones() + 2 * (b & 0xaa).count_ones()).sum();
++    if sum + tail_sum != target as u32 {
+         return None;
+     }
+     Some(core::array::from_fn(|i| {
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/hash.rs ledger-lean-u26-160/vendor/uniform/crates/sphincs/src/hash.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/hash.rs	2026-11-29 12:35:31
++++ ledger-lean-u26-160/vendor/uniform/crates/sphincs/src/hash.rs	2026-12-01 01:53:53
+@@ -306,7 +306,7 @@
+ }
+ 
+ /// `Th(P, tw, payload)`, untruncated.
+-fn th_full(pp: &Pp, tw: &Tweak, parts: &[&[u8]]) -> [u8; 32] {
++pub(crate) fn th_full(pp: &Pp, tw: &Tweak, parts: &[&[u8]]) -> [u8; 32] {
+     let len: usize = parts.iter().map(|p| p.len()).sum();
+     count_blocks(pp.hash.call(len));
+     let mut hasher = start(pp, tw);
+@@ -321,10 +321,9 @@
+     th_full(pp, tw, &[payload])[..N].try_into().unwrap()
+ }
+ 
+-/// Two secrets for one hash: the two 16-byte halves of the untruncated hash of `P | address | payload`.
++/// Derive each 20-byte secret at a distinct address, as in the wider SHA-2 profile.
+ pub fn th_pair(pp: &Pp, tw: &Tweak, payload: &[u8]) -> [Digest; 2] {
+-    let out = th_full(pp, tw, &[payload]);
+-    [out[..N].try_into().unwrap(), out[N..].try_into().unwrap()]
++    [th(pp, &tw.step(0), payload), th(pp, &tw.step(1), payload)]
+ }
+ 
+ /// `Th` over a concatenation of digests: a Merkle node or a one-time leaf.
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/level192/hashing.rs ledger-lean-u26-160/vendor/uniform/crates/sphincs/src/level192/hashing.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/level192/hashing.rs	2026-11-29 12:35:55
++++ ledger-lean-u26-160/vendor/uniform/crates/sphincs/src/level192/hashing.rs	2026-12-01 01:53:53
+@@ -143,6 +143,8 @@
+     hash: HashFn,
+     variant: Variant,
+     bytes: PublicParam,
++    #[cfg(all(feature = "ledger-thumb2-sha256", target_arch = "arm", target_endian = "little"))]
++    sha256_round_constants: [u32; 65],
+ }
+ impl Pp {
+     pub(crate) fn new(cfg: &Config, bytes: PublicParam) -> Self {
+@@ -150,6 +152,8 @@
+             hash: cfg.hash,
+             variant: cfg.variant,
+             bytes,
++            #[cfg(all(feature = "ledger-thumb2-sha256", target_arch = "arm", target_endian = "little"))]
++            sha256_round_constants: thumb2::round_constants(),
+         }
+     }
+     pub(crate) fn bytes(&self) -> PublicParam {
+@@ -213,6 +217,10 @@
+     count(cost(pp.hash, kind, PREFIX_LEN + payload.len(), L));
+     let prefix = addressed_prefix(pp, tw);
+     match (pp.hash, kind) {
++        #[cfg(all(feature = "ledger-thumb2-sha256", target_arch = "arm", target_endian = "little"))]
++        (HashFn::Sha2, Primitive::Small) if matches!(payload.len(), N | MASTER_SECRET_LEN) => {
++            thumb2::hash_short(&prefix, payload, &pp.sha256_round_constants)
++        }
+         (HashFn::Sha2, Primitive::Small) => {
+             let mut state = Sha256::new();
+             ShaDigest::update(&mut state, prefix);
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/level192/mod.rs ledger-lean-u26-160/vendor/uniform/crates/sphincs/src/level192/mod.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/level192/mod.rs	2026-11-29 12:36:20
++++ ledger-lean-u26-160/vendor/uniform/crates/sphincs/src/level192/mod.rs	2026-12-01 01:53:53
+@@ -18,6 +18,9 @@
+ 
+ use alloc::{boxed::Box, vec, vec::Vec};
+ 
++#[cfg(all(feature = "ledger-thumb2-sha256", target_arch = "arm", target_endian = "little"))]
++mod thumb2;
++
+ mod address;
+ mod forest;
+ mod fors;
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/level192/thumb2.rs ledger-lean-u26-160/vendor/uniform/crates/sphincs/src/level192/thumb2.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/level192/thumb2.rs	1969-12-31 20:00:00
++++ ledger-lean-u26-160/vendor/uniform/crates/sphincs/src/level192/thumb2.rs	2026-12-01 01:53:53
+@@ -0,0 +1,65 @@
++//! Local Nano S Plus benchmark adapter for the upstream compression routine.
++
++use super::{MASTER_SECRET_LEN, N, PREFIX_LEN};
++use core::arch::global_asm;
++
++global_asm!(
++    include_str!(env!("LEAN192_THUMB2_ASM")),
++    ".text",
++    ".global lean192_sha256_k_address",
++    ".type lean192_sha256_k_address, %function",
++    ".thumb_func",
++    "lean192_sha256_k_address:",
++    "adr.w r0, sha256_k",
++    "bx lr",
++    ".size lean192_sha256_k_address, . - lean192_sha256_k_address",
++    options(raw)
++);
++
++unsafe extern "C" {
++    fn lean192_sha256_k_address() -> *const [u32; 65];
++    fn sha256_compress_asm(state: *mut u32, block: *const u32, constants: *const u32);
++}
++
++pub(super) fn round_constants() -> [u32; 65] {
++    // SAFETY: the PC-relative lookup returns the imported assembly's aligned flash table
++    // of 64 words and a zero sentinel. The caller retains this copy in RAM.
++    unsafe { *lean192_sha256_k_address() }
++}
++
++#[repr(align(4))]
++struct Blocks([[u8; 64]; 2]);
++
++/// Standard SHA-256 padding for the two supported addressed input lengths.
++pub(super) fn hash_short<const L: usize>(
++    prefix: &[u8; PREFIX_LEN],
++    payload: &[u8],
++    constants: &[u32; 65],
++) -> [u8; L] {
++    debug_assert!(matches!(payload.len(), N | MASTER_SECRET_LEN));
++    const {
++        assert!(PREFIX_LEN + N >= 56);
++        assert!(PREFIX_LEN + MASTER_SECRET_LEN < 120);
++    }
++    let length = PREFIX_LEN + payload.len();
++    let mut blocks = Blocks([[0; 64]; 2]);
++    let bytes = blocks.0.as_flattened_mut();
++    bytes[..PREFIX_LEN].copy_from_slice(prefix);
++    bytes[PREFIX_LEN..length].copy_from_slice(payload);
++    bytes[length] = 0x80;
++    bytes[120..].copy_from_slice(&(length as u64 * 8).to_be_bytes());
++
++    let mut state = sha256::IV;
++    for block in &blocks.0 {
++        // SAFETY: the state, blocks and constants meet the routine's size and alignment
++        // requirements. It reads the block and constants and updates only the state.
++        unsafe {
++            sha256_compress_asm(state.as_mut_ptr(), block.as_ptr().cast(), constants.as_ptr());
++        }
++    }
++    let mut digest = [0; 32];
++    for (word, bytes) in state.iter().zip(digest.chunks_exact_mut(4)) {
++        bytes.copy_from_slice(&word.to_be_bytes());
++    }
++    digest[..L].try_into().expect("requested SHA-256 length")
++}
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/lib.rs ledger-lean-u26-160/vendor/uniform/crates/sphincs/src/lib.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/lib.rs	2026-11-29 12:36:20
++++ ledger-lean-u26-160/vendor/uniform/crates/sphincs/src/lib.rs	2026-12-01 01:53:53
+@@ -32,10 +32,10 @@
+ pub mod level192;
+ 
+ /// `n`: hash value and Merkle node length, in bytes.
+-pub const N: usize = 16;
++pub const N: usize = 20;
+ pub type Digest = [u8; N];
+ 
+-pub const PUBLIC_PARAM_LEN: usize = 16;
++pub const PUBLIC_PARAM_LEN: usize = N;
+ pub type PublicParam = [u8; PUBLIC_PARAM_LEN];
+ 
+ /// The master secret of a key.
+@@ -54,9 +54,9 @@
+ pub const W: usize = 2;
+ pub const CHAIN_LEN: usize = 1 << W;
+ /// Number of WOTS chains.
+-pub const V: usize = 64;
++pub const V: usize = 80;
+ /// WOTS+C target sum of the signed positions.
+-pub const TARGET_SUM: usize = 128;
++pub const TARGET_SUM: usize = 155;
+ 
+ /// The heights `h` of a pruned key, one per lifetime: the full key lasts about `20 * 2^h` signatures;
+ /// a pruned key lasts much less (6,926 to 28.35M signatures, formal/sphincs/README.md).
+@@ -230,7 +230,7 @@
+ }
+ 
+ /// The baseline: Keccak-256, one tree of height 24, a full key.
+-pub const BASELINE_SIG_SIZE: usize = 4244;
++pub const BASELINE_SIG_SIZE: usize = 5620;
+ /// Permutations of one baseline verification: digest 1, forest 8 * 20, encoding 3 (the 16 forest
+ /// nodes and the counter), chains 192 - 128, leaf 8, path 24.
+ pub const BASELINE_VERIFY_PERMUTATIONS: u64 = 260;
+@@ -239,5 +239,5 @@
+ const _: () = assert!(TARGET_SUM < V * (CHAIN_LEN - 1));
+ const _: () = assert!(RANDOMIZER_LEN + FOREST_SIZE + LAYER_SIZE + 24 * N == BASELINE_SIG_SIZE);
+ const _: () = assert!(digest_bits(24, COORDS) == 232 && digest_bits(MAX_H, COORDS) <= 8 * 32);
+-const _: () = assert!(PUB_KEY_SIZE == 32);
++const _: () = assert!(PUB_KEY_SIZE == 40);
+ const _: () = assert!(PRUNED[PRUNED.len() - 1] <= HEIGHTS[0]);   // b = 20 at h = 20 is the full key
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/scheme.rs ledger-lean-u26-160/vendor/uniform/crates/sphincs/src/scheme.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/scheme.rs	2026-11-29 12:35:55
++++ ledger-lean-u26-160/vendor/uniform/crates/sphincs/src/scheme.rs	2026-12-01 01:53:53
+@@ -72,7 +72,7 @@
+         self.try_for_each_part(|bytes| out.write_all(bytes))
+     }
+ 
+-    fn try_for_each_part<E>(&self, mut part: impl FnMut(&[u8]) -> Result<(), E>) -> Result<(), E> {
++    pub fn try_for_each_part<E>(&self, mut part: impl FnMut(&[u8]) -> Result<(), E>) -> Result<(), E> {
+         part(&self.randomizer)?;
+         for coord in &self.forest {
+             for sub in &coord.sub {
+@@ -340,7 +340,7 @@
+         Shape::Layered => (1, cfg.h()),
+     };
+     let hash = HashFn::ALL.iter().position(|&f| f == cfg.hash()).unwrap() as u8;
+-    let mut input = b"leanSPHINCS seed".to_vec();
++    let mut input = b"leanSPHINCS experimental uniform160 T155 seed".to_vec();
+     input.extend_from_slice(&[hash, cfg.h() as u8, shape, b as u8]);
+     if cfg.coords() != COORDS {
+         input.push(cfg.coords() as u8);
+@@ -389,7 +389,9 @@
+     let mut payload = [0u8; MASTER_SECRET_LEN + MESSAGE_LEN];
+     payload[..MASTER_SECRET_LEN].copy_from_slice(master);
+     payload[MASTER_SECRET_LEN..].copy_from_slice(m);
+-    let [base, mut step] = th_pair(pp, &tweak(RANDOMIZER), &payload);
++    let bytes = crate::hash::th_full(pp, &tweak(RANDOMIZER), &[&payload]);
++    let base = bytes[..16].try_into().unwrap();
++    let mut step: Randomizer = bytes[16..].try_into().unwrap();
+     step[0] |= 1;
+     RandomizerWalk { base, step }
+ }
