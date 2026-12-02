@@ -28,9 +28,9 @@ Limits:
 - The 414,148 trailing-12-month maximum is not attributed to a named key in these files; the outlier ranking is by lifetime count.
 - Entity names come from published address labels (`source` column); they are evidence of association, not proof.
 
-## Ethereum (cited, not measured here)
+## Ethereum
 
-The ZIP draft cites Ethereum figures from papers and public APIs, including Ethermine at 45,653,603 transactions by May 2025, from a routescan `eth_getTransactionCount` query linked in the [ZIP draft](https://valargroup.getoutline.com/doc/zip-post-quantum-transparent-signature-scheme-rQh0JA7IbR). No Ethereum data was collected for this directory.
+Measured separately in [ethereum-key-usage](../ethereum-key-usage/), over every Mainnet transaction to 2026-11-30. The ZIP draft's earlier figure, Ethermine at 45,653,603 transactions by May 2025 from a routescan `eth_getTransactionCount` query linked in the [ZIP draft](https://valargroup.getoutline.com/doc/zip-post-quantum-transparent-signature-scheme-rQh0JA7IbR), is consistent with that scan's 45,658,997 for the same key, counted to a later date.
 
 ## Sources
 
