@@ -1,0 +1,6 @@
+pairs=26 bytes=10165
+balanced8_s: median=19.811
+sign_s: median=0.940
+refill_s: median=21.806
+candidate_with_refill_s: median=22.793
+attempts: median=415929.500

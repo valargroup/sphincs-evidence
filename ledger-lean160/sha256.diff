@@ -1,0 +1,223 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 2ad281e..72a4ac5 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -52,7 +52,6 @@ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+ [[package]]
+ name = "blake2s"
+ version = "0.1.0"
+-source = "git+https://github.com/valargroup/sphincs.art?rev=eb56e97dc4e29445f294b2c7b2f96d1be7a6741e#eb56e97dc4e29445f294b2c7b2f96d1be7a6741e"
+ 
+ [[package]]
+ name = "block-buffer"
+@@ -373,7 +372,6 @@ checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+ [[package]]
+ name = "keccak"
+ version = "0.1.0"
+-source = "git+https://github.com/valargroup/sphincs.art?rev=eb56e97dc4e29445f294b2c7b2f96d1be7a6741e#eb56e97dc4e29445f294b2c7b2f96d1be7a6741e"
+ 
+ [[package]]
+ name = "keccak"
+@@ -697,7 +695,6 @@ dependencies = [
+ [[package]]
+ name = "sha256"
+ version = "0.1.0"
+-source = "git+https://github.com/valargroup/sphincs.art?rev=eb56e97dc4e29445f294b2c7b2f96d1be7a6741e#eb56e97dc4e29445f294b2c7b2f96d1be7a6741e"
+ 
+ [[package]]
+ name = "sha3"
+@@ -768,7 +765,6 @@ dependencies = [
+ [[package]]
+ name = "sphincs"
+ version = "0.1.0"
+-source = "git+https://github.com/valargroup/sphincs.art?rev=eb56e97dc4e29445f294b2c7b2f96d1be7a6741e#eb56e97dc4e29445f294b2c7b2f96d1be7a6741e"
+ dependencies = [
+  "blake2s",
+  "hmac 0.13.0",
+diff --git a/Cargo.toml b/Cargo.toml
+index 943d1dd..27c065e 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -21,7 +21,7 @@ sha2 = { version = "0.11.1", default-features = false }
+ # sha2 0.10 next to pq-crypto's 0.11.
+ slh-dsa = { git = "https://github.com/valargroup/signatures", rev = "98213188e6333ef9eb63cdec07bf2589a5ec620f", default-features = false }
+ # Optimized lean192 with the embedded port applied to the resynced source.
+-sphincs = { git = "https://github.com/valargroup/sphincs.art", rev = "eb56e97dc4e29445f294b2c7b2f96d1be7a6741e", default-features = false }
++sphincs = { path = "vendor/uniform/crates/sphincs", default-features = false }
+ 
+ [build-dependencies]
+ # Decode the source GIFs and write the processed grayscale PNG glyph without
+@@ -38,7 +38,7 @@ debug = ["ledger_device_sdk/debug"]
+ curve = ["secp256k1"]
+ flags = "0"
+ path = ["44'/1'"]
+-name = "PQ Bench"
++name = "PQ Lean160 U26"
+ nanosplus = { icon = "icons/crab_14x14.gif" }
+ nanox = { icon = "icons/crab_14x14.gif" }
+ stax = { icon = "icons/crab_32x32.gif" }
+diff --git a/host/lean192-check/Cargo.lock b/host/lean192-check/Cargo.lock
+index a4727c8..660f93b 100644
+--- a/host/lean192-check/Cargo.lock
++++ b/host/lean192-check/Cargo.lock
+@@ -5,7 +5,6 @@ version = 4
+ [[package]]
+ name = "blake2s"
+ version = "0.1.0"
+-source = "git+https://github.com/valargroup/sphincs.art?rev=eb56e97dc4e29445f294b2c7b2f96d1be7a6741e#eb56e97dc4e29445f294b2c7b2f96d1be7a6741e"
+ 
+ [[package]]
+ name = "block-buffer"
+@@ -94,7 +93,6 @@ dependencies = [
+ [[package]]
+ name = "keccak"
+ version = "0.1.0"
+-source = "git+https://github.com/valargroup/sphincs.art?rev=eb56e97dc4e29445f294b2c7b2f96d1be7a6741e#eb56e97dc4e29445f294b2c7b2f96d1be7a6741e"
+ 
+ [[package]]
+ name = "keccak"
+@@ -133,7 +131,6 @@ dependencies = [
+ [[package]]
+ name = "sha256"
+ version = "0.1.0"
+-source = "git+https://github.com/valargroup/sphincs.art?rev=eb56e97dc4e29445f294b2c7b2f96d1be7a6741e#eb56e97dc4e29445f294b2c7b2f96d1be7a6741e"
+ 
+ [[package]]
+ name = "shake"
+@@ -149,7 +146,6 @@ dependencies = [
+ [[package]]
+ name = "sphincs"
+ version = "0.1.0"
+-source = "git+https://github.com/valargroup/sphincs.art?rev=eb56e97dc4e29445f294b2c7b2f96d1be7a6741e#eb56e97dc4e29445f294b2c7b2f96d1be7a6741e"
+ dependencies = [
+  "blake2s",
+  "hmac",
+diff --git a/host/lean192-check/Cargo.toml b/host/lean192-check/Cargo.toml
+index f0365ad..f9ab120 100644
+--- a/host/lean192-check/Cargo.toml
++++ b/host/lean192-check/Cargo.toml
+@@ -9,4 +9,4 @@ publish = false
+ 
+ [dependencies]
+ # The same leanSphincs commit the app signs with.
+-sphincs = { git = "https://github.com/valargroup/sphincs.art", rev = "eb56e97dc4e29445f294b2c7b2f96d1be7a6741e" }
++sphincs = { path = "../../vendor/uniform/crates/sphincs" }
+diff --git a/host/lean192-check/src/main.rs b/host/lean192-check/src/main.rs
+index 945271b..3023a45 100644
+--- a/host/lean192-check/src/main.rs
++++ b/host/lean192-check/src/main.rs
+@@ -6,7 +6,7 @@
+ 
+ use std::process::ExitCode;
+ 
+-use sphincs::level192::{self, Config, HashFn, PublicKey, Shape, Signature, Variant};
++use sphincs::{Config, HashFn, Signature};
+ 
+ fn hex(text: &str) -> Vec<u8> {
+     (0..text.len())
+@@ -21,17 +21,16 @@ fn main() -> ExitCode {
+         eprintln!("usage: lean192-check <seed hex> <message hex> <public key hex> <signature file>");
+         return ExitCode::from(2);
+     };
+-    let config = Config::new(HashFn::Sha2, 24, Shape::Layered, Variant::Forest);
++    let config = Config::uniform(HashFn::Sha256, 26);
+     let seed: [u8; 32] = hex(seed).try_into().expect("a 32-byte seed");
+-    let message = hex(message);
+-    let device_public = PublicKey::from_bytes(&hex(public_key)).expect("a 48-byte public key");
++    let message: [u8; 32] = hex(message).try_into().expect("32-byte message");
++    let device_public = hex(public_key);
+     let device_signature = std::fs::read(signature_file).expect("readable signature file");
+-
+-    let verified = Signature::from_bytes(&config, &device_signature)
+-        .is_some_and(|signature| level192::verify(&config, &device_public, &message, &signature).is_ok());
+-    let (key, public) = level192::key_gen(&config, &seed);
+-    let expected = level192::sign(&key, &message).expect("signs").to_bytes();
+-    let same_key = public == device_public;
++    let (key, public) = sphincs::key_gen(&config, &seed);
++    let same_key = public.to_bytes().as_slice() == device_public;
++    let verified = same_key && Signature::from_bytes(&config, &device_signature)
++        .is_some_and(|sig| sphincs::verify(&config, &public, &message, &sig).is_ok());
++    let expected = sphincs::sign(&key, &message).to_bytes();
+     let same_signature = expected == device_signature;
+ 
+     println!("signature bytes: {}", device_signature.len());
+diff --git a/src/lean.rs b/src/lean.rs
+index 8639c1e..59d6e15 100644
+--- a/src/lean.rs
++++ b/src/lean.rs
+@@ -1,21 +1,13 @@
+-//! A 192-bit leanSphincs signer (the layered SHA2 WOTS forest at total height 24)
+-//! that keeps its key between commands, so the host can sign messages and read back
+-//! whole signatures.
+-//!
+-//! The key leaves the bottom [`RECOMPUTE_LEVELS`] levels of its tree out and regenerates
+-//! them when signing, so the key and one signature fit in the app's heap. The signature
+-//! stays in its decoded form and is encoded piece by piece as the host reads it, so the
+-//! 13,860-byte encoding never needs a buffer of its own.
+-
+-use sphincs::level192::{
+-    self, Config, HashFn, MasterSecret, SecretKey, Shape, Signature, TreeCache, Variant, PUB_KEY_SIZE,
++//! Uniform 2^26 SHA-256 Ledger benchmark with compact top-tree caching.
++use sphincs::{
++    Config, HashFn, MasterSecret, SecretKey, Signature, TreeCache, PUB_KEY_SIZE,
+ };
+ 
+ /// Tree levels the key does not store. Each signature regenerates 2^4 leaves.
+ pub const RECOMPUTE_LEVELS: usize = 4;
+ 
+ fn config() -> Config {
+-    Config::new(HashFn::Sha2, 24, Shape::Layered, Variant::Forest)
++    Config::uniform(HashFn::Sha256, 26)
+ }
+ 
+ #[derive(Default)]
+@@ -33,7 +25,7 @@ impl Signer {
+         let cache = TreeCache::Recompute {
+             levels: RECOMPUTE_LEVELS,
+         };
+-        let (key, public) = level192::key_gen_with_cache(&config(), seed, cache);
++        let (key, public) = sphincs::key_gen_with_cache(&config(), seed, cache);
+         self.key = Some(key);
+         public.to_bytes()
+     }
+@@ -42,7 +34,7 @@ impl Signer {
+     /// the signature's encoded length. None when there is no key or signing failed.
+     pub fn sign(&mut self, message: &[u8]) -> Option<usize> {
+         self.signature = None;
+-        let signature = level192::sign(self.key.as_ref()?, message).ok()?;
++        let signature = sphincs::sign(self.key.as_ref()?, message.try_into().ok()?);
+         let length = signature.encoded_len();
+         self.signature = Some(signature);
+         Some(length)
+@@ -53,7 +45,7 @@ impl Signer {
+     pub fn read(&self, offset: usize, out: &mut [u8]) -> Option<usize> {
+         let signature = self.signature.as_ref()?;
+         let (mut at, mut written) = (0, 0);
+-        signature.for_each_part(|part| {
++        signature.try_for_each_part(|part| {
+             let end = at + part.len();
+             if end > offset && written < out.len() {
+                 let start = offset.max(at) - at;
+@@ -62,7 +54,8 @@ impl Signer {
+                 written += n;
+             }
+             at = end;
+-        });
++            Ok::<_, core::convert::Infallible>(())
++        }).unwrap();
+         Some(written)
+     }
+ }
+diff --git a/src/main.rs b/src/main.rs
+index 0697e0b..4469f44 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -127,7 +127,7 @@ fn home() -> NbglHomeAndSettings {
+ 
+     NbglHomeAndSettings::new()
+         .glyph(&GLYPH)
+-        .infos("PQ Bench", env!("CARGO_PKG_VERSION"), "Valar Group")
++        .infos("PQ Lean160 U26", env!("CARGO_PKG_VERSION"), "Valar Group")
+ }
+ 
+ #[no_mangle]

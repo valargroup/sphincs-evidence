@@ -1,0 +1,2 @@
+sha256: n=30 bytes=8388 setup=34.3 s sign+read median=18.46 s p90=20.81 s device-only median=18.14 s
+sha256-fors: n=30 bytes=9908 setup=33.9 s sign+read median=16.17 s p90=18.97 s device-only median=15.79 s

@@ -1,0 +1,433 @@
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/Cargo.toml ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/Cargo.toml
+--- sphincs-ledger-lean192/crates/sphincs/Cargo.toml	2026-11-29 12:35:31
++++ ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/Cargo.toml	2026-12-01 02:21:42
+@@ -16,6 +16,7 @@
+ forest-precompute = []
+ # Keep diagnostic thread-local accounting out of normal signing and key generation.
+ hash-counts = ["std"]
++ledger-thumb2-sha256 = []
+ 
+ [dependencies]
+ keccak.workspace = true
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/bounded.rs ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/bounded.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/bounded.rs	2026-11-29 12:36:20
++++ ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/bounded.rs	2026-12-01 02:21:42
+@@ -8,7 +8,7 @@
+     target: usize,
+     most_significant_first: bool,
+ ) -> Option<[u8; V]> {
+-    assert!(N.is_multiple_of(8) && V == 4 * N);
++    assert!(V == 4 * N);
+     // Every two-bit digit contributes its low bit plus twice its high bit. Most candidates fail;
+     // inspect those packed bits before constructing the expanded signature positions.
+     let sum: u32 = digest
+@@ -21,7 +21,9 @@
+                 + 2 * (word & 0xaaaa_aaaa_aaaa_aaaa).count_ones()
+         })
+         .sum();
+-    if sum != target as u32 {
++    let tail_sum: u32 = digest.as_chunks::<8>().1.iter().map(|b|
++        (b & 0x55).count_ones() + 2 * (b & 0xaa).count_ones()).sum();
++    if sum + tail_sum != target as u32 {
+         return None;
+     }
+     Some(core::array::from_fn(|i| {
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/hash.rs ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/hash.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/hash.rs	2026-11-29 12:35:31
++++ ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/hash.rs	2026-12-01 02:21:42
+@@ -306,7 +306,7 @@
+ }
+ 
+ /// `Th(P, tw, payload)`, untruncated.
+-fn th_full(pp: &Pp, tw: &Tweak, parts: &[&[u8]]) -> [u8; 32] {
++pub(crate) fn th_full(pp: &Pp, tw: &Tweak, parts: &[&[u8]]) -> [u8; 32] {
+     let len: usize = parts.iter().map(|p| p.len()).sum();
+     count_blocks(pp.hash.call(len));
+     let mut hasher = start(pp, tw);
+@@ -321,10 +321,9 @@
+     th_full(pp, tw, &[payload])[..N].try_into().unwrap()
+ }
+ 
+-/// Two secrets for one hash: the two 16-byte halves of the untruncated hash of `P | address | payload`.
++/// Derive each 20-byte secret at a distinct address, as in the wider SHA-2 profile.
+ pub fn th_pair(pp: &Pp, tw: &Tweak, payload: &[u8]) -> [Digest; 2] {
+-    let out = th_full(pp, tw, &[payload]);
+-    [out[..N].try_into().unwrap(), out[N..].try_into().unwrap()]
++    [th(pp, &tw.step(0), payload), th(pp, &tw.step(1), payload)]
+ }
+ 
+ /// `Th` over a concatenation of digests: a Merkle node or a one-time leaf.
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/level192/hashing.rs ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/level192/hashing.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/level192/hashing.rs	2026-11-29 12:35:55
++++ ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/level192/hashing.rs	2026-12-01 02:21:42
+@@ -143,6 +143,8 @@
+     hash: HashFn,
+     variant: Variant,
+     bytes: PublicParam,
++    #[cfg(all(feature = "ledger-thumb2-sha256", target_arch = "arm", target_endian = "little"))]
++    sha256_round_constants: [u32; 65],
+ }
+ impl Pp {
+     pub(crate) fn new(cfg: &Config, bytes: PublicParam) -> Self {
+@@ -150,6 +152,8 @@
+             hash: cfg.hash,
+             variant: cfg.variant,
+             bytes,
++            #[cfg(all(feature = "ledger-thumb2-sha256", target_arch = "arm", target_endian = "little"))]
++            sha256_round_constants: thumb2::round_constants(),
+         }
+     }
+     pub(crate) fn bytes(&self) -> PublicParam {
+@@ -213,6 +217,10 @@
+     count(cost(pp.hash, kind, PREFIX_LEN + payload.len(), L));
+     let prefix = addressed_prefix(pp, tw);
+     match (pp.hash, kind) {
++        #[cfg(all(feature = "ledger-thumb2-sha256", target_arch = "arm", target_endian = "little"))]
++        (HashFn::Sha2, Primitive::Small) if matches!(payload.len(), N | MASTER_SECRET_LEN) => {
++            thumb2::hash_short(&prefix, payload, &pp.sha256_round_constants)
++        }
+         (HashFn::Sha2, Primitive::Small) => {
+             let mut state = Sha256::new();
+             ShaDigest::update(&mut state, prefix);
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/level192/mod.rs ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/level192/mod.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/level192/mod.rs	2026-11-29 12:36:20
++++ ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/level192/mod.rs	2026-12-01 02:21:42
+@@ -18,6 +18,9 @@
+ 
+ use alloc::{boxed::Box, vec, vec::Vec};
+ 
++#[cfg(all(feature = "ledger-thumb2-sha256", target_arch = "arm", target_endian = "little"))]
++mod thumb2;
++
+ mod address;
+ mod forest;
+ mod fors;
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/level192/thumb2.rs ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/level192/thumb2.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/level192/thumb2.rs	1969-12-31 20:00:00
++++ ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/level192/thumb2.rs	2026-12-01 02:21:42
+@@ -0,0 +1,65 @@
++//! Local Nano S Plus benchmark adapter for the upstream compression routine.
++
++use super::{MASTER_SECRET_LEN, N, PREFIX_LEN};
++use core::arch::global_asm;
++
++global_asm!(
++    include_str!(env!("LEAN192_THUMB2_ASM")),
++    ".text",
++    ".global lean192_sha256_k_address",
++    ".type lean192_sha256_k_address, %function",
++    ".thumb_func",
++    "lean192_sha256_k_address:",
++    "adr.w r0, sha256_k",
++    "bx lr",
++    ".size lean192_sha256_k_address, . - lean192_sha256_k_address",
++    options(raw)
++);
++
++unsafe extern "C" {
++    fn lean192_sha256_k_address() -> *const [u32; 65];
++    fn sha256_compress_asm(state: *mut u32, block: *const u32, constants: *const u32);
++}
++
++pub(super) fn round_constants() -> [u32; 65] {
++    // SAFETY: the PC-relative lookup returns the imported assembly's aligned flash table
++    // of 64 words and a zero sentinel. The caller retains this copy in RAM.
++    unsafe { *lean192_sha256_k_address() }
++}
++
++#[repr(align(4))]
++struct Blocks([[u8; 64]; 2]);
++
++/// Standard SHA-256 padding for the two supported addressed input lengths.
++pub(super) fn hash_short<const L: usize>(
++    prefix: &[u8; PREFIX_LEN],
++    payload: &[u8],
++    constants: &[u32; 65],
++) -> [u8; L] {
++    debug_assert!(matches!(payload.len(), N | MASTER_SECRET_LEN));
++    const {
++        assert!(PREFIX_LEN + N >= 56);
++        assert!(PREFIX_LEN + MASTER_SECRET_LEN < 120);
++    }
++    let length = PREFIX_LEN + payload.len();
++    let mut blocks = Blocks([[0; 64]; 2]);
++    let bytes = blocks.0.as_flattened_mut();
++    bytes[..PREFIX_LEN].copy_from_slice(prefix);
++    bytes[PREFIX_LEN..length].copy_from_slice(payload);
++    bytes[length] = 0x80;
++    bytes[120..].copy_from_slice(&(length as u64 * 8).to_be_bytes());
++
++    let mut state = sha256::IV;
++    for block in &blocks.0 {
++        // SAFETY: the state, blocks and constants meet the routine's size and alignment
++        // requirements. It reads the block and constants and updates only the state.
++        unsafe {
++            sha256_compress_asm(state.as_mut_ptr(), block.as_ptr().cast(), constants.as_ptr());
++        }
++    }
++    let mut digest = [0; 32];
++    for (word, bytes) in state.iter().zip(digest.chunks_exact_mut(4)) {
++        bytes.copy_from_slice(&word.to_be_bytes());
++    }
++    digest[..L].try_into().expect("requested SHA-256 length")
++}
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/lib.rs ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/lib.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/lib.rs	2026-11-29 12:36:20
++++ ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/lib.rs	2026-12-01 02:21:42
+@@ -25,6 +25,7 @@
+ pub use wots::*;
+ mod forest;
+ pub use forest::*;
++mod uniform_fors;
+ mod scheme;
+ pub use scheme::*;
+ 
+@@ -32,10 +33,10 @@
+ pub mod level192;
+ 
+ /// `n`: hash value and Merkle node length, in bytes.
+-pub const N: usize = 16;
++pub const N: usize = 20;
+ pub type Digest = [u8; N];
+ 
+-pub const PUBLIC_PARAM_LEN: usize = 16;
++pub const PUBLIC_PARAM_LEN: usize = N;
+ pub type PublicParam = [u8; PUBLIC_PARAM_LEN];
+ 
+ /// The master secret of a key.
+@@ -54,9 +55,9 @@
+ pub const W: usize = 2;
+ pub const CHAIN_LEN: usize = 1 << W;
+ /// Number of WOTS chains.
+-pub const V: usize = 64;
++pub const V: usize = 80;
+ /// WOTS+C target sum of the signed positions.
+-pub const TARGET_SUM: usize = 128;
++pub const TARGET_SUM: usize = 155;
+ 
+ /// The heights `h` of a pruned key, one per lifetime: the full key lasts about `20 * 2^h` signatures;
+ /// a pruned key lasts much less (6,926 to 28.35M signatures, formal/sphincs/README.md).
+@@ -196,7 +197,7 @@
+     /// Bytes of a signature: the randomizer, the forest, then per layer the counter, the chain values
+     /// and the path.
+     pub fn sig_size(&self) -> usize {
+-        RANDOMIZER_LEN + forest_size(self.coords) + self.layers().len() * LAYER_SIZE + self.h * N
++        RANDOMIZER_LEN + uniform_fors::OPENING_BYTES + self.layers().len() * LAYER_SIZE + self.h * N
+     }
+ 
+     /// Compressions of one verification of an accepted signature: the cached block of `P`
+@@ -230,7 +231,7 @@
+ }
+ 
+ /// The baseline: Keccak-256, one tree of height 24, a full key.
+-pub const BASELINE_SIG_SIZE: usize = 4244;
++pub const BASELINE_SIG_SIZE: usize = 5620;
+ /// Permutations of one baseline verification: digest 1, forest 8 * 20, encoding 3 (the 16 forest
+ /// nodes and the counter), chains 192 - 128, leaf 8, path 24.
+ pub const BASELINE_VERIFY_PERMUTATIONS: u64 = 260;
+@@ -239,5 +240,5 @@
+ const _: () = assert!(TARGET_SUM < V * (CHAIN_LEN - 1));
+ const _: () = assert!(RANDOMIZER_LEN + FOREST_SIZE + LAYER_SIZE + 24 * N == BASELINE_SIG_SIZE);
+ const _: () = assert!(digest_bits(24, COORDS) == 232 && digest_bits(MAX_H, COORDS) <= 8 * 32);
+-const _: () = assert!(PUB_KEY_SIZE == 32);
++const _: () = assert!(PUB_KEY_SIZE == 40);
+ const _: () = assert!(PRUNED[PRUNED.len() - 1] <= HEIGHTS[0]);   // b = 20 at h = 20 is the full key
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/scheme.rs ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/scheme.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/scheme.rs	2026-11-29 12:35:55
++++ ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/scheme.rs	2026-12-01 02:21:42
+@@ -45,7 +45,7 @@
+ #[derive(Clone, Debug, PartialEq, Eq)]
+ pub struct Signature {
+     pub randomizer: Randomizer,
+-    pub forest: ForestOpening,
++    pub forest: Vec<crate::uniform_fors::Opening>,
+     /// Bottom layer first.
+     pub layers: Vec<LayerSignature>,
+ }
+@@ -53,7 +53,7 @@
+ impl Signature {
+     /// Exact wire length, without allocating an encoding buffer.
+     pub fn encoded_len(&self) -> usize {
+-        RANDOMIZER_LEN + forest_size(self.forest.len())
++        RANDOMIZER_LEN + crate::uniform_fors::OPENING_BYTES
+             + self.layers.iter().map(|layer| LAYER_SIZE + layer.path.len() * N).sum::<usize>()
+     }
+ 
+@@ -72,20 +72,11 @@
+         self.try_for_each_part(|bytes| out.write_all(bytes))
+     }
+ 
+-    fn try_for_each_part<E>(&self, mut part: impl FnMut(&[u8]) -> Result<(), E>) -> Result<(), E> {
++    pub fn try_for_each_part<E>(&self, mut part: impl FnMut(&[u8]) -> Result<(), E>) -> Result<(), E> {
+         part(&self.randomizer)?;
+-        for coord in &self.forest {
+-            for sub in &coord.sub {
+-                for value in &sub.values {
+-                    part(value)?;
+-                }
+-                for node in &sub.path {
+-                    part(node)?;
+-                }
+-            }
+-            for node in &coord.top {
+-                part(node)?;
+-            }
++        for opening in &self.forest {
++            part(&opening.secret)?;
++            for node in &opening.path { part(node)?; }
+         }
+         for layer in &self.layers {
+             part(&layer.counter.to_be_bytes())?;
+@@ -109,15 +100,10 @@
+             &bytes[at - len..at]
+         };
+         let randomizer = take(RANDOMIZER_LEN).try_into().unwrap();
+-        let forest: ForestOpening = (0..cfg.coords())
+-            .map(|_| CoordOpening {
+-                sub: core::array::from_fn(|_| SubOpening {
+-                    values: core::array::from_fn(|_| take(N).try_into().unwrap()),
+-                    path: core::array::from_fn(|_| take(N).try_into().unwrap()),
+-                }),
+-                top: core::array::from_fn(|_| take(N).try_into().unwrap()),
+-            })
+-            .collect();
++        let forest = (0..crate::uniform_fors::TREES).map(|_| crate::uniform_fors::Opening {
++            secret: take(N).try_into().unwrap(),
++            path: core::array::from_fn(|_| take(N).try_into().unwrap()),
++        }).collect();
+         let layers = cfg
+             .layers()
+             .iter()
+@@ -340,7 +326,7 @@
+         Shape::Layered => (1, cfg.h()),
+     };
+     let hash = HashFn::ALL.iter().position(|&f| f == cfg.hash()).unwrap() as u8;
+-    let mut input = b"leanSPHINCS seed".to_vec();
++    let mut input = b"leanSPHINCS experimental uniform160 FORS23x9 T155 seed".to_vec();
+     input.extend_from_slice(&[hash, cfg.h() as u8, shape, b as u8]);
+     if cfg.coords() != COORDS {
+         input.push(cfg.coords() as u8);
+@@ -389,7 +375,9 @@
+     let mut payload = [0u8; MASTER_SECRET_LEN + MESSAGE_LEN];
+     payload[..MASTER_SECRET_LEN].copy_from_slice(master);
+     payload[MASTER_SECRET_LEN..].copy_from_slice(m);
+-    let [base, mut step] = th_pair(pp, &tweak(RANDOMIZER), &payload);
++    let bytes = crate::hash::th_full(pp, &tweak(RANDOMIZER), &[&payload]);
++    let base = bytes[..16].try_into().unwrap();
++    let mut step: Randomizer = bytes[16..].try_into().unwrap();
+     step[0] |= 1;
+     RandomizerWalk { base, step }
+ }
+@@ -415,19 +403,12 @@
+     let (cfg, pp) = (&sk.cfg, &sk.pp);
+     let layers = cfg.layers();
+     let top = layers.len() - 1;
+-    let below_top: usize = layers[..top].iter().sum();
+-    // The digest's fixed part is absorbed once, and the randomizers are `R_0 + i * delta`: an
+-    // attempt costs one compression.
+-    let (walk, digests) = (randomizer_walk(pp, &sk.master, m), digest_midstate(pp, m));
+-    let rho = (0u32..)
+-        .map(|i| randomizer(&walk, i))
+-        .find(|rho| sk.top.contains(index_of_block(&digests.finish(rho), cfg.h(), cfg.coords()) >> below_top))
+-        .unwrap();
+-    let (idx, marks) = message_digest(pp, cfg.h(), cfg.coords(), &rho, m);
+-    // The forest's addresses are those of the bottom WOTS+C key that signs its key.
++    assert_eq!(layers.as_slice(), &[7, 7, 10]);
++    let rho = randomizer_walk(pp, &sk.master, m).base;
++    let (idx, marks) = crate::uniform_fors::selection(pp, &rho, m);
+     let inst = OtsKey::at(0, layers[0], idx);
+-    let (forest_key, opening) = forest_sign(pp, &sk.master, &inst, &marks);
+-    let mut message = forest_key_bytes(&forest_key);
++    let (root, opening) = crate::uniform_fors::open(pp, &sk.master, &inst, &marks);
++    let mut message = root.to_vec();
+     let mut layer_index = idx;
+     let mut signed = Vec::with_capacity(layers.len());
+     for (layer, &height) in layers.iter().enumerate() {
+@@ -451,16 +432,16 @@
+ /// verifier cannot tell which limit the signer is under.
+ pub fn verify(cfg: &Config, pk: &PublicKey, m: &Message, sig: &Signature) -> Result<(), VerifyError> {
+     let layers = cfg.layers();
+-    if sig.forest.len() != cfg.coords()
++    if layers.as_slice() != [7, 7, 10] || sig.forest.len() != crate::uniform_fors::TREES
+         || sig.layers.len() != layers.len()
+         || sig.layers.iter().zip(&layers).any(|(s, &h)| s.path.len() != h)
+     {
+         return Err(VerifyError::Malformed);
+     }
+     let pp = &Pp::new(cfg.hash(), pk.public_param);
+-    let (idx, marks) = message_digest(pp, cfg.h(), cfg.coords(), &sig.randomizer, m);
+-    let key = forest_recover(pp, &OtsKey::at(0, layers[0], idx), &marks, &sig.forest);
+-    let mut message = forest_key_bytes(&key);
++    let (idx, marks) = crate::uniform_fors::selection(pp, &sig.randomizer, m);
++    let key = crate::uniform_fors::recover(pp, &OtsKey::at(0, layers[0], idx), &marks, &sig.forest);
++    let mut message = key.to_vec();
+     for (layer, signed) in sig.layers.iter().enumerate() {
+         let key = OtsKey::at(layer, layers[layer], idx >> cfg.below(layer));
+         let leaf = wots_recover(pp, &key, &message, signed.counter, &signed.wots)
+diff -ruN -x t sphincs-ledger-lean192/crates/sphincs/src/uniform_fors.rs ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/uniform_fors.rs
+--- sphincs-ledger-lean192/crates/sphincs/src/uniform_fors.rs	1969-12-31 20:00:00
++++ ledger-lean-u26-sha-fors/vendor/uniform/crates/sphincs/src/uniform_fors.rs	2026-12-01 02:21:42
+@@ -0,0 +1,63 @@
++//! FORS for the experimental 20-byte uniform 2^26 benchmark.
++use super::*;
++
++pub(crate) const TREES: usize = 23;
++const HEIGHT: usize = 9;
++pub(crate) const OPENING_BYTES: usize = TREES * (HEIGHT + 1) * N;
++const TREE_TYPE: u8 = 3;
++const ROOTS_TYPE: u8 = 4;
++const PRF_TYPE: u8 = 6;
++
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct Opening {
++    pub secret: Digest,
++    pub path: [Digest; HEIGHT],
++}
++
++/// The first 26 bytes encode 23 nine-bit marks, followed by a 17-bit tree
++/// index (three bytes) and a seven-bit bottom leaf (one byte).
++pub(crate) fn selection(pp: &Pp, rho: &Randomizer, msg: &Message) -> (u64, [u32; TREES]) {
++    let d = digest_block(pp, rho, msg);
++    let marks = core::array::from_fn(|tree| {
++        (tree * HEIGHT..(tree + 1) * HEIGHT).fold(0, |value, bit|
++            (value << 1) | u32::from((d[bit / 8] >> (7 - bit % 8)) & 1))
++    });
++    let tree = u32::from_be_bytes([0, d[26], d[27], d[28]]) & 0x1ffff;
++    (u64::from(tree << 7 | u32::from(d[29] & 127)), marks)
++}
++
++pub(crate) fn open(pp: &Pp, seed: &MasterSecret, inst: &OtsKey, marks: &[u32; TREES])
++    -> (Digest, Vec<Opening>) {
++    let mut roots = Vec::with_capacity(TREES);
++    let mut openings = Vec::with_capacity(TREES);
++    for (tree, &mark) in marks.iter().enumerate() {
++        let selected = ((tree as u32) << HEIGHT) | mark;
++        let secret_at = |index| th(pp, &inst.tweak(PRF_TYPE).word3(index), seed);
++        let secret = secret_at(selected);
++        let (root, path) = crate::bounded::subtree_path(selected, HEIGHT,
++            |index| {
++                let value = if index == selected { secret } else { secret_at(index) };
++                th(pp, &inst.tweak(TREE_TYPE).word3(index), &value)
++            },
++            |height, index, left, right| th_digests(pp,
++                &inst.tweak(TREE_TYPE).word2(height as u32).word3(index as u32), &[*left, *right]));
++        roots.push(root);
++        openings.push(Opening { secret, path: path.try_into().unwrap() });
++    }
++    (th_digests(pp, &inst.tweak(ROOTS_TYPE), &roots), openings)
++}
++
++pub(crate) fn recover(pp: &Pp, inst: &OtsKey, marks: &[u32; TREES], openings: &[Opening]) -> Digest {
++    let roots: [Digest; TREES] = core::array::from_fn(|tree| {
++        let mut index = ((tree as u32) << HEIGHT) | marks[tree];
++        let open = &openings[tree];
++        let mut node = th(pp, &inst.tweak(TREE_TYPE).word3(index), &open.secret);
++        for (level, &sibling) in open.path.iter().enumerate() {
++            let pair = if index & 1 == 0 { [node, sibling] } else { [sibling, node] };
++            index >>= 1;
++            node = th_digests(pp, &inst.tweak(TREE_TYPE).word2(level as u32 + 1).word3(index), &pair);
++        }
++        node
++    });
++    th_digests(pp, &inst.tweak(ROOTS_TYPE), &roots)
++}

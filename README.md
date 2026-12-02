@@ -10,6 +10,8 @@ Measurements behind the parameter and hash choices of the post-quantum transpare
 | [ledger-hash-alternatives](ledger-hash-alternatives/) | BLAKE2b, BLAKE3 and SHAKE256 against SHA-2 on the device | Ledger Nano S Plus | Complete; SHAKE256 is one signature per set |
 | [blake2s-vs-sha256](blake2s-vs-sha256/) | Is BLAKE2s faster than the optimized Thumb-2 SHA-256 for signing, and for verifying? | Ledger Nano S Plus, QEMU, x86-64, Apple M4 Max | Complete; per-signature ratio is projected |
 | [sp1-aggregation](sp1-aggregation/) | At what batch size does a proof of many signatures save on-chain bytes? | SP1 prover | Complete; prover rates are assumptions |
+| [ledger-lean160](ledger-lean160/) | How does leanSPHINCS compare with the proposal at the same 160-bit width? | Ledger Nano S Plus | Complete; leanSPHINCS's own lifetime model, not the ZIP's |
+| [ledger-sphincs-g](ledger-sphincs-g/) | How fast is SPHINCS-G's online signing, and what does a slot refill cost? | Ledger Nano S Plus | Partial: 26 of 30 pairs, no proof step, key generation extrapolated |
 | [key-lifetime-usage](key-lifetime-usage/) | How many times do Zcash transparent keys sign? | Zcash mainnet scan | Complete; large scan databases pinned by hash, not committed |
 | [fors-reuse-model](fors-reuse-model/) | FORS security after a key signs 2^24 or 2^28 messages | Model | Partial: the 99% floors (136.07, 133.10 bits) are copied from Slack, their script was not found |
 
