@@ -1,0 +1,7 @@
+pqbench,memory,stack_bytes=38104,globals_bytes=2852,heap_bytes=2048
+pqbench,round_trip,median_us=3998,min_us=3954,max_us=4029
+pqbench,scheme,n,keygen_median_us,keygen_min_us,keygen_max_us,sign_median_us,sign_min_us,sign_max_us,signature_bytes,public_key_bytes,pieces,chunk_apdus,slowest_chunk_us
+pqbench,SLH-SHA2-192f,1,1019174,1019174,1019174,29626628,29626628,29626628,35664,48,56,167,1026941
+pqbench,stack,SLH-SHA2-192f,peak_bytes=12648,free_bytes=25456
+pqbench,signature_check,ok
+pqbench,done

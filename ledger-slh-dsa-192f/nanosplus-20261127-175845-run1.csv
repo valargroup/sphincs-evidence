@@ -1,0 +1,13 @@
+pqbench,memory,stack_bytes=38100,globals_bytes=2856,heap_bytes=2048
+pqbench,round_trip,median_us=3997,min_us=3931,max_us=4052
+pqbench,scheme,n,keygen_median_us,keygen_min_us,keygen_max_us,sign_median_us,sign_min_us,sign_max_us,signature_bytes,public_key_bytes,pieces,chunk_apdus,slowest_chunk_us
+pqbench,SLH-SHA2-128f,1,688999,688999,688999,16786894,16786894,16786894,17088,32,56,101,697943
+pqbench,SLH-SHA2-128f/ring,1,747414,747414,747414,18113577,18113577,18113577,17088,32,56,101,756015
+pqbench,SLH-SHA2-192f,1,1023817,1023817,1023817,29648010,29648010,29648010,35664,48,56,167,1032008
+pqbench,SLH-SHA2-192f/ring,1,1119745,1119745,1119745,31864923,31864923,31864923,35664,48,56,167,1126929
+pqbench,stack,SLH-SHA2-128f,peak_bytes=13640,free_bytes=24460
+pqbench,stack,SLH-SHA2-128f/ring,peak_bytes=14008,free_bytes=24092
+pqbench,stack,SLH-SHA2-192f,peak_bytes=12856,free_bytes=25244
+pqbench,stack,SLH-SHA2-192f/ring,peak_bytes=13240,free_bytes=24860
+pqbench,signature_check,ok
+pqbench,done
