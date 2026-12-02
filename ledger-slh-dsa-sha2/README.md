@@ -13,7 +13,7 @@ How long do standard FIPS 205 SLH-DSA-SHA2-192f and SHA2-128s signatures take on
 | Signature check | ok | ok |
 | Source | `nanosplus-20261109-100811-run1.csv` | `nanosplus-20261201-223219-run1.csv` |
 
-SHA2-128s has the fewest signature bytes of the standard sets here but the slowest signing, because each hypertree layer needs 512 WOTS+ key generations (like 192s, 651.9 s in `../ledger-hash-alternatives/`).
+SHA2-128s has the smallest signature of the sets measured here but signs about 11 times slower than 192f, because each hypertree layer needs 512 WOTS+ key generations instead of 8 (192s does the same, at 651.9 s in `../ledger-hash-alternatives/`).
 
 For 192f, two later runs of a newer build agree: signing 29.65 s with the app's own `sha2` crate (`nanosplus-20261127-175845-run1.csv`) and 29.01 s (`nanosplus-20261127-171924-run1.csv`). The same files also time the Ledger OS's SHA-256/SHA-512 (76.04 s) and `ring`'s portable SHA-2 (31.86 s) for 192f; both are slower than the `sha2` crate, which is why the app uses the crate.
 
