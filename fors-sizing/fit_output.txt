@@ -1,0 +1,2 @@
+fixed 0.66 s, per FORS leaf 0.560 ms, per lower-layer one-time key 42.2 ms, per grinding try 1.14 ms
+runs 18, largest residual 0.64 s
