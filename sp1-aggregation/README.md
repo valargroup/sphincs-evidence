@@ -1,6 +1,6 @@
 # SP1 signature aggregation
 
-At what batch size does one SP1 proof that a batch of signatures verifies take fewer bytes than the signatures themselves? Measured 2026-11-29 on an Apple Silicon Mac (the Slack summary names it as the M4). The signature is an experimental 192-bit mixed SHA-2 profile (Ledger "Fast B" FORS 18×9, retained heights 8/5/6/6), with base-8 or base-4 Winternitz chains. It is not the 160-bit 15×10 profile the ZIP proposes. This is the "separate SP1 experiment" in the ZIP draft's "What would it cost to prove signature verification?" section.
+At what batch size does one SP1 proof that a batch of signatures verifies take fewer bytes than the signatures themselves? Measured 2026-11-29 on an Apple Silicon Mac (the internal summary names it as the M4). The signature is an experimental 192-bit mixed SHA-2 profile (Ledger "Fast B" FORS 18×9, retained heights 8/5/6/6), with base-8 or base-4 Winternitz chains. It is not the 160-bit 15×10 profile the ZIP proposes. This is the "separate SP1 experiment" in the ZIP draft's "What would it cost to prove signature verification?" section.
 
 ## Summary
 
@@ -61,6 +61,6 @@ The ZIP's modeled prover times are assumptions, not measurements from this exper
 | Keccak-f permutation | 500,000 per second | `HOST_RATE` in `scripts/scheme.py` of [valargroup/sphincs.art](https://github.com/valargroup/sphincs.art) `main` at `dc44711` (line 571), introduced in `2d919c8` |
 | SHA-256 compression | 750,000 per second | same line |
 | BLAKE2s compression | 1,000,000 per second | same line |
-| SHA-512 compression | 2.5 times the cost of one SHA-256 compression | Working assumption agreed in Slack, no measurement |
+| SHA-512 compression | 2.5 times the cost of one SHA-256 compression | Working assumption agreed in internal discussion, no measurement |
 
-The code comment on that line calls them hashes per second a STARK prover proves; no prover, field or hardware is named. Discussion: [throughput assumptions](https://zcashzcaloors.slack.com/archives/C0CCHTDDM27/p1793198898869819), [SHA-512 estimate](https://zcashzcaloors.slack.com/archives/C0CCHTDDM27/p1795998292433499), [SP1 batch results](https://zcashzcaloors.slack.com/archives/C0CCHTDDM27/p1795993283301089).
+The code comment on that line calls them hashes per second a STARK prover proves; no prover, field or hardware is named.

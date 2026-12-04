@@ -22,9 +22,8 @@ The 99% floor needs the spread of that cover probability across signing historie
 ## Files
 
 - `nominal.py`, `nominal_output.txt`: the nominal recomputation and its output as printed (Python 3 standard library, under a second).
-- `design-b-fors-security.txt`: the FORS security table and FORS parameters copied from the model author's Design B post. [Slack](https://zcashzcaloors.slack.com/archives/C0CCHTDDM27/p1795834998191409)
-- The earlier high-use targets (99.99% of keys at 128 bits for 2^30 signatures, 140 bits for 2^28) are stated as targets, with no data, in [Slack](https://zcashzcaloors.slack.com/archives/C0CCHTDDM27/p1795822646704189).
-- Prose summary: [FORS Security](https://valargroup.getoutline.com/doc/fors-security-odR4xXI7Pw).
+- `design-b-fors-security.txt`: the FORS security table and FORS parameters copied from the model author's Design B post. The post was in an internal discussion and is not public.
+- The earlier high-use targets (99.99% of keys at 128 bits for 2^30 signatures, 140 bits for 2^28) were stated as targets, with no data, in an internal discussion.
 
 ## Rerun
 

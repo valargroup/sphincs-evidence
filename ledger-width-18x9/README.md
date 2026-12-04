@@ -32,7 +32,7 @@ Both: FORS 18 × 9, hypertree heights 11, 6, 6, 6 pruned to 8, 5, 6, 6 (2^25 pos
   - `randomizer.csv`: isolated randomizer cost per attempt (not used in the summary).
   - `hardware.log` (160-bit) and `matched.log` (192-bit): console output of the runs. The 192-bit `hardware.log` is omitted because it also holds an unrelated failed install attempt with local paths; its signing lines are identical to `matched.log`.
   - `reference-signatures/`: the reference signature for each message from the original signer at that width.
-- `outline-attachment/balanced-8-ledger-matched-60-signatures.csv`: the CSV attached to the [Balanced 8 Profile: 192 bit vs 160 bit](https://valargroup.getoutline.com/doc/balanced-8-profile-192-bit-vs-160-bit-VwLakaAB5B) write-up, downloaded unchanged.
+- `outline-attachment/balanced-8-ledger-matched-60-signatures.csv`: the CSV attached to the internal "Balanced 8 Profile: 192 bit vs 160 bit" write-up, downloaded unchanged.
 - `summarize.py` / `summary.txt`: recomputes the table (`python3 summarize.py`).
 
 ## Sources

@@ -41,7 +41,7 @@ Limits:
 | valargroup/sphincs.art, branch `roman/mac/codex/ledger-lean192-port` | `eb56e97dc4e29445f294b2c7b2f96d1be7a6741e` plus the patches above | leanSPHINCS implementation (adapted from leanVM `crates/lean_sphincs`) |
 | leanEthereum/leanVM | `e92bc9308e08a8aeca361c4b10c29153d168264f` | leanSPHINCS specification, `doc/lean_sphincs/main.tex` |
 
-The runs were also posted to Slack as an image ([thread](https://zcashzcaloors.slack.com/archives/C0CCHTDDM27/p1796105259538079)); the numbers above come from the CSVs.
+The runs were also posted internally as an image; the numbers above come from the CSVs.
 
 ## Rerun
 
