@@ -47,19 +47,31 @@ The ForgeBox is Keystone 3 hardware: an MH1903 Cortex-M4 at 204 MHz that runs co
 
 ## Rerun
 
-Ledger, from a Bonsai checkout at `7b9046e`:
+Ledger, from a Bonsai checkout at `7b9046e`, one device at a time. `--device` only names the device in the CSV, so connect just the one being measured. For the Nano S Plus:
 
 ```sh
-./ledger/build.sh                               # Nano S Plus
-LEDGER_SDK_TAG=v26.6.5 ./ledger/build.sh flex   # Flex
-python3 -m ledgerblue.runScript --scp --fileName ledger/target/flex/release/zpq-fixture.apdu --elfFile ledger/target/flex/release/zpq-fixture
+./ledger/build.sh
+python3 -m ledgerblue.runScript --scp --fileName ledger/target/nanosplus/release/zpq-fixture.apdu --elfFile ledger/target/nanosplus/release/zpq-fixture
 python3 host/measure_ledger.py --usb ledger-nano-s-plus.csv
+```
+
+For the Flex:
+
+```sh
+LEDGER_SDK_TAG=v26.6.5 ./ledger/build.sh flex
+python3 -m ledgerblue.runScript --scp --fileName ledger/target/flex/release/zpq-fixture.apdu --elfFile ledger/target/flex/release/zpq-fixture
 python3 host/measure_ledger.py --usb --device Flex ledger-flex.csv
 ```
 
-`runScript` sideloads the Flex build. Use the `nanosplus` paths for the Nano S Plus. Approve the unsafe manager on the device, open the app and turn auto-lock off before running. The runner starts with an empty companion cache, sets up one key and signs messages 130 through 159 with that cache kept.
+After `runScript`, approve the unsafe manager on the device, open the app and turn auto-lock off before measuring. The runner starts with an empty companion cache, sets up one key and signs messages 130 through 159 with that cache kept.
 
-Keystone, from keystone3-firmware at `66a7519`: build and flash a debug image. Open Settings → About → PQ Bench and set the stack on-chip, the heap to PSRAM and the priority high. Run each hash row once, then `bonsai regular` three times. Export the system log and keep the last session's lines with `strings LOG | grep -o 'PQ[A-Z]* .*'`.
+Keystone, from keystone3-firmware at `66a7519`: build and flash a debug image. Open Settings → About → PQ Bench and set the stack on-chip, the heap to PSRAM and the priority high. Run each hash row once, then `bonsai regular` three times. Export the system log. The export keeps earlier sessions too, so keep only the lines from the last `SHA-256 block` run on:
+
+```sh
+strings -a LOG | grep -o 'PQ[A-Z]* .*' | awk '/^PQRUN schemes=SHA-256 block/ {start = NR} {line[NR] = $0} END {for (i = start; i <= NR; i++) print line[i]}'
+```
+
+On the export named under Files, this prints `keystone-pq-lines.txt` byte for byte.
 
 ## Limits
 
