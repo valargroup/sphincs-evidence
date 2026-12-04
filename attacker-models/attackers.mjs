@@ -8,15 +8,18 @@
 // Bits are min(160, FORS bits), FORS averaged over signing randomness, taken
 // from the explainer's own model so the numbers match the page.
 //
-// Usage: PQ=~/projects/pq-transparent node attackers.mjs
+// Usage: node attackers.mjs > out.txt, which reads the model snapshot in
+// ../bonsai-model; set PQ to a pq-transparent checkout to use that instead.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
-const PQ = process.env.PQ;
-if (!PQ) throw new Error("set PQ to a pq-transparent checkout");
+const snapshot = new URL("../bonsai-model", import.meta.url).pathname;
+const PQ = process.env.PQ ?? snapshot;
 const { bitsAt, pick, profiles } = await import(`${PQ}/site/model.js`);
 const ev = JSON.parse(readFileSync(`${PQ}/site/evidence.json`, "utf8"));
-const commit = execFileSync("git", ["-C", PQ, "rev-parse", "--short=12", "HEAD"], { encoding: "utf8" }).trim();
+const commit = PQ === snapshot
+  ? readFileSync(`${PQ}/COMMIT`, "utf8").trim().slice(0, 12)
+  : execFileSync("git", ["-C", PQ, "rev-parse", "--short=12", "HEAD"], { encoding: "utf8" }).trim();
 
 const k = 1.380649e-23, year = 365.25 * 86400, l2 = Math.log2;
 const floor = (kelvin) => k * kelvin * Math.LN2;

@@ -22,6 +22,8 @@ Busiest keys (`results/outliers_public_key_top3.csv`, `results/highest-use-keys.
 
 So the maximum excluding the two development-fund keys is 864,078 (rank 3). The same 864,078 is the maximum per P2PKH address.
 
+The busiest key with no published label is rank 4, at 467,719 signatures (`results/outliers_public_key_labels.csv`). Ranks 1 to 3 are attributed to the development fund and a mining pool, so 467,719 is the most any unlabelled Zcash key has signed.
+
 Limits:
 
 - Counts are distinct confirmed signatures: (public key, signing digest, low-s signature). Off-chain signing and future use are unobservable. Repeated observations of one signature were zero in every row.
@@ -30,7 +32,7 @@ Limits:
 
 ## Ethereum
 
-Measured separately in [ethereum-key-usage](../ethereum-key-usage/), over every Mainnet transaction to 2026-11-30. The ZIP draft's earlier figure, Ethermine at 45,653,603 transactions by May 2025 from a routescan `eth_getTransactionCount` query linked in the [ZIP draft](https://valargroup.getoutline.com/doc/zip-post-quantum-transparent-signature-scheme-rQh0JA7IbR), is consistent with that scan's 45,658,997 for the same key, counted to a later date.
+Measured separately in [ethereum-key-usage](../ethereum-key-usage/), over every Mainnet transaction to 2026-11-30. The ZIP draft's earlier figure, Ethermine at 45,653,603 transactions by May 2025 from a routescan `eth_getTransactionCount` query linked in an earlier internal ZIP draft, is consistent with that scan's 45,658,997 for the same key, counted to a later date.
 
 ## Sources
 
@@ -48,6 +50,7 @@ The study ran from a local working directory that is not under version control. 
 - `results/report.md`, `results/percentiles.csv`, `results/coverage.json`: the summarizer's output, unchanged. `coverage.json` records 164,118,526 transparent inputs, all resolved and replayed.
 - `results/highest-use-keys.json`, `results/funding-script-samples.json`: evidence for the two development-fund keys.
 - `results/outliers_public_key_top3.csv`: the header and first three rows of the 25-row ranked `outliers_public_key.csv`. The full ranking and the inferred-wallet ranking hold further public keys and addresses and are not copied; their hashes are in `scan/SHA256SUMS.txt`.
+- `results/outliers_public_key_labels.csv`: every row of that 25-row ranking with only its rank, signature count and label columns (`category`, `entity`, `confidence`, `source`), so the keys and addresses stay out. Cut from the file whose SHA-256 `scan/SHA256SUMS.txt` pins (`de88da21…`).
 - `scan/`: the scanner source, scripts and its own README with rerun steps. Not copied: the 36 GB scan database, the 2.6 GB aggregation database, and the address label CSVs (hashes pinned).
 
 ## Rerun

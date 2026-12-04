@@ -1,0 +1,11 @@
+[package]
+name = "slh-x86-timing"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[dependencies]
+slh-dsa = { path = "../signatures/slh-dsa" }
+signature = "2"
+[profile.release]
+debug = false
+[workspace]

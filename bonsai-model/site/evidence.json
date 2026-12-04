@@ -1,0 +1,161 @@
+{
+  "nist": {
+    "source": "SLH-DSA parameter sets · Apple M4 Max · 30 signatures per set, single-threaded, release build",
+    "sets": [
+      { "name": "SHA2-128s", "level": 128, "bytes": 7856, "medianMs": 276.51, "p90Ms": 281.23 },
+      { "name": "SHA2-128f", "level": 128, "bytes": 17088, "medianMs": 13.41, "p90Ms": 13.60 },
+      { "name": "SHA2-192s", "level": 192, "bytes": 16224, "medianMs": 492.00, "p90Ms": 494.50 },
+      { "name": "SHA2-192f", "level": 192, "bytes": 35664, "medianMs": 21.93, "p90Ms": 22.15, "ruledOutBySize": true }
+    ]
+  },
+  "slhX86": {
+    "source": "SLH-DSA on the high-volume server · DO Premium Intel, no SHA-NI, pinned to 4 of 8 vCPUs, Rust 1.87 release · slh-dsa 0.0.3 with SHA-2 seed-state caching, the signer of the Apple M4 Max run · one fixed key, 30 deterministic signatures, three runs per set, p90 by nearest rank · the proposal's high-volume signer, rerun in the same session, gave a 151 ms p90 against the published 143 ms",
+    "archive": "./slh-x86-benchmark.zip",
+    "sets": [
+      { "name": "SHA2-128s", "bytes": 7856, "medianMs": 959.58, "p90Ms": 973.81 },
+      { "name": "SHA2-128f", "bytes": 17088, "medianMs": 46.58, "p90Ms": 46.90 },
+      { "name": "SHA2-192s", "bytes": 16224, "medianMs": 1687.73, "p90Ms": 1734.51 },
+      { "name": "SHA2-192f", "bytes": 35664, "medianMs": 75.88, "p90Ms": 76.47 }
+    ]
+  },
+  "ledgerSlh": {
+    "source": "Ledger hash alternatives and SLH-DSA streaming app · Ledger Nano S Plus · one signature each",
+    "rows": [
+      { "name": "SLH-DSA-SHA2-128s", "bytes": 7856, "signS": 332.427 },
+      { "name": "SLH-DSA-SHA2-128f", "bytes": 17088, "signS": 16.656 },
+      { "name": "SLH-DSA-SHA2-192f", "bytes": 35664, "signS": 29.627 },
+      { "name": "SLH-DSA-SHA2-192s", "bytes": 16224, "signS": 651.9 }
+    ]
+  },
+  "attacker": {
+    "bitcoinLog2": 95.6,
+    "factors": [
+      { "label": "Spend relative to Bitcoin mining", "value": 100, "detail": "$1 trillion a year, 100× Bitcoin's yearly spend of $10 billion: $8 billion on electricity and $2 billion on hardware" },
+      { "label": "Cheaper electricity", "value": 100 },
+      { "label": "More efficient ASICs", "value": 1000 }
+    ],
+    "asicJoulesPerHash": 1e-11,
+    "ceiling": { "watts": 1.74e17, "kelvin": 300, "opsPerHash": 1e5 },
+    "url": "https://github.com/valargroup/sphincs-evidence/tree/c20beee/attacker-models",
+    "widthCost": {
+      "source": "Ledger 18×9 width comparison · Ledger Nano S Plus · 30 signatures per width",
+      "bytes160": 8536,
+      "bytes192": 11200
+    }
+  },
+  "hashes": {
+    "prototype": {
+      "source": "Ledger hash alternatives · Ledger Nano S Plus · 24-byte pruned prototype, median of 3 rounds",
+      "rows": [
+        { "name": "SHA-256 (control)", "setupS": 19.07, "signS": 24.41 },
+        { "name": "BLAKE3", "setupS": 20.35, "signS": 23.20 },
+        { "name": "BLAKE2b", "setupS": 29.58, "signS": 32.45 }
+      ]
+    },
+    "shake": {
+      "source": "Ledger hash alternatives · Ledger Nano S Plus · SLH-DSA 128f parameters, one signature each",
+      "rows": [
+        { "name": "SHA-2", "signS": 16.7 },
+        { "name": "SHAKE256", "signS": 74.6 }
+      ]
+    },
+    "table": [
+      { "name": "SHA-2", "selected": true, "fips": "Used by the 192- and 256-bit SLH-DSA sets", "zcash": "Block hashes, transparent addresses, Sprout signatures" },
+      { "name": "SHAKE256", "fips": "Standardized alternative", "zcash": "None" },
+      { "name": "BLAKE2b", "fips": "Outside FIPS 205", "zcash": "Transaction digests" },
+      { "name": "BLAKE3", "fips": "Outside FIPS 205", "zcash": "ZIP 2005 key derivation" },
+      { "name": "BLAKE2s", "fips": "Outside FIPS 205", "zcash": "Sapling nullifiers, viewing keys" },
+      { "name": "Keccak-256", "fips": "Outside FIPS 205", "zcash": "None" }
+    ],
+    "blake2s": "Hand-written BLAKE2s assembly took 0.72× as long as SHA-256 per compression on the device, and 0.72× for key generation. Compiled from Rust it was 1.04–1.09× slower. Verifiers without SHA extensions ran it faster (0.67–0.75× on a Xeon 8280); with them SHA-256 was about 3× faster (Apple M4 Max). Verification takes 100–300 µs either way."
+  },
+  "usage": {
+    "budget": 67108864,
+    "zcash": {
+      "source": "Key lifetime usage · full Zcash mainnet scan to height 3,615,768 (2026-11-27) · 9,306,377 public keys",
+      "points": [
+        { "label": "Median key", "value": 1 },
+        { "label": "90th percentile", "value": 4 },
+        { "label": "99th percentile", "value": 321 },
+        { "label": "99.9th percentile", "value": 2005 },
+        { "label": "99.99th percentile", "value": 9280 },
+        { "label": "Busiest key, last 12 months", "value": 414148 },
+        { "label": "Busiest unlabelled key, whole history", "value": 467719 },
+        { "label": "Busiest key ever (development fund)", "value": 4171794 }
+      ]
+    },
+    "ethereum": {
+      "source": "Ethereum mainnet senders over the whole history · 328.4 million keys",
+      "points": [
+        { "label": "Median sender", "value": 2 },
+        { "label": "90th percentile", "value": 9 },
+        { "label": "99th percentile", "value": 99 },
+        { "label": "99.9th percentile", "value": 691 },
+        { "label": "99.99th percentile", "value": 4746 },
+        { "label": "Busiest unlabelled sender, whole history", "value": 2539805 },
+        { "label": "Busiest sender, last 12 months (OKX Hot Wallet 5)", "value": 7367942 },
+        { "label": "Ethermine mining pool", "value": 45658997 }
+      ]
+    }
+  },
+  "verifier": {
+    "source": "Verifier timing · Apple M4 Max and an x86 cloud machine without SHA extensions",
+    "top16": { "value": 1.0795, "label": "Measured on Apple M4 Max" },
+    "width16": { "value": 1.345, "low": 1.33, "high": 1.36, "label": "Measured 1.33–1.36× on Apple M4 Max and x86" }
+  },
+  "proving": {
+    "source": "SP1 aggregation experiment · SHA-256 accelerated, SHA-512 in software",
+    "crossoverSignatures": 114,
+    "signatureBytes": 11200
+  },
+  "leanSpec": {
+    "source": "leanSPHINCS specification · leanEthereum/leanVM e92bc93, crates/lean_sphincs",
+    "url": "https://github.com/leanEthereum/leanVM/tree/e92bc9308e08a8aeca361c4b10c29153d168264f/crates/lean_sphincs",
+    "detail": "Published 128-bit set: Keccak-256 truncated to 16 bytes, 24 FORS trees of height 10 under layers of 8, 8 and 10, 2^30 signatures",
+    "level": 128,
+    "bytes": 7740,
+    "verifyPermutations": 515,
+    "ledger": {
+      "source": "leanSPHINCS with SHA-256 in place of Keccak-256 · Ledger Nano S Plus, firmware commit 6c889d4 · 10 signatures, each matching the host reference and verified · p90 by nearest rank, USB transfer included",
+      "setupS": 30.08,
+      "signMeanS": 66.76,
+      "signP90S": 75.99
+    },
+    "server": {
+      "source": "leanSPHINCS with SHA-256 on the high-volume server · DO Premium Intel, no SHA-NI, pinned to 4 of 8 vCPUs, Rust 1.98.1 release · one fixed key, 30 signatures, three runs, p90 by nearest rank · the proposal's high-volume signer, rerun in the same session, gave a 154 ms p90 against the published 143 ms",
+      "archive": "./lean-sha256-x86-benchmark.zip",
+      "setupS": 0.24,
+      "signMedianMs": 446.22,
+      "signP90Ms": 508.6
+    }
+  },
+  "lean": {
+    "source": "leanSPHINCS at 160 bits · Ledger Nano S Plus · 30 signatures each, USB transfer included",
+    "url": "https://github.com/valargroup/sphincs-evidence/tree/671dd50/ledger-lean160",
+    "rows": [
+      { "name": "leanSPHINCS, earlier WOTS design", "bytes": 8388, "setupS": 34.3, "signP90S": 20.57, "note": "new security argument" },
+      { "name": "leanSPHINCS with FORS", "bytes": 9908, "setupS": 33.9, "signP90S": 18.89 }
+    ]
+  },
+  "sphincsG": {
+    "source": "SPHINCS-G · Ledger Nano S Plus · 26 signatures",
+    "url": "https://github.com/valargroup/sphincs-evidence/tree/671dd50/ledger-sphincs-g",
+    "article": "https://research.projecteleven.com/articles/raising-sphincs-lifetime-budgets",
+    "bytes": 10165,
+    "signMedianS": 0.94,
+    "refillS": 21.8,
+    "proofKB": 167
+  },
+  "mobile": {
+    "source": "PQ signature benchmark app · iPhone 16e · times in ms · 2026-12-03",
+    "rows": [
+      { "name": "Bonsai Regular", "row": "This proposal, regular", "bytes": 7860, "setupMs": 28.01, "signMedianMs": 24.46, "signP90Ms": 26.83, "verifyMedianMs": 0.095, "verifyP90Ms": 0.097 },
+      { "name": "Bonsai Custody", "row": "This proposal, high-volume", "bytes": 7860, "setupMs": 1138.56, "signMedianMs": 40.42, "signP90Ms": 44.29, "verifyMedianMs": 0.109, "verifyP90Ms": 0.11 },
+      { "name": "leanSPHINCS SHA-256-128, experimental", "row": "leanSPHINCS", "bytes": 7740, "setupMs": 61.34, "signMedianMs": 122.57, "signP90Ms": 161.09, "verifyMedianMs": 0.117, "verifyP90Ms": 0.121 },
+      { "name": "SLH-DSA-SHA2-128s", "row": "SHA2-128s", "bytes": 7856, "setupMs": 10.43, "signMedianMs": 82.49, "signP90Ms": 98.22, "verifyMedianMs": 0.085, "verifyP90Ms": 0.088 },
+      { "name": "SLH-DSA-SHA2-128f", "row": "SHA2-128f", "bytes": 17088, "setupMs": 0.17, "signMedianMs": 3.82, "signP90Ms": 3.94, "verifyMedianMs": 0.226, "verifyP90Ms": 0.232 },
+      { "name": "SLH-DSA-SHA2-192s", "row": "SHA2-192s", "bytes": 16224, "setupMs": 15.85, "signMedianMs": 165.47, "signP90Ms": 165.97, "verifyMedianMs": 0.143, "verifyP90Ms": 0.148 },
+      { "name": "SLH-DSA-SHA2-192f", "row": "SHA2-192f", "bytes": 35664, "setupMs": 0.26, "signMedianMs": 7.19, "signP90Ms": 7.23, "verifyMedianMs": 0.385, "verifyP90Ms": 0.39 }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+rank,distinct_signatures,category,entity,confidence,source
+1,4171794,other identified entity,ZIP 214 development fund streams,high,https://zips.z.cash/zip-0214
+2,4161808,other identified entity,ZIP 214 development fund streams,high,https://zips.z.cash/zip-0214
+3,864078,miner or mining pool,ViaBTC,medium,https://api.zcashinfo.com/api/v1/mining/pools/viabtc
+4,467719,unknown,,,
+5,423975,exchange,Binance,medium,https://zecreveal.vercel.app/track/flows
+6,298677,miner or mining pool,F2Pool,medium,https://api.zcashinfo.com/api/v1/mining/pools/f2pool
+7,297153,unknown,,,
+8,281413,unknown,,,
+9,217926,unknown,,,
+10,193149,unknown,,,
+11,184424,miner or mining pool,F2Pool,medium,https://api.zcashinfo.com/api/v1/mining/pools/f2pool
+12,180972,miner or mining pool,ViaBTC,medium,https://api.zcashinfo.com/api/v1/mining/pools/viabtc
+13,149896,unknown,,,
+14,141825,unknown,,,
+15,136929,unknown,,,
+16,135423,miner or mining pool,F2Pool,medium,https://api.zcashinfo.com/api/v1/mining/pools/f2pool
+17,124317,miner or mining pool,Antpool,medium,https://api.zcashinfo.com/api/v1/mining/pools/antpool
+18,123864,unknown,,,
+19,117126,miner or mining pool,Poolin,medium,https://zcashinfo.com/learn/pool-attribution/
+20,96535,miner or mining pool,Flypool,medium,https://api.zcashinfo.com/api/v1/mining/pools/flypool
+21,90616,unknown,,,
+22,90527,unknown,,,
+23,90135,unknown,,,
+24,89235,unknown,,,
+25,87367,miner or mining pool,Flypool,medium,https://api.zcashinfo.com/api/v1/mining/pools/flypool

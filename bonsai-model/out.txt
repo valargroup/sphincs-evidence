@@ -1,0 +1,55 @@
+pq-transparent 44c683548888; layout 16,8,8, FORS 18x10, lower prune 1,1, grinding 0, 53 chains, digit sum 232
+
+Signature
+  bytes 7,812 = randomizer 20 + FORS 3,960 + paths 640 + one-time signatures 3,192
+  digest bits used 212
+
+Lifetimes at 160 bits of FORS security (log2 signatures)
+  Regular (prunes 9 bits)   2^21.48  (2,921,574 signatures)
+  High-volume (no pruning) 2^28.78  (462,274,621 signatures)
+
+FORS security of real keys, bits (signature counts from site/evidence.json; sources in key-lifetime-usage and ethereum-key-usage)
+  Zcash, Median key                                                        1  regular 212.0  high-volume 212.0
+  Zcash, 90th percentile                                                   4  regular 209.9  high-volume 210.0
+  Zcash, 99th percentile                                                 321  regular 201.1  high-volume 203.7
+  Zcash, 99.9th percentile                                             2,005  regular 195.9  high-volume 200.9
+  Zcash, 99.99th percentile                                            9,280  regular 191.0  high-volume 198.5
+  Zcash, Busiest key, last 12 months                                 414,148  regular 173.9  high-volume 189.5
+  Zcash, Busiest unlabelled key, whole history                       467,719  regular 173.2  high-volume 189.2
+  Zcash, Busiest key ever (development fund)                       4,171,794  regular 156.8  high-volume 182.4
+  Ethereum, Median sender                                                  2  regular 211.0  high-volume 211.0
+  Ethereum, 90th percentile                                                9  regular 208.7  high-volume 208.8
+  Ethereum, 99th percentile                                               99  regular 204.0  high-volume 205.4
+  Ethereum, 99.9th percentile                                            691  regular 199.0  high-volume 202.5
+  Ethereum, 99.99th percentile                                         4,746  regular 193.2  high-volume 199.6
+  Ethereum, Busiest unlabelled sender, whole history               2,539,805  regular 161.2  high-volume 184.1
+  Ethereum, Busiest sender, last 12 months (OKX Hot Wallet 5)      7,367,942  regular 151.2  high-volume 180.5
+  Ethereum, Ethermine mining pool                                 45,658,997  regular 127.4  high-volume 173.0
+
+FORS security against signature count, bits
+  Regular      2^21.5  159.9
+  Regular      2^23.9  142.5
+  Regular      2^24.0  141.6
+  Regular      2^26.0  121.0
+  High-volume  2^28.8  159.9
+  High-volume  2^30.0  153.8
+
+Ledger Nano S Plus timing model (regular signer)
+  fitted constants: 0.66 s per signature, 0.56 ms per FORS leaf, 42.2 ms per one-time key, 1.14 ms per randomizer try, 0.1 ms per counter try (assumed)
+  key setup, 2^9 top keys            21.21 s
+  full top tree, 2^16 keys, if built    45 min
+  signing p90                      24.79 s (mean 23.41 s)
+  randomizer tries per signature   512 on average, 0.58 s
+  counter tries per layer          1 in 4,141 meet the digit sum and zero bit; 1.24 s over 3 layers
+
+x86-64 timing model (high-volume signer, 4 vCPUs without SHA-NI)
+  constants: 196 µs per one-time key on one core, 3.9x speedup on 4 vCPUs (raw data not published)
+  key setup 3.23 s, signing p90 156.7 ms
+
+Verifier work, hash blocks (a SHA-512 block weighs 1.7 SHA-256 blocks)
+  This proposal            849  1.0x   (438 SHA-256 and 242 SHA-512 blocks)
+  leanSPHINCS              515  0.6x   (Keccak-f permutations, from site/evidence.json leanSpec)
+  SHA2-128s               2339  2.8x
+  SHA2-128f               6554  7.7x
+  SHA2-192s               3388  4.0x
+  SHA2-192f               9570  11.3x

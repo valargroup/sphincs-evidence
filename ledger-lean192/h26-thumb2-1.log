@@ -1,0 +1,22 @@
+ram: globals 20264 B (heap 19456 B included), stack 20692 B
+keygen: 51857.4 ms, stack peak 13608 B, heap peak 3504 B, key holds 3492 B of heap
+public key: 9aa484b71fbc25c42c35a8699b3e8d51463e8e3c388bd286932f6e09194811474ed2dd445097c79e077b22a1f062fb4c
+sign: 51700.3 ms, stack peak 14576 B, heap peak 17592 B, key and signature hold 17412 B of heap; signature 13908 B
+read: 13908 B in 521 ms
+signature bytes: 13908
+verifies against the device's public key: true
+public key matches this computer's: true
+signature matches this computer's: true
+sign: 54833.8 ms, stack peak 14576 B, heap peak 17592 B, key and signature hold 17412 B of heap; signature 13908 B
+read: 13908 B in 533 ms
+signature bytes: 13908
+verifies against the device's public key: true
+public key matches this computer's: true
+signature matches this computer's: true
+sign: 44454.8 ms, stack peak 14576 B, heap peak 17592 B, key and signature hold 17412 B of heap; signature 13908 B
+read: 13908 B in 538 ms
+signature bytes: 13908
+verifies against the device's public key: true
+public key matches this computer's: true
+signature matches this computer's: true
+sign over 3 messages (ms): median 51700.3, min 44454.8, max 54833.8
