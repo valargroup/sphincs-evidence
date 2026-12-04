@@ -1,0 +1,39 @@
+PQRUN schemes=SHA-256 block iterations=1 options="on-chip stack, PSRAM heap, high priority"
+PQRESULT SHA-256 block n=1 keygen_us=8 sign_us=131520 verify_us=10 sig=0 pk=0
+PQMEM stack_bytes=65536 stack_free_bytes=55768 heap_min_free_bytes=100760 psram_min_free_bytes=6328288
+PQRUN schemes=SHA-512 block iterations=1 options="on-chip stack, PSRAM heap, high priority"
+PQRESULT SHA-512 block n=1 keygen_us=10 sign_us=595124 verify_us=10 sig=0 pk=0
+PQMEM stack_bytes=65536 stack_free_bytes=55768 heap_min_free_bytes=100632 psram_min_free_bytes=6328288
+PQRUN schemes=bonsai F iterations=1 options="on-chip stack, PSRAM heap, high priority"
+PQRESULT bonsai F n=1 keygen_us=4 sign_us=136319 verify_us=12 sig=0 pk=0
+PQMEM stack_bytes=65536 stack_free_bytes=54292 heap_min_free_bytes=100632 psram_min_free_bytes=6328288
+PQRUN schemes=bonsai T 2 nodes iterations=1 options="on-chip stack, PSRAM heap, high priority"
+PQRESULT bonsai T 2 nodes n=1 keygen_us=3 sign_us=537793 verify_us=12 sig=0 pk=0
+PQMEM stack_bytes=65536 stack_free_bytes=53992 heap_min_free_bytes=100632 psram_min_free_bytes=6328288
+PQRUN schemes=bonsai T 53 nodes iterations=1 options="on-chip stack, PSRAM heap, high priority"
+PQRESULT bonsai T 53 nodes n=1 keygen_us=5 sign_us=511575 verify_us=12 sig=0 pk=0
+PQMEM stack_bytes=65536 stack_free_bytes=53704 heap_min_free_bytes=100272 psram_min_free_bytes=6328288
+PQRUN schemes=bonsai SHA-512 core iterations=1 options="on-chip stack, PSRAM heap, high priority"
+PQRESULT bonsai SHA-512 core n=1 keygen_us=4 sign_us=460714 verify_us=12 sig=0 pk=0
+PQMEM stack_bytes=65536 stack_free_bytes=53704 heap_min_free_bytes=100144 psram_min_free_bytes=6328288
+PQRUN schemes=bonsai regular iterations=1 options="on-chip stack, PSRAM heap, high priority"
+PQTRACE bonsai-regular keygen it=1 total_us=3335718 secrets_us=1025 leaves_us=3304255 merkle_us=27789 pruned_us=2284 phases_us=3335355 F=217088 T=1030 Tblk=5126 dig=0 msg=0
+PQTRACE bonsai-regular sign it=1 total_us=3556876 rand_us=249071 rand_tries=793 fors_us=1433273 w0_search_us=14007 w0_tries=1005 w0_chain_us=4074 t0_leaves_us=825745 t0_merkle_us=7108 t0_pruned_us=421 w1_search_us=103211 w1_tries=7489 w1_chain_us=4022 t1_leaves_us=825721 t1_merkle_us=7049 t1_pruned_us=434 w2_search_us=76930 w2_tries=5569 w2_chain_us=4022 paths_us=150 phases_us=3555246 F=146281 T=18927 Tblk=20978 dig=14063 msg=793
+PQTRACE bonsai-regular verify it=1 total_us=19571 F=435 T=216 Tblk=243 dig=3 msg=1
+PQCHECK bonsai-regular it=1 pk=ok sig=ok sig_sha256=e1063f5d6ddf94197931f53cbaf7e92c2a96c1cc640737994d2db55829835de3
+PQRESULT bonsai regular n=1 keygen_us=3335718 sign_us=3556876 verify_us=19571 sig=7812 pk=40
+PQMEM stack_bytes=65536 stack_free_bytes=34016 heap_min_free_bytes=99376 psram_min_free_bytes=6328288
+PQRUN schemes=bonsai regular iterations=1 options="on-chip stack, PSRAM heap, high priority"
+PQTRACE bonsai-regular keygen it=1 total_us=3335469 secrets_us=1026 leaves_us=3304062 merkle_us=27797 pruned_us=2220 phases_us=3335106 F=217088 T=1030 Tblk=5126 dig=0 msg=0
+PQTRACE bonsai-regular sign it=1 total_us=3557148 rand_us=249066 rand_tries=793 fors_us=1433377 w0_search_us=14002 w0_tries=1005 w0_chain_us=4074 t0_leaves_us=825851 t0_merkle_us=7088 t0_pruned_us=422 w1_search_us=103202 w1_tries=7489 w1_chain_us=4022 t1_leaves_us=825865 t1_merkle_us=7051 t1_pruned_us=400 w2_search_us=76916 w2_tries=5569 w2_chain_us=4022 paths_us=150 phases_us=3555515 F=146281 T=18927 Tblk=20978 dig=14063 msg=793
+PQTRACE bonsai-regular verify it=1 total_us=19509 F=435 T=216 Tblk=243 dig=3 msg=1
+PQCHECK bonsai-regular it=1 pk=ok sig=ok sig_sha256=e1063f5d6ddf94197931f53cbaf7e92c2a96c1cc640737994d2db55829835de3
+PQRESULT bonsai regular n=1 keygen_us=3335469 sign_us=3557148 verify_us=19509 sig=7812 pk=40
+PQMEM stack_bytes=65536 stack_free_bytes=34016 heap_min_free_bytes=99248 psram_min_free_bytes=6328288
+PQRUN schemes=bonsai regular iterations=1 options="on-chip stack, PSRAM heap, high priority"
+PQTRACE bonsai-regular keygen it=1 total_us=3335781 secrets_us=1025 leaves_us=3304359 merkle_us=27803 pruned_us=2230 phases_us=3335420 F=217088 T=1030 Tblk=5126 dig=0 msg=0
+PQTRACE bonsai-regular sign it=1 total_us=3557078 rand_us=249067 rand_tries=793 fors_us=1433406 w0_search_us=14007 w0_tries=1005 w0_chain_us=4074 t0_leaves_us=825746 t0_merkle_us=7110 t0_pruned_us=425 w1_search_us=103216 w1_tries=7489 w1_chain_us=4022 t1_leaves_us=825832 t1_merkle_us=7060 t1_pruned_us=401 w2_search_us=76903 w2_tries=5569 w2_chain_us=4022 paths_us=150 phases_us=3555449 F=146281 T=18927 Tblk=20978 dig=14063 msg=793
+PQTRACE bonsai-regular verify it=1 total_us=19517 F=435 T=216 Tblk=243 dig=3 msg=1
+PQCHECK bonsai-regular it=1 pk=ok sig=ok sig_sha256=e1063f5d6ddf94197931f53cbaf7e92c2a96c1cc640737994d2db55829835de3
+PQRESULT bonsai regular n=1 keygen_us=3335781 sign_us=3557078 verify_us=19517 sig=7812 pk=40
+PQMEM stack_bytes=65536 stack_free_bytes=34016 heap_min_free_bytes=99248 psram_min_free_bytes=6328288
