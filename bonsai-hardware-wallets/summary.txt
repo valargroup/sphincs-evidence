@@ -1,0 +1,21 @@
+Ledger Nano S Plus: 30 signatures, messages 130..159
+  key setup: 11.102 s
+  median sign_s: 11.847 s
+  p90 sign_s (nearest rank, 27th of 30): 13.080 s
+  min / max sign_s: 11.061 / 14.347 s
+  signatures matching the vectors byte for byte: 10 of 10
+Ledger Flex: 30 signatures, messages 130..159
+  key setup: 11.385 s
+  median sign_s: 12.118 s
+  p90 sign_s (nearest rank, 27th of 30): 13.357 s
+  min / max sign_s: 11.334 / 14.634 s
+  signatures matching the vectors byte for byte: 10 of 10
+Flex signatures identical to the Nano S Plus's: True
+Keystone 3 (ForgeBox): 3 runs of one fixed message
+  key setup (median): 3.336 s
+  signing (median): 3.557 s
+  verify (median): 19.52 ms
+  largest spread across the runs: 0.31 ms
+  signature / public key bytes: [7812] / [40]
+  runs matching the reference key and signature: 3 of 3
+  the message's randomizer tries: 793, counter tries per layer: [1005, 7489, 5569] (14,063 in all)

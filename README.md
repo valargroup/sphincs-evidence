@@ -19,6 +19,7 @@ Measurements behind the parameter and hash choices of the post-quantum transpare
 | [two-profiles](two-profiles/) | Which layout holds 160 bits for a pruned regular-wallet signer and an unpruned custody signer under 8,500 bytes and 25 s signing? | Model only (FORS model and anchored Ledger timing) | Partial: no device run; pruning is not implemented in the firmware |
 | [fors-reuse-model](fors-reuse-model/) | FORS security after a key signs 2^24 or 2^28 messages | Model | Partial: the 99% floors (136.07, 133.10 bits) are copied from Slack, their script was not found |
 | [attacker-models](attacker-models/) | How likely is one key to be forged in a year, at 160-bit hashes and each profile's lifetime? | Computed from stated budgets and the FORS reuse model | Complete |
+| [bonsai-hardware-wallets](bonsai-hardware-wallets/) | How long does the current Bonsai signer take to set up a regular key and sign on hardware wallets? | Ledger Nano S Plus, Ledger Flex, Keystone 3 (ForgeBox) | Complete; Keystone is one message, three runs |
 
 ## Conventions
 
