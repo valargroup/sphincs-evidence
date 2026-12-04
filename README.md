@@ -17,9 +17,12 @@ Measurements behind the parameter and hash choices of the post-quantum transpare
 | [ethereum-key-usage](ethereum-key-usage/) | How many times do Ethereum sending keys sign? | Ethereum mainnet, AWS public dataset | Complete; full top-sender ranking pinned by hash, not committed |
 | [fors-sizing](fors-sizing/) | Why 16 FORS trees of height 9, and which layouts meet the setup, signing and security limits? | Model fitted to Ledger Nano S Plus runs | Partial: the 18 calibration medians are not traced to their individual runs |
 | [two-profiles](two-profiles/) | Which layout holds 160 bits for a pruned regular-wallet signer and an unpruned custody signer under 8,500 bytes and 25 s signing? | Model only (FORS model and anchored Ledger timing) | Partial: no device run; pruning is not implemented in the firmware |
-| [fors-reuse-model](fors-reuse-model/) | FORS security after a key signs 2^24 or 2^28 messages | Model | Partial: the 99% floors (136.07, 133.10 bits) are copied from Slack, their script was not found |
+| [fors-reuse-model](fors-reuse-model/) | FORS security after a key signs 2^24 or 2^28 messages | Model | Partial: the 99% floors (136.07, 133.10 bits) are copied from an internal post, their script was not found |
 | [attacker-models](attacker-models/) | How likely is one key to be forged in a year, at 160-bit hashes and each profile's lifetime? | Computed from stated budgets and the FORS reuse model | Complete |
 | [bonsai-hardware-wallets](bonsai-hardware-wallets/) | How long does the current Bonsai signer take to set up a regular key and sign on hardware wallets? | Ledger Nano S Plus, Ledger Flex, Keystone 3 (ForgeBox) | Complete; Keystone is one message, three runs |
+| [bonsai-model](bonsai-model/) | Which ZIP figures are modeled (lifetimes, security of real keys, Ledger timing model, verifier work), and how do they reproduce? | Model only, snapshot of the explainer's code | Complete for the model; the x86-64 per-key constants and the width-16 verifier ratio have no raw data |
+| [site-benchmarks](site-benchmarks/) | The runs the Bonsai site serves: the proposal on a Ledger and x86-64, SLH-DSA and leanSPHINCS on x86-64, leanSPHINCS on a Ledger | Ledger Nano S Plus, x86-64 without SHA-NI | Complete, except the iPhone 16e column, which is a summary only |
+| [ledger-lean192](ledger-lean192/) | How long does leanSPHINCS adapted to 192-bit values take to sign on a hardware wallet? | Ledger Nano S Plus | Partial: three signatures, app commit inferred |
 
 ## Conventions
 

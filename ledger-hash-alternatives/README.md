@@ -38,7 +38,7 @@ Limits:
 
 Commit `76f134c` is on `valargroup/ledger-pq-bench` through branch `roman/mac/codex/b160-combined`. Commit `9487e72` is on the pushed branch above. The README at the next commit on that branch (`c1e3fab`) states that SHAKE-128f was measured with the `9487e72` build, which was the last one with the SHAKE parameter sets. The SHA2-128f row's build is inferred from timing (the run directly before the SHAKE run).
 
-The SHAKE comparison was also posted to Slack as prose ([thread](https://zcashzcaloors.slack.com/archives/C0CCHTDDM27/p1795813178548659)); the raw numbers above come from the CSVs, not from that post.
+The SHAKE comparison was also posted internally as prose; the raw numbers above come from the CSVs, not from that post.
 
 ## Rerun
 

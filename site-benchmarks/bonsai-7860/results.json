@@ -1,0 +1,75 @@
+{
+  "source": "9458f2141fbdc5d24b4e9a4176b19fbad6adae25",
+  "control_source": "e83a656d9b178565f4c3f198b5cc25f66cdb203e",
+  "cpu": "DO-Premium-Intel, Linux x86_64 KVM, no SHA-NI; affinity 4\u20137 of eight vCPUs",
+  "custody_order": [
+    "candidate-a",
+    "control-a",
+    "control-b",
+    "candidate-b",
+    "candidate-c",
+    "control-c"
+  ],
+  "firmware_application_hash": "a3746593ab5810418d4bed620473bd83a0674d3f58a11fe2ce68333d7e6195fe",
+  "custody_executable_sha256": "7a4c51e0aeaca5ceb4c49646a27de5bc80d63766f1153ae9970daf63bfcfbe5d",
+  "custody_compiler": "rust:1.87.0-bookworm linux/amd64 release",
+  "physical_ledger": {
+    "device": "Nano S Plus via USB",
+    "mode": "one fresh key, empty companion cache initially and reused across messages 130\u2013159",
+    "setup_s": 20.326222,
+    "sign": {
+      "n": 30,
+      "mean_s": 22.3013257,
+      "median_s": 22.241194999999998,
+      "p90_s": 23.957255,
+      "min_s": 15.758473,
+      "max_s": 26.208205
+    },
+    "over_25s": 1
+  },
+  "candidate": {
+    "signature_bytes": 7860,
+    "setup_seconds": [
+      3.116904,
+      3.134631,
+      3.137836
+    ],
+    "median_setup_s": 3.134631,
+    "sign": {
+      "n": 90,
+      "mean_s": 0.1301309,
+      "median_s": 0.129357,
+      "p90_s": 0.142661,
+      "min_s": 0.106673,
+      "max_s": 0.150831
+    }
+  },
+  "control": {
+    "signature_bytes": 8100,
+    "setup_seconds": [
+      3.229103,
+      3.135964,
+      3.176326
+    ],
+    "median_setup_s": 3.176326,
+    "sign": {
+      "n": 90,
+      "mean_s": 0.08609434444444444,
+      "median_s": 0.0837185,
+      "p90_s": 0.099281,
+      "min_s": 0.062719,
+      "max_s": 0.117737
+    }
+  },
+  "interrupted_ledger_run": {
+    "file": "ledger-usb-interrupted.csv",
+    "completed": 11,
+    "reason": "USB disconnected during message 141",
+    "included_in_p90": false
+  },
+  "security_model": {
+    "regular_log2_signatures_at_160_fors_bits": 21.4783144,
+    "custody_log2_signatures_at_160_fors_bits": 28.7841749,
+    "verifier_work_ratio": 0.86993036
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "machine": "DO-Premium-Intel, Linux x86_64 KVM, no SHA-NI; container pinned to vCPUs 4-7 of eight",
+  "toolchain": "rust:1.87.0-bookworm linux/amd64, release",
+  "slh_dsa_source": "valargroup/signatures 8a3d495 (slh-dsa 0.0.3 with PK.Seed state caching)",
+  "control_source": "valargroup/pq-transparent-hash-scheme 9458f21, examples/custody_timing.rs",
+  "sets": {
+    "SLH-DSA-SHA2-128f": {
+      "sign": {
+        "n": 90,
+        "median_ms": 46.58,
+        "p90_ms": 46.9,
+        "max_ms": 49.33
+      },
+      "keygen_s": [
+        0.002026,
+        0.001986,
+        0.002009
+      ],
+      "signature_bytes": 17088
+    },
+    "SLH-DSA-SHA2-128s": {
+      "sign": {
+        "n": 90,
+        "median_ms": 959.58,
+        "p90_ms": 973.81,
+        "max_ms": 993.84
+      },
+      "keygen_s": [
+        0.128034,
+        0.116236,
+        0.126956
+      ],
+      "signature_bytes": 7856
+    },
+    "SLH-DSA-SHA2-192f": {
+      "sign": {
+        "n": 90,
+        "median_ms": 75.88,
+        "p90_ms": 76.47,
+        "max_ms": 96.79
+      },
+      "keygen_s": [
+        0.002887,
+        0.002898,
+        0.002771
+      ],
+      "signature_bytes": 35664
+    },
+    "SLH-DSA-SHA2-192s": {
+      "sign": {
+        "n": 90,
+        "median_ms": 1687.73,
+        "p90_ms": 1734.51,
+        "max_ms": 1823.17
+      },
+      "keygen_s": [
+        0.181748,
+        0.18464,
+        0.183228
+      ],
+      "signature_bytes": 16224
+    }
+  },
+  "control": {
+    "sign": {
+      "n": 90,
+      "median_ms": 137.95,
+      "p90_ms": 151.16,
+      "max_ms": 158.6
+    },
+    "setup_s": [
+      3.048554,
+      3.563674,
+      3.150659
+    ],
+    "published_p90_ms": 142.66
+  }
+}
