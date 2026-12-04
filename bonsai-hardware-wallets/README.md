@@ -18,9 +18,9 @@ Every value is copied from `summary.txt`. The Keystone figures are medians of th
 
 The Ledger and Keystone figures time different things. The Ledger runner times each signature from request to last USB response, host work included. The Keystone bench times only the signer on the device, so a real signing flow there also pays for QR transfer and the review screens.
 
-All 60 Ledger signatures verified outside the timer. On both Ledgers the first ten match the checked-in vectors byte for byte, and the Flex's 30 signatures are byte for byte the Nano S Plus's. Every Keystone run printed `PQCHECK ... pk=ok sig=ok`, meaning its public key and signature match the reference signer's for the bench seeds. `summarize.py` checks all of this.
+The runner verified each of the 60 Ledger signatures outside the timer before writing its row. On both Ledgers the first ten match the checked-in vectors byte for byte, and the Flex's 30 signatures are byte for byte the Nano S Plus's. Every Keystone run printed `PQCHECK ... pk=ok sig=ok`, meaning its public key and signature match the reference signer's for the bench seeds. `summarize.py` repeats the hash comparisons and reads the Keystone checks, and it stops if any of them fails.
 
-The Keystone message needs 793 randomizer tries and 14,063 counter tries. A regular signature averages about 512 and 3 × 4,141 ([Bonsai measurements](https://github.com/valargroup/bonsai/blob/7b9046eb156ed2ccf072e8a010540f5512d42953/docs/measurements.md#why-this-layout)), so this message is a little slower than a typical one.
+The Keystone message needed 793 randomizer tries and 14,063 counter tries. Bonsai's parameters give expected averages of about 512 and 3 × 4,141, a modeled figure ([Bonsai measurements](https://github.com/valargroup/bonsai/blob/7b9046eb156ed2ccf072e8a010540f5512d42953/docs/measurements.md#why-this-layout)), so this message needs more search than a typical one.
 
 ## Profile
 
@@ -41,9 +41,9 @@ Bonsai (ZPQ-SHA2-160) with a regular key: 7,812-byte signatures and 40-byte publ
 | valargroup/bonsai, branch `adam/keystone-sha512-asm` | `db950b52933c726dc52ad6c4ae324eba922e8c7d` | The Keystone signer, with features `sign`, `trace` and `sha512-m4-asm` |
 | valargroup/keystone3-firmware, branch `adam/pq-bonsai-bench` | `66a7519688705af6ff8fa066d5c20333e35f7fc0` | The Keystone firmware and its PQ bench (`rust/apps/pq_bench`, described in `docs/PQ_BENCH.md`) |
 
-The Flex ran OS 1.6.1 with an app built against Ledger's C SDK release v26.6.5, hash `24df0550e274097f279097caf31a42aaa3b948950b3e25f23c7838c8dc0efb27`. The Nano S Plus ran OS 1.7.0 with an app built in the image `ledger/build.sh` pins, hash `63b81177e38d2d8779054533ec7921b01f44e7faa669acd10f1e4b0569d1d64a`. Both apps were built from an earlier local commit of the same signer, and the commit above builds the same two hashes.
+The Flex ran OS 1.6.1 with an app built against Ledger's C SDK release v26.6.5, hash `24df0550e274097f279097caf31a42aaa3b948950b3e25f23c7838c8dc0efb27`. The Nano S Plus ran OS 1.7.0 with an app built in the image `ledger/build.sh` pins, hash `63b81177e38d2d8779054533ec7921b01f44e7faa669acd10f1e4b0569d1d64a`. Both measured apps were built from `ad4076999b687d65e062b167621ff4e68efd49fd`, a local commit that was never pushed. The commit above carries the same signer, and building it gives the same two hashes.
 
-The ForgeBox is Keystone 3 hardware: an MH1903 Cortex-M4 at 204 MHz that runs code from QSPI flash through a 32 KB cache. It ran a debug image with SHA-256 `03b8d50a0c3ed143a10ecd9ec7026bc01f1f153aa6a60bf9f1374ae5b7184284`, built from the firmware commit above plus two build-only patches. `NeedUpdateBoot` returns false, and `tools/check_mpu_sandbox_elf.py` gains `from __future__ import annotations` for the builder image's Python 3.8. Neither touches the bench or Bonsai.
+The ForgeBox is Keystone 3 hardware: an MH1903 Cortex-M4 at 204 MHz that runs code from QSPI flash through a 32 KB cache. It ran a debug image with SHA-256 `03b8d50a0c3ed143a10ecd9ec7026bc01f1f153aa6a60bf9f1374ae5b7184284`. That image was built from `9394426` with the Bonsai pin moved to `db950b5`, a change committed right after the run as the firmware commit above, plus two build-only patches. `NeedUpdateBoot` returns false, and `tools/check_mpu_sandbox_elf.py` gains `from __future__ import annotations` for the builder image's Python 3.8. Neither touches the bench or Bonsai.
 
 ## Rerun
 
@@ -78,5 +78,5 @@ On the export named under Files, this prints `keystone-pq-lines.txt` byte for by
 - One device of each model and one key on each.
 - The Ledger runs sign 30 messages in order. A p90 from 30 samples has limited tail precision.
 - The Keystone runs repeat one message, so they give no spread across messages. The three runs agree within 0.31 ms.
-- The Keystone bench builds Bonsai with `trace`, which counts every hash call and reads the clock at each phase. Production builds of the firmware don't include the bench.
+- The Keystone bench builds Bonsai with `trace`, which counts every F, T, digit hash and message digest and reads the clock at each phase. It doesn't count the randomizer's HMAC, though the timings include it. Production builds of the firmware don't include the bench.
 - Ledger's SDK builds the Nano S Plus, Flex and Stax for the same ST33K1M5 secure element ([`target/stax/include/bolos_target.h`](https://github.com/LedgerHQ/ledger-secure-sdk/blob/76e987b25b48b3642e79f3ddc0c65aded41c8ad2/target/stax/include/bolos_target.h)). The Stax wasn't measured. The Nano X has an older ST33 chip and wasn't measured either.
