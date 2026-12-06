@@ -23,6 +23,8 @@ Measurements behind the parameter and hash choices of the post-quantum transpare
 | [bonsai-model](bonsai-model/) | Which ZIP figures are modeled (lifetimes, security of real keys, Ledger timing model, verifier work), and how do they reproduce? | Model only, snapshot of the explainer's code | Complete for the model; the x86-64 per-key constants and the width-16 verifier ratio have no raw data |
 | [site-benchmarks](site-benchmarks/) | The runs the Bonsai site serves: the proposal on a Ledger and x86-64, SLH-DSA and leanSPHINCS on x86-64, leanSPHINCS on a Ledger | Ledger Nano S Plus, x86-64 without SHA-NI | Complete, except the iPhone 16e column, which is a summary only |
 | [ledger-lean192](ledger-lean192/) | How long does leanSPHINCS adapted to 192-bit values take to sign on a hardware wallet? | Ledger Nano S Plus | Partial: three signatures, app commit inferred |
+| [bonsai-search-blake2](bonsai-search-blake2/) | Is the chosen layout still first in the layout search at 15 s limits with the BLAKE2 signer's costs? | Model fitted to one Ledger Nano S Plus run | Complete for the model; it is not first, a 7,612-byte layout is. The server costs and wide-hash weight are not remeasured |
+| [bonsai-laptop-timing](bonsai-laptop-timing/) | How long do key setup, signing and verification take with the reference implementation on a laptop? | Apple M4 Max | Complete; one machine, three runs |
 
 ## Conventions
 
