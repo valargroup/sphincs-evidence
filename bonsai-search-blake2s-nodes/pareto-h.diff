@@ -1,0 +1,30 @@
+--- site/lab/pareto.js	2026-12-06 21:41:28
++++ site/lab/pareto-h.js	2026-12-06 21:42:36
+@@ -209,18 +209,20 @@
+ 
+ // Verifier work in hash blocks: a chain step is one short-hash block, so each
+ // layer adds 7 × chains − digit sum + 1 blocks; FORS leaves are short-hash
+-// blocks too; tree nodes, roots and chain-endpoint compression use the wide
+-// hash. The names and the 17 bytes of padding date from the SHA-256 and
+-// SHA-512 version. BLAKE2s and BLAKE2b have the same block sizes, and for the
+-// pick the counts are the same.
++// blocks too, and so is every binary parent in the FORS trees and the XMSS
++// trees (H, one BLAKE2s compression each, since valargroup/bonsai PR 40).
++// Only the compression of the FORS roots and of each layer's chain ends uses
++// the wide hash. The names and the 17 bytes of padding date from the SHA-256
++// and SHA-512 version.
+ export function verifierBlocks(l, m) {
+   const { hashBytes: n, width } = scheme;
+   const chains = chainsOf(l);
+-  const sha256 = l.trees + l.layers.length * (chains * (width - 1) - l.digitSum + 1);
+-  const sha512 =
++  const sha256 =
++    l.trees + l.layers.length * (chains * (width - 1) - l.digitSum + 1) +
+     l.trees * l.height +
++    sum(l.layers);
++  const sha512 =
+     Math.ceil((n * l.trees + 17) / 128) +
+-    sum(l.layers) +
+     l.layers.length * Math.ceil((n * chains + 17) / 128);
+   return sha256 + m.sha512Weight * sha512;
+ }

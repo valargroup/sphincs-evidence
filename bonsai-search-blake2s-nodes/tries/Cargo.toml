@@ -1,0 +1,13 @@
+[package]
+name = "tries"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+zpq-blake2-160 = { git = "https://github.com/valargroup/bonsai", rev = "55798ebb147b4293c4d7708e15b458645a407941", features = ["trace"] }
+
+[profile.release]
+opt-level = 3
+
+[workspace]

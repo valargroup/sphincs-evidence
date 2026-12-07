@@ -1,0 +1,13 @@
+# Apple M4 Max, Mac16,6, rustc 1.98.1 (48a229cea 2026-09-01)
+# run 1
+threads available: 16
+regular: setup 0.022 s; sign median 15.78 ms, p90 16.31 ms, min 14.36, max 16.76 (n=30); verify 62.9 us each (1200 verifications, one thread)
+high-volume: setup 0.201 s; sign median 25.36 ms, p90 26.13 ms, min 24.74, max 26.98 (n=30); verify 62.6 us each (1200 verifications, one thread)
+# run 2
+threads available: 16
+regular: setup 0.020 s; sign median 15.51 ms, p90 16.02 ms, min 14.36, max 16.82 (n=30); verify 61.5 us each (1200 verifications, one thread)
+high-volume: setup 0.195 s; sign median 25.29 ms, p90 26.18 ms, min 24.80, max 27.05 (n=30); verify 62.9 us each (1200 verifications, one thread)
+# run 3
+threads available: 16
+regular: setup 0.019 s; sign median 15.82 ms, p90 16.52 ms, min 15.01, max 16.79 (n=30); verify 62.9 us each (1200 verifications, one thread)
+high-volume: setup 0.203 s; sign median 25.20 ms, p90 25.93 ms, min 23.95, max 26.22 (n=30); verify 61.3 us each (1200 verifications, one thread)

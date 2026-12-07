@@ -1,0 +1,198 @@
+measured run (bonsai 55798eb, BLAKE2s parents): setup median 9.561729 s; signing mean 8.527, median 8.380, p90 9.4647 s
+default model for the chosen setting: setup 21.206 s, p90 24.792 s -> factors setup a=0.4509, signing b=0.3818
+regression (10 signatures): intercept 7.2922 ± 0.0068 s, per randomizer try 0.5876 ± 0.0055 ms, per counter try 0.06652 ± 0.00039 ms, residual rms 9.3 ms
+hash counts: setup F 217088, H 518, T blocks 4608; signing F 146281, H 18670, T blocks 2307
+hash-count solve with H priced as F: per short call 44.73 µs, per BLAKE2b block -37.20 µs
+intercept split: lower layers 4.7809 s (half the setup time), leaving 2.5113 s for FORS (18432 leaves) and the fixed cost
+A scale-only: {"fixed":0.25197,"forsLeaf":0.21379,"otsKey":16.111,"grindTry":0.43521,"counterTry":0.038177,"anchorP90":7.5132,"regP90Max":15,"regSetupMax":12.7}
+B per-phase: {"fixed":0.038802,"forsLeaf":0.13414,"otsKey":19.028,"grindTry":0.58758,"counterTry":0.066521,"regP90Max":15,"regSetupMax":15,"anchorP90":7.9694}
+C per-phase, fixed cost as scale-only: {"fixed":0.25197,"forsLeaf":0.12258,"otsKey":19.028,"grindTry":0.58758,"counterTry":0.066521,"regP90Max":15,"regSetupMax":15,"anchorP90":8.0879}
+
+=== S0 search defaults (30 s / 25 s, SHA-2 fit) | verifier count unpatched ===  (4.3 s)
+settings searched 610972180; pass 38592; layouts 291; frontier layouts 23 (2719 settings), 7792 to 8496 B
+funnel left: bytes 223580240, digest 223580240, regSetup 223580240, custSetup 222072760, regP90 79700389, custP90 79700389, regBits 418553, custBits 38592
+chosen setting g0 s232: passes true; modelled setup 21.206 s, p90 24.792 s (mean 23.411); weighted blocks 849.4; on frontier true; failing: none
+  parts s: fixed 0.660, fors 10.322, lower 10.603, grinding 0.584, counter 1.242; high-volume setup 3.23 s, p90 0.157 s; reg 2^21.48, high-volume 2^28.78
+chosen layout: rank 1 of 23 at 2:1 (rank 1 with its own best setting as reference); its best setting g0 s232: p90 24.79 s, work +0.00%, cost +0.00% against g0 s232
+0 frontier layouts cost less at 2:1 than the chosen setting as specified. Top of the ranking:
+  16,8,8 18×10 q1,1 c53        7812 B  g0 s232  blocks 849.4  p90 24.79 s  reg 2^21.48  high-volume 2^28.78  bytes +0.00% work +0.00%  cost +0.00%
+  16,7,8 18×10 q0,1 c53        7792 B  g2 s227  blocks 862.7  p90 24.92 s  reg 2^21.64  high-volume 2^28.20  bytes -0.26% work +1.57%  cost +0.53%
+  16,8,8 20×9 q0,1 c53         7852 B  g1 s230  blocks 859.1  p90 24.88 s  reg 2^21.61  high-volume 2^28.06  bytes +0.51% work +1.14%  cost +1.08%
+  16,7,7 19×10 q0,1 c53        7992 B  g0 s236  blocks 853.7  p90 24.33 s  reg 2^21.43  high-volume 2^28.21  bytes +2.30% work +0.51%  cost +2.56%
+  16,7,8 21×9 q0,1 c53         8032 B  g0 s238  blocks 849.7  p90 24.19 s  reg 2^21.47  high-volume 2^28.17  bytes +2.82% work +0.04%  cost +2.83%
+  rate 1:1 winner 16,8,8 18×10 q1,1 c53 (7812 B, cost +0.00%); chosen layout rank 1
+  rate 2:1 winner 16,8,8 18×10 q1,1 c53 (7812 B, cost +0.00%); chosen layout rank 1
+  rate 4:1 winner 16,8,8 18×10 q1,1 c53 (7812 B, cost +0.00%); chosen layout rank 1
+  rate 10:1 winner 16,7,8 18×10 q0,1 c53 (7792 B, cost -0.10%); chosen layout rank 2
+
+=== S0 search defaults (30 s / 25 s, SHA-2 fit) | verifier count patched ===  (4.2 s)
+settings searched 610972180; pass 38592; layouts 291; frontier layouts 23 (2754 settings), 7792 to 8496 B
+funnel left: bytes 223580240, digest 223580240, regSetup 223580240, custSetup 222072760, regP90 79700389, custP90 79700389, regBits 418553, custBits 38592
+chosen setting g0 s232: passes true; modelled setup 21.206 s, p90 24.792 s (mean 23.411); weighted blocks 701.0; on frontier true; failing: none
+  parts s: fixed 0.660, fors 10.322, lower 10.603, grinding 0.584, counter 1.242; high-volume setup 3.23 s, p90 0.157 s; reg 2^21.48, high-volume 2^28.78
+chosen layout: rank 1 of 23 at 2:1 (rank 1 with its own best setting as reference); its best setting g0 s232: p90 24.79 s, work +0.00%, cost +0.00% against g0 s232
+0 frontier layouts cost less at 2:1 than the chosen setting as specified. Top of the ranking:
+  16,8,8 18×10 q1,1 c53        7812 B  g0 s232  blocks 701.0  p90 24.79 s  reg 2^21.48  high-volume 2^28.78  bytes +0.00% work +0.00%  cost +0.00%
+  16,7,8 18×10 q0,1 c53        7792 B  g2 s227  blocks 715.0  p90 24.92 s  reg 2^21.64  high-volume 2^28.20  bytes -0.26% work +2.00%  cost +0.74%
+  16,8,8 20×9 q0,1 c53         7852 B  g1 s230  blocks 710.7  p90 24.88 s  reg 2^21.61  high-volume 2^28.06  bytes +0.51% work +1.38%  cost +1.20%
+  16,7,7 19×10 q0,1 c53        7992 B  g0 s236  blocks 699.7  p90 24.33 s  reg 2^21.43  high-volume 2^28.21  bytes +2.30% work -0.19%  cost +2.21%
+  16,7,8 21×9 q0,1 c53         8032 B  g0 s238  blocks 695.7  p90 24.19 s  reg 2^21.47  high-volume 2^28.17  bytes +2.82% work -0.76%  cost +2.44%
+  rate 1:1 winner 16,8,8 18×10 q1,1 c53 (7812 B, cost +0.00%); chosen layout rank 1
+  rate 2:1 winner 16,8,8 18×10 q1,1 c53 (7812 B, cost +0.00%); chosen layout rank 1
+  rate 4:1 winner 16,8,8 18×10 q1,1 c53 (7812 B, cost +0.00%); chosen layout rank 1
+  rate 10:1 winner 16,7,8 18×10 q0,1 c53 (7792 B, cost -0.06%); chosen layout rank 2
+
+=== A scale-only, 15 s / 15 s | verifier count patched ===  (70.5 s)
+settings searched 610972180; pass 284779; layouts 1643; frontier layouts 66 (7921 settings), 7492 to 8496 B
+funnel left: bytes 223580240, digest 223580240, regSetup 223580240, custSetup 222072760, regP90 123529283, custP90 123529283, regBits 2402486, custBits 284779
+chosen setting g0 s232: passes true; modelled setup 9.562 s, p90 9.465 s (mean 8.938); weighted blocks 701.0; on frontier true; failing: none
+  parts s: fixed 0.252, fors 3.941, lower 4.048, grinding 0.223, counter 0.474; high-volume setup 3.23 s, p90 0.157 s; reg 2^21.48, high-volume 2^28.78
+chosen layout: rank 8 of 66 at 2:1 (rank 8 with its own best setting as reference); its best setting g0 s242: p90 14.25 s, work -4.28%, cost -2.14% against g0 s232
+15 frontier layouts cost less at 2:1 than the chosen setting as specified. Top of the ranking:
+  16,9,9 15×11 q1,2 c53        7492 B  g0 s234  blocks 679.0  p90 14.98 s  reg 2^21.12  high-volume 2^28.34  bytes -4.10% work -3.14%  cost -5.67%
+  16,8,9 17×10 q0,2 c53        7612 B  g1 s240  blocks 667.0  p90 14.67 s  reg 2^21.26  high-volume 2^28.11  bytes -2.56% work -4.85%  cost -4.99%
+  16,8,9 17×10 q0,1 c53        7612 B  g1 s238  blocks 673.0  p90 14.96 s  reg 2^22.05  high-volume 2^28.11  bytes -2.56% work -3.99%  cost -4.56%
+  16,7,8 16×11 q0,1 c53        7672 B  g1 s239  blocks 673.0  p90 14.74 s  reg 2^21.68  high-volume 2^28.09  bytes -1.79% work -3.99%  cost -3.79%
+  16,9,9 19×9 q1,1 c53         7692 B  g1 s239  blocks 675.7  p90 14.38 s  reg 2^21.53  high-volume 2^28.39  bytes -1.54% work -3.61%  cost -3.34%
+  16,7,8 16×11 c53             7672 B  g1 s235  blocks 685.0  p90 14.88 s  reg 2^22.50  high-volume 2^28.09  bytes -1.79% work -2.28%  cost -2.93%
+  16,7,8 18×10 q0,1 c53        7792 B  g2 s242  blocks 670.0  p90 14.77 s  reg 2^21.64  high-volume 2^28.20  bytes -0.26% work -4.42%  cost -2.47%
+  16,8,8 18×10 q1,1 c53        7812 B  g0 s242  blocks 671.0  p90 14.25 s  reg 2^21.48  high-volume 2^28.78  bytes +0.00% work -4.28%  cost -2.14%
+  rate 1:1 winner 16,8,9 17×10 q0,2 c53 (7612 B, cost -7.41%); chosen layout rank 8
+  rate 2:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -5.67%); chosen layout rank 8
+  rate 4:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -4.88%); chosen layout rank 9
+  rate 10:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -4.41%); chosen layout rank 10
+
+=== B per-phase, 15 s / 15 s | verifier count patched ===  (76.7 s)
+settings searched 610972180; pass 277836; layouts 1819; frontier layouts 74 (7975 settings), 7492 to 8496 B
+funnel left: bytes 223580240, digest 223580240, regSetup 223580240, custSetup 222072760, regP90 112580277, custP90 112580277, regBits 2454594, custBits 277836
+chosen setting g0 s232: passes true; modelled setup 9.562 s, p90 9.450 s (mean 8.419); weighted blocks 701.0; on frontier true; failing: none
+  parts s: fixed 0.039, fors 2.472, lower 4.781, grinding 0.301, counter 0.826; high-volume setup 3.23 s, p90 0.139 s; reg 2^21.48, high-volume 2^28.78
+chosen layout: rank 9 of 74 at 2:1 (rank 9 with its own best setting as reference); its best setting g0 s239: p90 13.30 s, work -3.00%, cost -1.50% against g0 s232
+18 frontier layouts cost less at 2:1 than the chosen setting as specified. Top of the ranking:
+  16,9,9 15×11 q1,2 c53        7492 B  g0 s234  blocks 679.0  p90 14.79 s  reg 2^21.12  high-volume 2^28.34  bytes -4.10% work -3.14%  cost -5.67%
+  16,8,8 14×12 q1,1 c53        7492 B  g1 s230  blocks 691.0  p90 14.95 s  reg 2^21.27  high-volume 2^28.08  bytes -4.10% work -1.43%  cost -4.81%
+  16,8,9 17×10 q0,2 c53        7612 B  g1 s237  blocks 676.0  p90 14.54 s  reg 2^21.26  high-volume 2^28.11  bytes -2.56% work -3.57%  cost -4.34%
+  16,9,9 15×11 q1,1 c53        7492 B  g0 s226  blocks 703.0  p90 14.98 s  reg 2^21.88  high-volume 2^28.34  bytes -4.10% work +0.29%  cost -3.95%
+  16,8,9 17×10 q0,1 c53        7612 B  g1 s234  blocks 685.0  p90 14.70 s  reg 2^22.05  high-volume 2^28.11  bytes -2.56% work -2.28%  cost -3.70%
+  16,7,8 16×11 q0,1 c53        7672 B  g1 s238  blocks 676.0  p90 14.28 s  reg 2^21.68  high-volume 2^28.09  bytes -1.79% work -3.57%  cost -3.58%
+  16,7,8 16×11 c53             7672 B  g1 s236  blocks 682.0  p90 14.94 s  reg 2^22.50  high-volume 2^28.09  bytes -1.79% work -2.71%  cost -3.15%
+  16,7,8 18×10 c53             7792 B  g2 s238  blocks 682.0  p90 14.75 s  reg 2^22.48  high-volume 2^28.20  bytes -0.26% work -2.71%  cost -1.61%
+  16,8,8 18×10 q1,1 c53        7812 B  g0 s239  blocks 680.0  p90 13.30 s  reg 2^21.48  high-volume 2^28.78  bytes +0.00% work -3.00%  cost -1.50%
+  rate 1:1 winner 17,9 25×10 c53 (8168 B, cost -7.27%); chosen layout rank 10
+  rate 2:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -5.67%); chosen layout rank 9
+  rate 4:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -4.88%); chosen layout rank 11
+  rate 10:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -4.41%); chosen layout rank 12
+
+=== C per-phase, fixed cost as scale-only, 15 s / 15 s | verifier count patched ===  (88.4 s)
+settings searched 610972180; pass 292635; layouts 1913; frontier layouts 72 (7821 settings), 7492 to 8496 B
+funnel left: bytes 223580240, digest 223580240, regSetup 223580240, custSetup 222072760, regP90 112188965, custP90 112188965, regBits 2546217, custBits 292635
+chosen setting g0 s232: passes true; modelled setup 9.562 s, p90 9.450 s (mean 8.419); weighted blocks 701.0; on frontier true; failing: none
+  parts s: fixed 0.252, fors 2.259, lower 4.781, grinding 0.301, counter 0.826; high-volume setup 3.23 s, p90 0.137 s; reg 2^21.48, high-volume 2^28.78
+chosen layout: rank 10 of 72 at 2:1 (rank 10 with its own best setting as reference); its best setting g0 s239: p90 13.30 s, work -3.00%, cost -1.50% against g0 s232
+18 frontier layouts cost less at 2:1 than the chosen setting as specified. Top of the ranking:
+  16,9,9 15×11 q1,2 c53        7492 B  g0 s234  blocks 679.0  p90 14.65 s  reg 2^21.12  high-volume 2^28.34  bytes -4.10% work -3.14%  cost -5.67%
+  16,8,8 14×12 q1,1 c53        7492 B  g1 s232  blocks 685.0  p90 14.91 s  reg 2^21.27  high-volume 2^28.08  bytes -4.10% work -2.28%  cost -5.24%
+  16,8,9 17×10 q0,2 c53        7612 B  g1 s237  blocks 676.0  p90 14.55 s  reg 2^21.26  high-volume 2^28.11  bytes -2.56% work -3.57%  cost -4.34%
+  16,9,9 15×11 q1,1 c53        7492 B  g0 s227  blocks 700.0  p90 14.93 s  reg 2^21.88  high-volume 2^28.34  bytes -4.10% work -0.14%  cost -4.17%
+  16,8,9 17×10 q0,1 c53        7612 B  g1 s234  blocks 685.0  p90 14.72 s  reg 2^22.05  high-volume 2^28.11  bytes -2.56% work -2.28%  cost -3.70%
+  16,7,8 16×11 q0,1 c53        7672 B  g1 s238  blocks 676.0  p90 14.11 s  reg 2^21.68  high-volume 2^28.09  bytes -1.79% work -3.57%  cost -3.58%
+  16,7,8 16×11 c53             7672 B  g1 s236  blocks 682.0  p90 14.78 s  reg 2^22.50  high-volume 2^28.09  bytes -1.79% work -2.71%  cost -3.15%
+  15,8,8 16×11 c53             7672 B  g1 s229  blocks 703.0  p90 14.90 s  reg 2^23.31  high-volume 2^28.09  bytes -1.79% work +0.29%  cost -1.65%
+  16,7,8 18×10 c53             7792 B  g2 s238  blocks 682.0  p90 14.75 s  reg 2^22.48  high-volume 2^28.20  bytes -0.26% work -2.71%  cost -1.61%
+  16,8,8 18×10 q1,1 c53        7812 B  g0 s239  blocks 680.0  p90 13.30 s  reg 2^21.48  high-volume 2^28.78  bytes +0.00% work -3.00%  cost -1.50%
+  rate 1:1 winner 17,9 25×10 c53 (8168 B, cost -7.27%); chosen layout rank 11
+  rate 2:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -5.67%); chosen layout rank 10
+  rate 4:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -4.88%); chosen layout rank 10
+  rate 10:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -4.41%); chosen layout rank 12
+
+=== A scale-only, 15 s / 15 s | verifier count unpatched ===  (123.7 s)
+settings searched 610972180; pass 284779; layouts 1643; frontier layouts 65 (7726 settings), 7492 to 8496 B
+funnel left: bytes 223580240, digest 223580240, regSetup 223580240, custSetup 222072760, regP90 123529283, custP90 123529283, regBits 2402486, custBits 284779
+chosen setting g0 s232: passes true; modelled setup 9.562 s, p90 9.465 s (mean 8.938); weighted blocks 849.4; on frontier true; failing: none
+  parts s: fixed 0.252, fors 3.941, lower 4.048, grinding 0.223, counter 0.474; high-volume setup 3.23 s, p90 0.157 s; reg 2^21.48, high-volume 2^28.78
+chosen layout: rank 9 of 65 at 2:1 (rank 9 with its own best setting as reference); its best setting g0 s241: p90 13.20 s, work -3.18%, cost -1.59% against g0 s232
+14 frontier layouts cost less at 2:1 than the chosen setting as specified. Top of the ranking:
+  16,9,9 15×11 q1,2 c53        7492 B  g0 s234  blocks 818.3  p90 14.98 s  reg 2^21.12  high-volume 2^28.34  bytes -4.10% work -3.66%  cost -5.93%
+  16,8,9 17×10 q0,2 c53        7612 B  g1 s240  blocks 809.1  p90 14.67 s  reg 2^21.26  high-volume 2^28.11  bytes -2.56% work -4.74%  cost -4.93%
+  16,8,9 17×10 q0,1 c53        7612 B  g1 s238  blocks 815.1  p90 14.96 s  reg 2^22.05  high-volume 2^28.11  bytes -2.56% work -4.04%  cost -4.58%
+  16,7,8 16×11 q0,1 c53        7672 B  g1 s239  blocks 817.9  p90 14.74 s  reg 2^21.68  high-volume 2^28.09  bytes -1.79% work -3.71%  cost -3.65%
+  16,7,8 16×11 c53             7672 B  g1 s235  blocks 829.9  p90 14.88 s  reg 2^22.50  high-volume 2^28.09  bytes -1.79% work -2.30%  cost -2.94%
+  16,9,9 19×9 q1,1 c53         7692 B  g1 s236  blocks 828.2  p90 13.04 s  reg 2^21.53  high-volume 2^28.39  bytes -1.54% work -2.50%  cost -2.78%
+  16,7,8 18×10 q0,1 c53        7792 B  g2 s242  blocks 817.7  p90 14.77 s  reg 2^21.64  high-volume 2^28.20  bytes -0.26% work -3.73%  cost -2.12%
+  16,7,8 18×10 c53             7792 B  g2 s240  blocks 823.7  p90 14.38 s  reg 2^22.48  high-volume 2^28.20  bytes -0.26% work -3.03%  cost -1.77%
+  16,8,8 18×10 q1,1 c53        7812 B  g0 s241  blocks 822.4  p90 13.20 s  reg 2^21.48  high-volume 2^28.78  bytes +0.00% work -3.18%  cost -1.59%
+  rate 1:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -7.76%); chosen layout rank 9
+  rate 2:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -5.93%); chosen layout rank 9
+  rate 4:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -5.01%); chosen layout rank 10
+  rate 10:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -4.46%); chosen layout rank 10
+
+=== B per-phase, 15 s / 15 s | verifier count unpatched ===  (129.0 s)
+settings searched 610972180; pass 277836; layouts 1819; frontier layouts 72 (7671 settings), 7492 to 8496 B
+funnel left: bytes 223580240, digest 223580240, regSetup 223580240, custSetup 222072760, regP90 112580277, custP90 112580277, regBits 2454594, custBits 277836
+chosen setting g0 s232: passes true; modelled setup 9.562 s, p90 9.450 s (mean 8.419); weighted blocks 849.4; on frontier true; failing: none
+  parts s: fixed 0.039, fors 2.472, lower 4.781, grinding 0.301, counter 0.826; high-volume setup 3.23 s, p90 0.139 s; reg 2^21.48, high-volume 2^28.78
+chosen layout: rank 11 of 72 at 2:1 (rank 11 with its own best setting as reference); its best setting g0 s238: p90 12.36 s, work -2.12%, cost -1.06% against g0 s232
+14 frontier layouts cost less at 2:1 than the chosen setting as specified. Top of the ranking:
+  16,9,9 15×11 q1,2 c53        7492 B  g0 s234  blocks 818.3  p90 14.79 s  reg 2^21.12  high-volume 2^28.34  bytes -4.10% work -3.66%  cost -5.93%
+  16,8,8 14×12 q1,1 c53        7492 B  g1 s230  blocks 831.0  p90 14.95 s  reg 2^21.27  high-volume 2^28.08  bytes -4.10% work -2.17%  cost -5.18%
+  16,9,9 15×11 q1,1 c53        7492 B  g0 s226  blocks 842.3  p90 14.98 s  reg 2^21.88  high-volume 2^28.34  bytes -4.10% work -0.84%  cost -4.51%
+  16,8,9 17×10 q0,2 c53        7612 B  g1 s237  blocks 818.1  p90 14.54 s  reg 2^21.26  high-volume 2^28.11  bytes -2.56% work -3.68%  cost -4.40%
+  16,8,9 17×10 q0,1 c53        7612 B  g1 s234  blocks 827.1  p90 14.70 s  reg 2^22.05  high-volume 2^28.11  bytes -2.56% work -2.63%  cost -3.87%
+  16,7,8 16×11 q0,1 c53        7672 B  g1 s238  blocks 820.9  p90 14.28 s  reg 2^21.68  high-volume 2^28.09  bytes -1.79% work -3.36%  cost -3.47%
+  16,7,8 16×11 c53             7672 B  g1 s236  blocks 826.9  p90 14.94 s  reg 2^22.50  high-volume 2^28.09  bytes -1.79% work -2.65%  cost -3.12%
+  15,8,8 16×11 c53             7672 B  g1 s228  blocks 850.9  p90 14.93 s  reg 2^23.31  high-volume 2^28.09  bytes -1.79% work +0.18%  cost -1.70%
+  16,7,8 18×10 c53             7792 B  g2 s238  blocks 829.7  p90 14.75 s  reg 2^22.48  high-volume 2^28.20  bytes -0.26% work -2.32%  cost -1.42%
+  16,7,8 18×10 q0,1 c53        7792 B  g2 s237  blocks 832.7  p90 12.28 s  reg 2^21.64  high-volume 2^28.20  bytes -0.26% work -1.97%  cost -1.24%
+  ...
+  16,8,8 18×10 q1,1 c53        7812 B  g0 s238  blocks 831.4  p90 12.36 s  reg 2^21.48  high-volume 2^28.78  bytes +0.00% work -2.12%  cost -1.06%
+  rate 1:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -7.76%); chosen layout rank 10
+  rate 2:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -5.93%); chosen layout rank 11
+  rate 4:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -5.01%); chosen layout rank 12
+  rate 10:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -4.46%); chosen layout rank 12
+
+=== C per-phase, fixed cost as scale-only, 15 s / 15 s | verifier count unpatched ===  (150.4 s)
+settings searched 610972180; pass 292635; layouts 1913; frontier layouts 73 (7731 settings), 7492 to 8496 B
+funnel left: bytes 223580240, digest 223580240, regSetup 223580240, custSetup 222072760, regP90 112188965, custP90 112188965, regBits 2546217, custBits 292635
+chosen setting g0 s232: passes true; modelled setup 9.562 s, p90 9.450 s (mean 8.419); weighted blocks 849.4; on frontier true; failing: none
+  parts s: fixed 0.252, fors 2.259, lower 4.781, grinding 0.301, counter 0.826; high-volume setup 3.23 s, p90 0.137 s; reg 2^21.48, high-volume 2^28.78
+chosen layout: rank 12 of 73 at 2:1 (rank 11 with its own best setting as reference); its best setting g0 s237: p90 11.59 s, work -1.77%, cost -0.88% against g0 s232
+14 frontier layouts cost less at 2:1 than the chosen setting as specified. Top of the ranking:
+  16,9,9 15×11 q1,2 c53        7492 B  g0 s234  blocks 818.3  p90 14.65 s  reg 2^21.12  high-volume 2^28.34  bytes -4.10% work -3.66%  cost -5.93%
+  16,8,8 14×12 q1,1 c53        7492 B  g1 s232  blocks 825.0  p90 14.91 s  reg 2^21.27  high-volume 2^28.08  bytes -4.10% work -2.87%  cost -5.53%
+  16,9,9 15×11 q1,1 c53        7492 B  g0 s227  blocks 839.3  p90 14.93 s  reg 2^21.88  high-volume 2^28.34  bytes -4.10% work -1.19%  cost -4.69%
+  16,8,9 17×10 q0,2 c53        7612 B  g1 s237  blocks 818.1  p90 14.55 s  reg 2^21.26  high-volume 2^28.11  bytes -2.56% work -3.68%  cost -4.40%
+  16,8,9 17×10 q0,1 c53        7612 B  g1 s234  blocks 827.1  p90 14.72 s  reg 2^22.05  high-volume 2^28.11  bytes -2.56% work -2.63%  cost -3.87%
+  16,7,8 16×11 q0,1 c53        7672 B  g1 s238  blocks 820.9  p90 14.11 s  reg 2^21.68  high-volume 2^28.09  bytes -1.79% work -3.36%  cost -3.47%
+  16,7,8 16×11 c53             7672 B  g1 s236  blocks 826.9  p90 14.78 s  reg 2^22.50  high-volume 2^28.09  bytes -1.79% work -2.65%  cost -3.12%
+  15,8,8 16×11 c53             7672 B  g1 s229  blocks 847.9  p90 14.90 s  reg 2^23.31  high-volume 2^28.09  bytes -1.79% work -0.18%  cost -1.88%
+  16,7,8 18×10 c53             7792 B  g2 s238  blocks 829.7  p90 14.75 s  reg 2^22.48  high-volume 2^28.20  bytes -0.26% work -2.32%  cost -1.42%
+  16,7,8 18×10 q0,1 c53        7792 B  g2 s236  blocks 835.7  p90 11.67 s  reg 2^21.64  high-volume 2^28.20  bytes -0.26% work -1.61%  cost -1.06%
+  ...
+  16,8,8 18×10 q1,1 c53        7812 B  g0 s237  blocks 834.4  p90 11.59 s  reg 2^21.48  high-volume 2^28.78  bytes +0.00% work -1.77%  cost -0.88%
+  rate 1:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -7.76%); chosen layout rank 11
+  rate 2:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -5.93%); chosen layout rank 12
+  rate 4:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -5.01%); chosen layout rank 12
+  rate 10:1 winner 16,9,9 15×11 q1,2 c53 (7492 B, cost -4.46%); chosen layout rank 12
+
+=== single settings under each fit (15 s / 15 s) ===
+A scale-only
+  16,8,8 18×10 q1,1 c53 g0 s232        7812 B passes true; setup 9.56 s; p90 9.46 s (margin 5.54); mean 8.94; parts fixed 0.25, fors 3.94, lower 4.05, grinding 0.22, counter 0.47; blocks unpatched 849.4 patched 701.0; reg 2^21.48; high-volume setup 3.23 s p90 0.157 s 2^28.78; tries 512; counter odds 1/4141
+  16,8,8 18×10 q1,1 c53 g0 s237        7812 B passes true; setup 9.56 s; p90 10.69 s (margin 4.31); mean 9.63; parts fixed 0.25, fors 3.94, lower 4.05, grinding 0.22, counter 1.17; blocks unpatched 834.4 patched 686.0; reg 2^21.48; high-volume setup 3.23 s p90 0.172 s 2^28.78; tries 512; counter odds 1/10192
+  16,8,8 18×10 q1,1 c53 g0 s239        7812 B passes true; setup 9.56 s; p90 11.68 s (margin 3.32); mean 10.18; parts fixed 0.25, fors 3.94, lower 4.05, grinding 0.22, counter 1.72; blocks unpatched 828.4 patched 680.0; reg 2^21.48; high-volume setup 3.23 s p90 0.184 s 2^28.78; tries 512; counter odds 1/15024
+  16,8,9 17×10 q0,2 c53 g1 s231        7612 B passes true; setup 9.56 s; p90 11.65 s (margin 3.35); mean 10.89; parts fixed 0.25, fors 3.72, lower 6.07, grinding 0.45, counter 0.40; blocks unpatched 836.1 patched 694.0; reg 2^21.26; high-volume setup 3.23 s p90 0.202 s 2^28.11; tries 1024; counter odds 1/3499
+  16,9,9 19×9 q1,1 c53 g0 s233         7692 B passes true; setup 9.56 s; p90 11.81 s (margin 3.19); mean 11.21; parts fixed 0.25, fors 2.08, lower 8.10, grinding 0.22, counter 0.56; blocks unpatched 837.2 patched 693.7; reg 2^21.32; high-volume setup 3.23 s p90 0.234 s 2^28.11; tries 512; counter odds 1/4919
+  16,7,8 18×10 q0,1 c53 g2 s236        7792 B passes true; setup 9.56 s; p90 10.85 s (margin 4.15); mean 9.65; parts fixed 0.25, fors 3.94, lower 4.05, grinding 0.45, counter 0.97; blocks unpatched 835.7 patched 688.0; reg 2^21.64; high-volume setup 3.23 s p90 0.143 s 2^28.20; tries 1024; counter odds 1/8445
+B per-phase
+  16,8,8 18×10 q1,1 c53 g0 s232        7812 B passes true; setup 9.56 s; p90 9.45 s (margin 5.55); mean 8.42; parts fixed 0.04, fors 2.47, lower 4.78, grinding 0.30, counter 0.83; blocks unpatched 849.4 patched 701.0; reg 2^21.48; high-volume setup 3.23 s p90 0.139 s 2^28.78; tries 512; counter odds 1/4141
+  16,8,8 18×10 q1,1 c53 g0 s237        7812 B passes true; setup 9.56 s; p90 11.59 s (margin 3.41); mean 9.63; parts fixed 0.04, fors 2.47, lower 4.78, grinding 0.30, counter 2.03; blocks unpatched 834.4 patched 686.0; reg 2^21.48; high-volume setup 3.23 s p90 0.161 s 2^28.78; tries 512; counter odds 1/10192
+  16,8,8 18×10 q1,1 c53 g0 s239        7812 B passes true; setup 9.56 s; p90 13.30 s (margin 1.70); mean 10.59; parts fixed 0.04, fors 2.47, lower 4.78, grinding 0.30, counter 3.00; blocks unpatched 828.4 patched 680.0; reg 2^21.48; high-volume setup 3.23 s p90 0.179 s 2^28.78; tries 512; counter odds 1/15024
+  16,8,9 17×10 q0,2 c53 g1 s231        7612 B passes true; setup 9.56 s; p90 12.17 s (margin 2.83); mean 10.85; parts fixed 0.04, fors 2.34, lower 7.17, grinding 0.60, counter 0.70; blocks unpatched 836.1 patched 694.0; reg 2^21.26; high-volume setup 3.23 s p90 0.185 s 2^28.11; tries 1024; counter odds 1/3499
+  16,9,9 19×9 q1,1 c53 g0 s233         7692 B passes true; setup 9.56 s; p90 13.34 s (margin 1.66); mean 12.19; parts fixed 0.04, fors 1.30, lower 9.56, grinding 0.30, counter 0.98; blocks unpatched 837.2 patched 693.7; reg 2^21.32; high-volume setup 3.23 s p90 0.228 s 2^28.11; tries 512; counter odds 1/4919
+  16,7,8 18×10 q0,1 c53 g2 s236        7792 B passes true; setup 9.56 s; p90 11.67 s (margin 3.33); mean 9.58; parts fixed 0.04, fors 2.47, lower 4.78, grinding 0.60, counter 1.69; blocks unpatched 835.7 patched 688.0; reg 2^21.64; high-volume setup 3.23 s p90 0.130 s 2^28.20; tries 1024; counter odds 1/8445
+C per-phase, fixed cost as scale-only
+  16,8,8 18×10 q1,1 c53 g0 s232        7812 B passes true; setup 9.56 s; p90 9.45 s (margin 5.55); mean 8.42; parts fixed 0.25, fors 2.26, lower 4.78, grinding 0.30, counter 0.83; blocks unpatched 849.4 patched 701.0; reg 2^21.48; high-volume setup 3.23 s p90 0.137 s 2^28.78; tries 512; counter odds 1/4141
+  16,8,8 18×10 q1,1 c53 g0 s237        7812 B passes true; setup 9.56 s; p90 11.59 s (margin 3.41); mean 9.63; parts fixed 0.25, fors 2.26, lower 4.78, grinding 0.30, counter 2.03; blocks unpatched 834.4 patched 686.0; reg 2^21.48; high-volume setup 3.23 s p90 0.159 s 2^28.78; tries 512; counter odds 1/10192
+  16,8,8 18×10 q1,1 c53 g0 s239        7812 B passes true; setup 9.56 s; p90 13.30 s (margin 1.70); mean 10.59; parts fixed 0.25, fors 2.26, lower 4.78, grinding 0.30, counter 3.00; blocks unpatched 828.4 patched 680.0; reg 2^21.48; high-volume setup 3.23 s p90 0.177 s 2^28.78; tries 512; counter odds 1/15024
+  16,8,9 17×10 q0,2 c53 g1 s231        7612 B passes true; setup 9.56 s; p90 12.18 s (margin 2.82); mean 10.86; parts fixed 0.25, fors 2.13, lower 7.17, grinding 0.60, counter 0.70; blocks unpatched 836.1 patched 694.0; reg 2^21.26; high-volume setup 3.23 s p90 0.183 s 2^28.11; tries 1024; counter odds 1/3499
+  16,9,9 19×9 q1,1 c53 g0 s233         7692 B passes true; setup 9.56 s; p90 13.44 s (margin 1.56); mean 12.29; parts fixed 0.25, fors 1.19, lower 9.56, grinding 0.30, counter 0.98; blocks unpatched 837.2 patched 693.7; reg 2^21.32; high-volume setup 3.23 s p90 0.227 s 2^28.11; tries 512; counter odds 1/4919
+  16,7,8 18×10 q0,1 c53 g2 s236        7792 B passes true; setup 9.56 s; p90 11.67 s (margin 3.33); mean 9.58; parts fixed 0.25, fors 2.26, lower 4.78, grinding 0.60, counter 1.69; blocks unpatched 835.7 patched 688.0; reg 2^21.64; high-volume setup 3.23 s p90 0.128 s 2^28.20; tries 1024; counter odds 1/8445
